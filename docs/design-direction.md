@@ -1,6 +1,6 @@
 # ntz — Design direction
 
-Status: **proposal, awaiting approval.** Nothing is built yet.
+Status: **approved 19 Oct 2026**, with the decisions in section 6 applied.
 
 ---
 
@@ -45,7 +45,6 @@ happen.**
 | Display / UI | **Schibsted Grotesk** (variable 400–900) | Name marquee, titles, statement, body. A newspaper grotesk: print heritage, holds at 300px with tight tracking. |
 | Data | **IBM Plex Mono** 400/500 | Labels, form field names, captions, numbers, nav. Business-machine heritage, the "typed" voice. |
 | Hand | **Nothing You Could Do** | Only for values *filled in* on paper (name, role, notes). Always ballpoint blue. Never on the system side. |
-| Ethiopic | **Noto Serif Ethiopic**, subset to the ~40 glyphs used | Name in Amharic, bilingual form labels, Ge'ez numerals ፩–፮ as project indices. |
 
 Scale (desktop → mobile via `clamp`):
 - Marquee: 300px → 28vw, weight 600, tracking −4.5%, leading 0.82
@@ -86,19 +85,31 @@ Shared
 The way artcraft has HUD ticks and onseis has ruled caption stacks, ntz has **forms**:
 fill-in underlines, boxed fields with tiny mono labels in a corner, checkboxes,
 perforation lines (dashed rule + half-circle punches at the edges), document numbers
-(`NTZ-2019-001`), and stamps (`RECEIVED`, `LIVE`, `CONFIDENTIAL`, `COPIED`). Labels
-are bilingual where it's natural (`NAME / ስም`). On the system side the same grammar
+(`NTZ-2026-001`), file-folder tabs, and stamps (`RECEIVED`, `LIVE`, `CONFIDENTIAL`,
+`COPIED`). On the system side the same grammar
 survives as hairlines and mono labels, so the two worlds read as one document.
 
-### Ethiopian detail (optional, recommended)
+### Ethiopian detail — dropped
 
-- Ge'ez numerals for the six project indices (፩ ፪ ፫ ፬ ፭ ፮), always paired with
-  `01–06` for readers who don't read them.
-- Dates in both calendars, computed live: `ጥቅምት 9, 2019 · 19 OCT 2026`.
-- Local time in the nav in East Africa Time *and* Ethiopian clock
-  (`10:32 EAT · 4:32 ቀን`).
+Ge'ez indices, both calendars, the Ethiopian clock and the Amharic name were
+proposed and declined: the site targets international recruiters, so it stays in
+one script and one calendar. Location stays "Addis Ababa, Ethiopia" with a plain
+`GMT+3` local clock.
 
-These are typographic details, not a theme. No flags, no tricolor, no patterns.
+### Portrait
+
+The passport photo never ships as-is (`assets-src/` is git-ignored).
+`scripts/process-portrait.py` keys out the studio background, tone-maps the
+subject for print and writes three files to `public/portrait/`:
+
+- `source.webp` — luminance + cutout alpha, the shader's input
+- `halftone.png` — 45° ink halftone on transparent (paper side)
+- `dither.png` — 8×8 Bayer 1-bit dither in paper color (system side)
+
+On paper the portrait is a halftone print clipped to the form's photo box. Above
+the scan line it is a 1-bit dither on black, with the name marquee crossing it in
+`difference`. Live, one shader renders both and the band between them; the PNGs
+are the no-WebGL fallback.
 
 ### Motion language — *print, scan, stamp, file*
 
@@ -125,38 +136,31 @@ draw, mono labels type in (`FORM NTZ-01 · ENGINEER ON FILE`), then ballpoint
 handwriting fills the fields one by one:
 
 ```
-NAME / ስም ............ Natnael Tadele   ናትናኤል ታደለ
-OCCUPATION / ሙያ ...... Software Engineer
-BASED IN / አድራሻ ..... Addis Ababa, Ethiopia
-WORKS IN ............. TypeScript, Go
-STATUS ............... [✓] Available for work
-                                    ┌───────────┐
-                                    │  PHOTO    │
-                                    └───────────┘
-                     [ RECEIVED · ጥቅምት 9 2019 · 19 OCT 2026 ]  ← stamp lands last
+NAME ................. Natnael Tadele                ┌─────────────────┐
+OCCUPATION ........... Software Engineer             │ PHOTO           │
+BASED IN ............. Addis Ababa, Ethiopia         │  (halftone      │
+WORKS IN ............. TypeScript, Go                │   portrait)     │
+STATUS ............... [✓] Available for work        └─────────────────┘
+                                         [ RECEIVED · 19 OCT 2026 ]  ← stamp lands last
 ```
 
 **Scroll (hero pinned for ~120vh):** a bar of scanner light enters at the top of the
 viewport and travels down with your scroll. Everything above the bar has become the
 system: the background is black, the hand-filled values are now typed data, and the
-name field has become a 300px marquee — `Natnael Tadele — ናትናኤል ታደለ —` — running
-through the photo box with `mix-blend-mode: difference`. Below the bar it is still
+name field has become a 300px marquee — `Natnael Tadele — Software Engineer —` —
+running through the dithered portrait with `mix-blend-mode: difference`. Below the bar it is still
 paper. At the bar itself the paper visibly *converts*: ink and fibers break into a
 dot-matrix dither, then into clean pixels, with a soft light falloff.
 
 **Release:** the bar exits the bottom, the pin releases, and the thesis plays on the
 system side.
 
-**Why WebGL here, and only here:** the conversion band — paper texture and
-handwriting turning into dither and then pixels — is a per-pixel operation on an
-image. The DOM can split the page into two layers with `clip-path`, but it can't make
-the paper *become* dots. One canvas, one full-screen plane, one shader with a `uScan`
-uniform scrubbed by ScrollTrigger (fizzi's pattern of GSAP driving uniforms). The
-form is drawn into a Canvas2D texture (bruno-arizio's text-to-texture approach) and
-the DOM form remains underneath for accessibility and fallback.
-
-The same shader is reused in exactly one other place: the header of each case study,
-where that project's artifact is scanned into its system header.
+**Why WebGL here, and only here:** the portrait is the one image on the page, and
+the scan has to *convert* it — halftone ink dots breaking into 1-bit pixels at the
+line, cell by cell. That's a per-pixel operation the DOM can't do. One canvas sized
+to the photo box, one plane, one shader with `uLine` and `uPrint` uniforms driven by
+GSAP (fizzi's pattern), rendered on demand. Text stays in the DOM, split by
+`clip-path`, so it remains crisp, selectable and accessible.
 
 **Fallbacks**
 - `prefers-reduced-motion`: no pin, no scan. The form and its system version are shown
@@ -176,7 +180,7 @@ where that project's artifact is scanned into its system header.
 | 0 | **Loader** (not a separate screen) | Hide font/texture loading without a spinner | The form header prints its document number while the handwriting font and the hero texture load; the form itself *is* the first frame | Print. Returning visitors ×3 speed (localStorage), artcraft's intro clock |
 | 1 | **Intake form** (paper) | Who, what, where in three seconds | The form above, photo box, `Scroll to scan ↓` note in handwriting | Print → stamp |
 | 2 | **The Scan → statement** (system) | The turn; state the thesis | Marquee name; statement *"I build the software behind Ethiopian banks, shipping lines and classrooms — and the interfaces people use to reach it."* with key phrases filling in stamp red as you scroll; three mono facts: `39 BANKS · 6 BRANCHES + HQ · 3 NATIONAL PLATFORMS` | Scan (scrub) → word-fill (scrub) |
-| 3 | **On file** (work) | Proof, and the route into every case study | Six project "files" as stacking sticky sheets (alexfolio's stacking cards). Each sheet: the paper artifact on its carbon color, tilted 1–2° like a sheet on a desk (onseis' tilted cards), next to the system card: Ge'ez + arabic index, title, client, year, sector, facts, stack, status stamp. A giant ፩–፮ numeral pinned at left updates as sheets stack. | Hover: a mini scan sweeps the artifact. Click: shared-element transition into the case study |
+| 3 | **On file** (work) | Proof, and the route into every case study | Six project folders stacking as sticky sheets (alexfolio's stacking cards). Each folder has a paper tab label at a staggered position, so as folders stack their tabs pile up like a drawer of files. Inside: the paper artifact tilted 1–2° like a sheet on a desk (onseis' tilted cards), next to the system card: index, title, client, year, sector, facts, stack, status stamp. | Hover: a mini scan sweeps the artifact. Click: shared-element transition into the case study |
 | 4 | **Desk** (about) | Credibility for a recruiter or client | Two-paragraph bio; experience as a ruled ledger (Moti Engineering · Koket Investment · Alpha ICT Tech, with dates); education; skills as an onseis-style typed index in five groups (Languages, Interface, Server, Data, Infrastructure); CV download | Print (one-shot reveals) |
 | 5 | **Your turn** (contact + footer) | Conversion | Closing marquee `Let's build it —`; a blank intake form where every field is a link: email (click to copy → `COPIED` stamp), Telegram, LinkedIn, GitHub, CV. Footer: Addis time in both clocks, today's date in both calendars, © line | Print, stamp on copy |
 
@@ -207,12 +211,12 @@ readers learn the system, but each is laid out around its own artifact:
 
 | Project | Artifact (paper) | Carbon | Composition |
 |---|---|---|---|
-| ፩ Smart Branch — CBE | Numbered queue ticket on a perforated roll | white | Narrow centered column, perforations between sections; facts read `NOW SERVING 06 + HQ` |
-| ፪ Voice Guidance — 39 banks | ATM receipt slip with a printed waveform | canary | Horizontal: the waveform runs the length of the page and plays (draws) with scroll. A *Read this page aloud* control using the browser's built-in speech synthesis — the one interactive that is the project's own point. |
-| ፫ Ethiopian Shipping & Logistics | Bill of lading | pink | Box grid: shipper / consignee / port fields become the page's content blocks |
-| ፬ Babogaya Maritime Academy | Grade transcript | white | Tabular: built items and screenshots arranged as transcript rows |
-| ፭ Koket Investment | Folded company profile | canary | The tri-fold opens with scroll (CSS 3D) into the three business lines |
-| ፮ Minte & Geni | Wedding thank-you card | pink | The softest page: envelope opens, handwriting is allowed to lead |
+| 01 Smart Branch — CBE | Numbered queue ticket on a perforated roll | white | Narrow centered column, perforations between sections; facts read `NOW SERVING 06 + HQ` |
+| 02 Voice Guidance — 39 banks | ATM receipt slip with a printed waveform | canary | Horizontal: the waveform runs the length of the page and plays (draws) with scroll. A *Read this page aloud* control using the browser's built-in speech synthesis — the one interactive that is the project's own point. |
+| 03 Ethiopian Shipping & Logistics | Bill of lading | pink | Box grid: shipper / consignee / port fields become the page's content blocks |
+| 04 Babogaya Maritime Academy | Grade transcript | white | Tabular: built items and screenshots arranged as transcript rows |
+| 05 Koket Investment | Folded company profile | canary | The tri-fold opens with scroll (CSS 3D) into the three business lines |
+| 06 Minte & Geni | Wedding thank-you card | pink | The softest page: envelope opens, handwriting is allowed to lead |
 
 ### Global pieces
 
@@ -236,8 +240,8 @@ readers learn the system, but each is laid out around its own artifact:
   `SCAN ▸` — the cursor frames the sheet like a scanner bed.
 - Touch and coarse pointers: no custom cursor. Reduced motion: no trailing lerp.
 
-**Navigation** — top bar: `ntz` wordmark + `© Natnael Tadele` left · `Work`, `Desk`,
-`Contact` center · Addis time right. Hides on scroll down, returns on scroll up.
+**Navigation** — top bar: `ntz` wordmark + `Natnael Tadele` left · `Work`, `About`,
+`Contact` center · Addis Ababa time (GMT+3) right. Hides on scroll down, returns on scroll up.
 Mobile: a full-height paper sheet slides up with the three links printed at display
 size; the scan closes it.
 
@@ -251,8 +255,8 @@ size; the scan closes it.
 **Accessibility**
 - All text is real, SSR'd HTML; the canvas is `aria-hidden`.
 - Handwritten values are real text in the handwriting face, not images.
-- Ge'ez numerals carry `aria-label`s with arabic equivalents.
 - Focus-visible states in stamp red; `--stamp-ink` for any small red text on black.
+- Skip link to main content; every pinned scene has a static equivalent.
 - Reduced motion gets a complete, static page (artcraft's progressive-enhancement
   reveal manager: content is visible in server HTML; only motion-OK visitors get it
   hidden then revealed).
@@ -264,7 +268,7 @@ size; the scan closes it.
   desktop + WebGL only.
 - One WebGL canvas, `dpr [1, 1.5]`, `frameloop="demand"` (renders only while the scan
   moves), paused offscreen/hidden tab; WebGL probe + error boundary before mounting.
-- Fonts via `next/font`, Ethiopic self-hosted as a ~40-glyph subset.
+- Fonts via `next/font` (self-hosted at build).
 - Animate only `transform`, `opacity`, `clip-path`; one GSAP ticker drives Lenis and
   everything scroll-linked.
 
@@ -292,17 +296,11 @@ size; the scan closes it.
 
 ---
 
-## 6. Decisions I need from you
+## 6. Decisions (answered 19 Oct 2026)
 
-1. **Approve the concept** (*On File*: paper → scan → system), or redirect.
-2. **Ethiopian details** (Ge'ez indices, both calendars, Ethiopian clock): keep or drop?
-   And confirm the Amharic spelling **ናትናኤል ታደለ**.
-3. **Portrait**: the form has a photo box. Send a photo and it becomes the black-and-
-   white image the name marquee runs through; without one the box shows a stamped
-   `ON FILE` and the design still works.
-4. **Screenshots**: OK to capture the live sites (esl.et, bmla.esl.et,
-   koketinvestment.com, minte-and-geni.vercel.app) for the case-study evidence?
-5. **Copy to confirm** (marked `CONFIRM` in `content/site.ts`): project years for ESL,
-   BMLA, Koket and Minte & Geni; each project's "before" line; your availability line.
-6. **Cuts**: Jewelry Shop, Finot Hulentenawi Lemat, the Remedial Tutorial bot and Boss
-   Burger ERP are left out. Any you want back (each would need a full case study)?
+1. **Concept** — approved.
+2. **Ethiopian details** — dropped, for international recruiters.
+3. **Portrait** — supplied; must be heavily processed, never shown plain. See *Portrait* above.
+4. **Screenshots** — approved; captured by `scripts/capture-screens.mjs` (public pages only).
+5. **Copy** — drafted; Natnael reviews later. Open items are listed in `docs/review.md`.
+6. **Cut projects** — stay cut.
