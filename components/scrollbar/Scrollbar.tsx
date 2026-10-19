@@ -12,12 +12,13 @@ import s from "./scrollbar.module.css";
 // the page — and the head is the scan line, glowing where it crosses.
 //
 // Four fixed layers, siblings in the root stacking context:
-//   plate  a feathered, blurred shade that grows out of the rail: a soft
-//          glow behind it while you scroll, an index panel on hover or drag
+//   plate  a soft shadow along the window edge while the bar is awake, so
+//          the rail lifts off the page — no box, no blur
 //   rail   ticks, track and thumb, blended with `difference` so they read
-//          as ink on paper and as paper on black (and on the plate)
-//   index  the section names, unblended so the current one can be red;
-//          hoverable and clickable while the panel is open
+//          as ink on paper and as paper on black
+//   index  the section names as small tags beside their ticks — each sized
+//          to its own text, so nothing overflows; unblended so the current
+//          one can be red; hoverable and clickable while open
 //   head   the glowing scan line, the red current-section tick, and the
 //          position tag
 // The wrapper is `display: contents` so it carries state without creating a
@@ -302,7 +303,7 @@ function Bar() {
               data-sub={m.sub ? "" : undefined}
               style={{ top: m.y, "--i": i } as React.CSSProperties}
             >
-              {m.label}
+              <span className={s.chip}>{m.label}</span>
             </span>
           ) : null,
         )}

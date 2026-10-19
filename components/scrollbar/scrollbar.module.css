@@ -1,15 +1,14 @@
 /*
  * The scan rail. Four fixed layers in the root stacking context:
  *
- *   .plate    a feathered, blurred shade grown out of the rail. No edges:
- *             it fades left, up and down. A soft glow while scrolling; an
- *             index panel on hover or drag. Its reach (--reveal) animates,
- *             so the shade sweeps out from the rail rather than wiping in.
+ *   .plate    a soft shadow along the window edge while the bar is awake;
+ *             a gradient only — no blur, no box, no edges.
  *   .rail     ticks, track, thumb — `difference`-blended: ink on paper,
- *             paper on black and on the plate. It must be the fixed element
- *             itself; blending inside a z-indexed wrapper only sees the
- *             wrapper.
- *   .index    section names, unblended (the current one is stamp red).
+ *             paper on black. It must be the fixed element itself; blending
+ *             inside a z-indexed wrapper only sees the wrapper.
+ *   .index    section names as tags beside their ticks, each sized to its
+ *             own text (no shared panel to overflow); unblended so the
+ *             current one is stamp red.
  *   .overlay  the scan line, the red current-section tick, the position tag.
  *
  * States live on .bar (display: contents — no stacking context):
@@ -18,19 +17,10 @@
  *   [data-dragging]   thumb held
  */
 
-@property --reveal {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
 .bar {
   --x: 9px; /* the rail line, from the window's right edge */
   --top: calc(var(--nav-h) + 8px);
   --bottom: 20px;
-  --panel: 300px;
-  --feather: 120px;
-  --overhang: 80px; /* how far the plate runs past the rail's ends */
   --pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   display: contents;
@@ -38,58 +28,27 @@
 
 /* ── Plate ─────────────────────────────────────────────────── */
 
+/* A shadow along the window edge, fading inward and at both ends. */
 .plate {
-  --reveal: 0px;
-
   position: fixed;
-  /* Overhang the rail's ends: the soft fade shows at the top and bottom of
-     the window, while the first and last names still sit on dense shade. */
-  top: calc(var(--top) - var(--overhang));
-  bottom: calc(var(--bottom) - var(--overhang));
+  top: 0;
+  bottom: 0;
   right: 0;
-  width: var(--panel);
+  width: 72px;
   z-index: 84;
   pointer-events: none;
-  /* Densest at the rail, thinning toward the page. */
-  background: linear-gradient(
-    to left,
-    rgba(15, 15, 14, 0.9) 0,
-    rgba(15, 15, 14, 0.84) 52%,
-    rgba(15, 15, 14, 0.5) 74%,
-    rgba(15, 15, 14, 0) 100%
-  );
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
-  /* Feathered on every inner edge: reach from the rail × top/bottom fade. */
-  -webkit-mask-image:
-    linear-gradient(to left, #000 calc(var(--reveal) * 0.45), transparent var(--reveal)),
-    linear-gradient(
-      to bottom,
-      transparent 0,
-      #000 var(--feather),
-      #000 calc(100% - var(--feather)),
-      transparent 100%
-    );
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to left, #000 calc(var(--reveal) * 0.45), transparent var(--reveal)),
-    linear-gradient(
-      to bottom,
-      transparent 0,
-      #000 var(--feather),
-      #000 calc(100% - var(--feather)),
-      transparent 100%
-    );
-  mask-composite: intersect;
-  transition: --reveal 0.8s var(--ease-out);
+  background: linear-gradient(to left, rgba(15, 15, 14, 0.5), rgba(15, 15, 14, 0.18) 55%, rgba(15, 15, 14, 0));
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  opacity: 0;
+  transform: translateX(24px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.7s var(--ease-out);
 }
-.bar[data-scrolling] .plate {
-  --reveal: 84px;
-}
-.bar[data-active] .plate,
-.bar[data-dragging] .plate {
-  --reveal: var(--panel);
-  transition-duration: 0.9s;
+.bar:is([data-scrolling], [data-active], [data-dragging]) .plate {
+  opacity: 1;
+  transform: none;
 }
 
 /* ── Rail (ink, blended) ───────────────────────────────────── */
@@ -203,14 +162,14 @@
   right: calc(var(--x) - 4px);
 }
 
-/* ── Index (names, unblended) ─────────────────────────────── */
+/* ── Index (names as tags, unblended) ──────────────────────── */
 
 .index {
   position: fixed;
   top: var(--top);
   bottom: var(--bottom);
-  right: 34px;
-  width: 230px;
+  right: 30px;
+  width: 240px;
   z-index: 86;
   pointer-events: none;
 }
@@ -218,51 +177,76 @@
   pointer-events: auto;
 }
 
-/* Each name is a full-width row: an easy target, not a word-sized one. */
+/* The row is the hit area — full width, so a name is easy to reach — and
+   the tag inside it is only as wide as its text. */
 .name {
   position: absolute;
   left: 0;
   right: 0;
-  height: 20px;
-  margin-top: -10px;
+  height: 22px;
+  margin-top: -11px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  padding-right: 8px;
+  cursor: pointer;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px 4px 9px;
+  font-family: var(--f-mono);
   font-size: 10px;
-  line-height: 1;
+  line-height: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   white-space: nowrap;
   color: var(--sys-ink);
-  cursor: pointer;
+  background: rgba(15, 15, 14, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 217, 0.12), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
   opacity: 0;
   transform: translateX(14px);
   transition:
     opacity 0.25s ease,
-    transform 0.6s var(--ease-out),
-    color 0.2s ease;
+    transform 0.55s var(--ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
-.name[data-sub] {
+.name[data-sub] .chip {
   color: var(--sys-mute);
+  padding-block: 3px;
 }
-.bar:is([data-active], [data-dragging]) .name {
+.bar:is([data-active], [data-dragging]) .chip {
   opacity: 1;
   transform: none;
-  transition-delay: calc(var(--i, 0) * 22ms), calc(var(--i, 0) * 22ms), 0s;
+  transition-delay: calc(var(--i, 0) * 20ms), calc(var(--i, 0) * 20ms), 0s, 0s, 0s;
 }
-.name:hover {
-  color: var(--sys-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+
+/* Hover: the tag flips to paper. */
+.name:hover .chip {
+  background: var(--sys-ink);
+  color: var(--sys);
+  box-shadow: inset 0 0 0 1px var(--sys-ink), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
 }
-.name[data-current] {
+
+/* The section you're in: stamp red. */
+.name[data-current] .chip {
   color: var(--stamp-ink);
+  box-shadow: inset 0 0 0 1px var(--stamp-ink), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
 }
-.name[data-current]::after {
+.name[data-current] .chip::after {
   content: "";
   width: 5px;
   height: 5px;
   background: currentColor;
+}
+.name[data-current]:hover .chip {
+  background: var(--stamp-ink);
+  color: var(--sys);
 }
 
 /* ── Overlay (scan line, current tick, tag — unblended) ───── */
@@ -373,7 +357,7 @@
   .fill,
   .tick,
   .thumb,
-  .name,
+  .chip,
   .current,
   .beam,
   .tag {
