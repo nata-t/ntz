@@ -1,32 +1,77 @@
 /*
- * The scan rail. Everything ink-coloured lives in .rail, which blends with
- * `difference` so the rail reads as ink on paper and as paper on black
- * without knowing which world it's over. The scan head's glow sits outside
- * the blend so it stays light everywhere, like the hero's beam.
+ * The scan rail. Three fixed layers in the root stacking context:
+ *
+ *   .plate  frosted, darkening strip behind the rail. Hidden at rest; a
+ *           slim strip while scrolling; an index panel on hover or drag.
+ *   .rail   ink layer, `difference`-blended: dark on paper, light on black
+ *           and on the plate. It must be the fixed element itself — blending
+ *           inside a positioned, z-indexed wrapper only sees the wrapper.
+ *   .head   the glowing scan line and the position tag, unblended.
+ *
+ * States live on .bar (display: contents, so it adds no stacking context):
+ *   [data-scrolling]  a moment after any scroll
+ *   [data-active]     pointer over the rail
+ *   [data-dragging]   thumb held
  */
 
 .bar {
-  --x: 22px; /* rail line, from the bar's right edge */
+  --x: 9px; /* the rail line, from the window's right edge */
+  --top: calc(var(--nav-h) + 8px);
+  --bottom: 20px;
+  --pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* a little overshoot */
 
-  position: fixed;
-  top: calc(var(--nav-h) + 8px);
-  bottom: 20px;
-  right: 0;
-  width: 56px;
-  z-index: 85;
-  pointer-events: none;
+  display: contents;
 }
 
+/* ── Plate ─────────────────────────────────────────────────── */
+
+.plate {
+  position: fixed;
+  top: calc(var(--nav-h) - 4px);
+  bottom: 6px;
+  right: 0;
+  z-index: 84;
+  width: 232px;
+  pointer-events: none;
+  background: rgba(15, 15, 14, 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+  /* The panel's inner edge melts into the page. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px);
+  mask-image: linear-gradient(to right, transparent 0, #000 36px);
+  clip-path: inset(0 0 0 100%);
+  opacity: 0;
+  transition:
+    clip-path 0.6s var(--ease-out),
+    opacity 0.4s ease;
+}
+.bar[data-scrolling] .plate {
+  opacity: 1;
+  clip-path: inset(0 0 0 calc(100% - 28px));
+}
+.bar[data-active] .plate,
+.bar[data-dragging] .plate {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+/* ── Rail (ink, blended) ───────────────────────────────────── */
+
 .rail {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  top: var(--top);
+  bottom: var(--bottom);
+  right: 0;
+  z-index: 85;
+  width: 40px;
   color: var(--sys-ink);
   mix-blend-mode: difference;
   pointer-events: auto;
   cursor: pointer;
+  touch-action: none;
 }
 
-/* Still to read: a faint dotted guide. */
+/* Still to read: a dotted guide. */
 .track {
   position: absolute;
   top: 0;
@@ -34,8 +79,12 @@
   right: var(--x);
   width: 1px;
   background-image: linear-gradient(currentColor 50%, transparent 50%);
-  background-size: 1px 4px;
-  opacity: 0.45;
+  background-size: 100% 4px;
+  opacity: 0.6;
+  transition:
+    width 0.45s var(--pop),
+    right 0.45s var(--pop),
+    opacity 0.3s ease;
 }
 
 /* Already scanned: solid. */
@@ -49,6 +98,20 @@
   transform-origin: 50% 0;
   transform: scaleY(0);
   will-change: transform;
+  transition:
+    width 0.45s var(--pop),
+    right 0.45s var(--pop);
+}
+
+.bar[data-scrolling] .track,
+.bar[data-scrolling] .fill,
+.bar[data-active] .track,
+.bar[data-active] .fill,
+.bar[data-dragging] .track,
+.bar[data-dragging] .fill {
+  width: 2px;
+  right: calc(var(--x) - 0.5px);
+  opacity: 1;
 }
 
 /* The scan bed's window. */
@@ -57,104 +120,170 @@
   top: 0;
   right: calc(var(--x) - 1px);
   width: 3px;
-  height: 28px;
+  height: 32px;
   background: currentColor;
   will-change: transform;
-  transition: width 0.3s var(--ease-out), right 0.3s var(--ease-out);
+  transition:
+    width 0.45s var(--pop),
+    right 0.45s var(--pop);
 }
-.bar:hover .thumb,
-.bar[data-dragging] .thumb {
+.bar[data-scrolling] .thumb {
   width: 5px;
   right: calc(var(--x) - 2px);
+}
+.bar[data-active] .thumb {
+  width: 7px;
+  right: calc(var(--x) - 3px);
+}
+.bar[data-dragging] .thumb {
+  width: 9px;
+  right: calc(var(--x) - 4px);
 }
 
 /* Section marks: a tick left of the rail; the name appears on hover. */
 .mark {
   position: absolute;
   top: 0;
-  right: calc(var(--x) + 4px);
-  width: 8px;
+  right: calc(var(--x) + 5px);
+  width: 7px;
   height: 1px;
   margin-top: -0.5px;
   background: currentColor;
+  transition:
+    width 0.45s var(--pop),
+    right 0.45s var(--pop);
 }
 .mark::before {
   /* A taller invisible hit area. */
   content: "";
   position: absolute;
-  inset: -6px -6px -6px -6px;
+  inset: -7px -8px;
 }
 .mark[data-sub] {
   width: 4px;
   opacity: 0.7;
 }
+.bar[data-active] .mark,
+.bar[data-dragging] .mark {
+  width: 12px;
+  right: calc(var(--x) + 7px);
+}
+.bar[data-active] .mark[data-sub],
+.bar[data-dragging] .mark[data-sub] {
+  width: 7px;
+}
+
 .markLabel {
   position: absolute;
-  right: 14px;
+  right: 18px;
   top: -7px;
   font-size: 10px;
   line-height: 14px;
   white-space: nowrap;
   opacity: 0;
-  transform: translateX(6px);
+  transform: translateX(10px);
   transition:
-    opacity 0.25s ease,
-    transform 0.4s var(--ease-out);
+    opacity 0.3s ease,
+    transform 0.5s var(--ease-out);
   pointer-events: none;
 }
-.bar:hover .markLabel,
+.bar[data-active] .markLabel,
 .bar[data-dragging] .markLabel {
-  opacity: 1;
+  opacity: 0.72;
   transform: none;
 }
-.bar:hover .mark:hover .markLabel {
+.bar[data-active] .mark:nth-child(n) .markLabel {
+  transition-delay: calc(var(--i, 0) * 18ms);
+}
+.bar[data-active] .mark[data-current] .markLabel,
+.bar[data-active] .mark:hover .markLabel {
+  opacity: 1;
+}
+.bar[data-active] .mark:hover .markLabel {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* Section and progress, beside the head while you scroll. */
-.readout {
-  position: absolute;
-  top: -7px;
-  right: calc(var(--x) + 16px);
-  font-size: 10px;
-  line-height: 14px;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  will-change: transform;
-}
-.bar[data-scrolling] .readout {
-  opacity: 1;
-}
-/* While the section names are showing, the readout steps aside. */
-.bar:hover .readout,
-.bar[data-dragging] .readout {
-  opacity: 0;
-}
+/* ── Head (glow + tag, unblended) ─────────────────────────── */
 
-/* The scan line crossing the rail. */
 .head {
-  position: absolute;
-  top: 0;
-  right: calc(var(--x) - 8px);
-  width: 17px;
+  position: fixed;
+  top: var(--top);
+  right: 0;
+  width: 0;
   height: 0;
+  z-index: 86;
+  pointer-events: none;
   will-change: transform;
 }
 .beam {
   position: absolute;
-  left: 0;
-  right: 0;
   top: -1px;
+  right: calc(var(--x) - 8px);
+  width: 17px;
   height: 2px;
   background: var(--scan);
-  box-shadow: 0 0 8px 1px rgba(244, 255, 248, 0.75), 0 0 22px 4px rgba(196, 255, 222, 0.25);
+  box-shadow:
+    0 0 8px 1px rgba(244, 255, 248, 0.75),
+    0 0 22px 4px rgba(196, 255, 222, 0.25);
+  transition:
+    width 0.45s var(--pop),
+    right 0.45s var(--pop),
+    box-shadow 0.4s ease;
+}
+.bar[data-scrolling] .beam {
+  width: 25px;
+  right: calc(var(--x) - 12px);
+}
+.bar[data-active] .beam,
+.bar[data-dragging] .beam {
+  width: 33px;
+  right: calc(var(--x) - 16px);
+  box-shadow:
+    0 0 10px 2px rgba(244, 255, 248, 0.9),
+    0 0 34px 8px rgba(196, 255, 222, 0.35);
+}
+
+/* Where you are, while you scroll: a small frosted tag beside the head. */
+.readout {
+  position: absolute;
+  top: -11px;
+  right: calc(var(--x) + 26px);
+  padding: 4px 8px;
+  font-size: 10px;
+  line-height: 12px;
+  white-space: nowrap;
+  color: var(--sys-ink);
+  background: rgba(15, 15, 14, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--sys-rule);
+  opacity: 0;
+  transform: translateX(10px) scale(0.96);
+  transform-origin: right center;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s var(--pop);
+}
+.bar[data-scrolling] .readout {
+  opacity: 1;
+  transform: none;
+}
+/* With the index open, the names do the talking. */
+.bar[data-active] .readout,
+.bar[data-dragging] .readout {
+  opacity: 0;
+  transform: translateX(10px) scale(0.96);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .plate,
+  .track,
+  .fill,
   .thumb,
+  .mark,
   .markLabel,
+  .beam,
   .readout {
     transition: none;
   }
