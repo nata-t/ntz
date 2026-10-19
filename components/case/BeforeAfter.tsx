@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { reducedMotion } from "@/lib/env";
 import { scanState } from "@/lib/scan-state";
 import { pad2, type Project } from "@/content/site";
 import s from "./before-after.module.css";

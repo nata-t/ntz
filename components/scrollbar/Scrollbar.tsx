@@ -56,7 +56,6 @@ function Bar() {
   const tagPctRef = useRef<HTMLSpanElement>(null);
   const [marks, setMarks] = useState<Mark[]>([]);
   const marksRef = useRef<Mark[]>([]);
-  marksRef.current = marks;
 
   const geo = useRef({ railH: 1, thumbH: 32, max: 1, vh: 1, sections: [] as { top: number; label: string }[] });
   const idle = useRef(0);
@@ -134,6 +133,7 @@ function Bar() {
 
   // Marks re-rendered: re-mark the current section on the new elements.
   useEffect(() => {
+    marksRef.current = marks;
     currentIdx.current = -1;
     update(scrollY());
   }, [marks, update]);

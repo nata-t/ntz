@@ -1,6 +1,6 @@
 "use client";
 
-import { Component, useEffect, useMemo, type ReactNode } from "react";
+import { Component, useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { fragmentShader, vertexShader } from "./portrait-shader";
@@ -22,7 +22,7 @@ const INK: [number, number, number] = [0x17 / 255, 0x16 / 255, 0x14 / 255];
 const SYS: [number, number, number] = [0x0f / 255, 0x0f / 255, 0x0e / 255];
 const SYS_INK: [number, number, number] = [0xec / 255, 0xe6 / 255, 0xd9 / 255];
 
-export default function PortraitGL({ state, onReady }: { state: PortraitState; onReady: () => void }) {
+export default function PortraitGL({ state, onReady }: { state: RefObject<PortraitState>; onReady: () => void }) {
   return (
     <GLBoundary>
       <Canvas
@@ -40,12 +40,15 @@ export default function PortraitGL({ state, onReady }: { state: PortraitState; o
   );
 }
 
-function ScanPlane({ state, onReady }: { state: PortraitState; onReady: () => void }) {
+function ScanPlane({ state: stateRef, onReady }: { state: RefObject<PortraitState>; onReady: () => void }) {
   const invalidate = useThree((s) => s.invalidate);
+  const mesh = useRef<THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>>(null);
 
-  const material = useMemo(
+  // Material parameters; the material itself is owned (and disposed) by the
+  // scene graph, and its uniforms are written through the mesh each frame.
+  const params = useMemo(
     () =>
-      new THREE.ShaderMaterial({
+      ({
         vertexShader,
         fragmentShader,
         depthTest: false,
@@ -66,11 +69,13 @@ function ScanPlane({ state, onReady }: { state: PortraitState; onReady: () => vo
           uSys: { value: new THREE.Vector3(...SYS) },
           uSysInk: { value: new THREE.Vector3(...SYS_INK) },
         },
-      }),
+      }) satisfies THREE.ShaderMaterialParameters,
     [],
   );
 
   useEffect(() => {
+    const material = mesh.current!.material;
+    const state = stateRef.current;
     state.invalidate = invalidate;
     let disposed = false;
     const loader = new THREE.TextureLoader();
@@ -95,12 +100,13 @@ function ScanPlane({ state, onReady }: { state: PortraitState; onReady: () => vo
       disposed = true;
       state.invalidate = () => {};
       (material.uniforms.uTex!.value as THREE.Texture | null)?.dispose();
-      material.dispose();
     };
-  }, [material, invalidate, onReady, state]);
+  }, [invalidate, onReady, stateRef]);
 
   useFrame(({ size, viewport }) => {
-    const u = material.uniforms;
+    if (!mesh.current) return;
+    const u = mesh.current.material.uniforms;
+    const state = stateRef.current;
     u.uRes!.value.set(size.width, size.height);
     u.uDpr!.value = viewport.dpr;
     u.uPhoto!.value.set(state.photo.x, state.photo.y, state.photo.w, state.photo.h);
@@ -112,8 +118,9 @@ function ScanPlane({ state, onReady }: { state: PortraitState; onReady: () => vo
   });
 
   return (
-    <mesh frustumCulled={false} material={material}>
+    <mesh ref={mesh} frustumCulled={false}>
       <planeGeometry args={[2, 2]} />
+      <shaderMaterial args={[params]} />
     </mesh>
   );
 }

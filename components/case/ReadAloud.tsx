@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Project } from "@/content/site";
 import s from "./header.module.css";
+
+const noSubscribe = () => () => {};
 
 // Voice Guidance is about hearing a screen instead of reading it, so its
 // case study can be heard too — using the browser's own speech engine.
 export default function ReadAloud({ project: p }: { project: Project }) {
-  const [supported, setSupported] = useState(false);
+  const supported = useSyncExternalStore(noSubscribe, () => "speechSynthesis" in window, () => false);
   const [speaking, setSpeaking] = useState(false);
 
-  useEffect(() => {
-    setSupported("speechSynthesis" in window);
-    return () => window.speechSynthesis?.cancel();
-  }, []);
+  useEffect(() => () => window.speechSynthesis?.cancel(), []);
 
   if (!supported) return null;
 

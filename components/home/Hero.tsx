@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { reducedMotion, webglAvailable } from "@/lib/env";
 import { scanState } from "@/lib/scan-state";
@@ -13,6 +13,7 @@ import { person } from "@/content/site";
 import s from "./hero.module.css";
 
 const PortraitGL = dynamic(() => import("@/components/gl/PortraitGL"), { ssr: false });
+const noSubscribe = () => () => {};
 
 const FIELDS = [
   { label: "Occupation", paper: person.title, system: "SOFTWARE ENGINEER" },
@@ -44,9 +45,8 @@ export default function Hero() {
   });
   const [gl, setGl] = useState(false);
   const [glReady, setGlReady] = useState(false);
-  const [date, setDate] = useState("19 OCT 2026");
-
-  useEffect(() => setDate(stampDate()), []);
+  // Today, stamped; the build date until hydration so the HTML matches.
+  const date = useSyncExternalStore(noSubscribe, stampDate, () => "19 OCT 2026");
 
   // WebGL is an enhancement: desktop-sized, motion allowed, context
   // available. Mounted when the main thread is idle so it never competes
@@ -390,7 +390,7 @@ export default function Hero() {
 
         {/* The portrait, shared by both worlds */}
         <div className={s.gl} aria-hidden="true">
-          {gl && <PortraitGL state={state.current} onReady={onGlReady} />}
+          {gl && <PortraitGL state={state} onReady={onGlReady} />}
         </div>
         <div className={s.overlayGrid} aria-hidden="true">
           <div ref={photo} className={`${s.photoCell} ${s.photo}`} data-gl={glReady ? "" : undefined} data-intro-hide>

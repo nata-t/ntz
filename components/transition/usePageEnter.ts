@@ -8,6 +8,8 @@ import { useTransition } from "./TransitionProvider";
 export function usePageEnter(fn: () => void) {
   const { registerEnter } = useTransition();
   const ref = useRef(fn);
-  ref.current = fn;
+  useLayoutEffect(() => {
+    ref.current = fn;
+  });
   useLayoutEffect(() => registerEnter(() => ref.current()), [registerEnter]);
 }
