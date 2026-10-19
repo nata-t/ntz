@@ -11,18 +11,19 @@ import s from "./scrollbar.module.css";
 // The thumb is the scan bed's window — its length is the viewport's share of
 // the page — and the head is the scan line, glowing where it crosses.
 //
-// Three fixed layers, siblings in the root stacking context:
-//   plate  a frosted strip that slides out behind the rail while you scroll,
-//          and widens into an index panel when you hover or drag
-//   rail   everything ink-coloured, blended with `difference` so it reads as
-//          ink on paper and as paper on black (and on the plate)
-//   head   the glowing scan line and the position tag, unblended
+// Four fixed layers, siblings in the root stacking context:
+//   plate  a feathered, blurred shade that grows out of the rail: a soft
+//          glow behind it while you scroll, an index panel on hover or drag
+//   rail   ticks, track and thumb, blended with `difference` so they read
+//          as ink on paper and as paper on black (and on the plate)
+//   index  the section names, unblended so the current one can be red;
+//          hoverable and clickable while the panel is open
+//   head   the glowing scan line, the red current-section tick, and the
+//          position tag
 // The wrapper is `display: contents` so it carries state without creating a
 // stacking context — one would cut the rail's blend off from the page.
 //
-// [data-section] elements become marks; hover names them, click jumps. Drag
-// the thumb, or click the rail to jump. Fine pointers only: touch devices
-// keep their native scrollbar.
+// Fine pointers only: touch devices keep their native scrollbar.
 export default function Scrollbar() {
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
@@ -37,19 +38,26 @@ export default function Scrollbar() {
 
 type Mark = { top: number; label: string; sub: boolean; y: number; showLabel: boolean };
 
-const LABEL_GAP = 16; // px on the rail before two labels would collide
+const LABEL_GAP = 18; // px on the rail before two names would collide
+const CLOSE_DELAY = 320; // ms of grace when the pointer leaves the panel
+const JUMP_STRIP = 40; // px from the window edge where a click on the rail jumps
 
 function Bar() {
   const pathname = usePathname();
   const rootRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
+  const indexRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
   const thumbRef = useRef<HTMLSpanElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
-  const readoutRef = useRef<HTMLSpanElement>(null);
+  const currentRef = useRef<HTMLSpanElement>(null);
+  const tagLabelRef = useRef<HTMLSpanElement>(null);
+  const tagPctRef = useRef<HTMLSpanElement>(null);
   const [marks, setMarks] = useState<Mark[]>([]);
+  const marksRef = useRef<Mark[]>([]);
+  marksRef.current = marks;
 
-  const geo = useRef({ railH: 1, thumbH: 28, max: 1, vh: 1, sections: [] as { top: number; label: string }[] });
+  const geo = useRef({ railH: 1, thumbH: 32, max: 1, vh: 1, sections: [] as { top: number; label: string }[] });
   const idle = useRef(0);
   const currentIdx = useRef(-1);
 
@@ -70,16 +78,16 @@ function Bar() {
     g.sections.forEach((sec, i) => {
       if (sec.top <= scroll + g.vh * 0.35) idx = i;
     });
-    const label = g.sections[idx]?.label ?? "";
-    if (idx !== currentIdx.current && railRef.current) {
-      const els = railRef.current.querySelectorAll<HTMLElement>("[data-mark]");
-      els[currentIdx.current]?.removeAttribute("data-current");
-      els[idx]?.setAttribute("data-current", "");
+    if (idx !== currentIdx.current) {
+      const index = indexRef.current;
+      index?.querySelector("[data-current]")?.removeAttribute("data-current");
+      index?.querySelector(`[data-idx="${idx}"]`)?.setAttribute("data-current", "");
+      const m = marksRef.current[idx];
+      if (m && currentRef.current) currentRef.current.style.transform = `translate3d(0, ${m.y}px, 0)`;
+      if (tagLabelRef.current) tagLabelRef.current.textContent = g.sections[idx]?.label ?? "";
       currentIdx.current = idx;
     }
-    if (readoutRef.current) {
-      readoutRef.current.textContent = `${label} · ${String(Math.round(p * 100)).padStart(3, "0")}%`;
-    }
+    if (tagPctRef.current) tagPctRef.current.textContent = `${String(Math.round(p * 100)).padStart(3, "0")}%`;
   }, []);
 
   // Measure the page: rail size, scroll range, and where each section starts.
@@ -110,7 +118,6 @@ function Bar() {
     });
     found.sort((a, b) => a.top - b.top);
     g.sections = found.map(({ top, label }) => ({ top, label }));
-    currentIdx.current = -1; // marks are about to re-render
 
     const travel = Math.max(1, g.railH - g.thumbH);
     let lastLabelY = -Infinity;
@@ -122,8 +129,7 @@ function Bar() {
         return { ...m, y, showLabel };
       }),
     );
-    update(scrollY());
-  }, [update]);
+  }, []);
 
   // Marks re-rendered: re-mark the current section on the new elements.
   useEffect(() => {
@@ -140,7 +146,7 @@ function Bar() {
       update(scrollY());
       root.dataset.scrolling = "";
       window.clearTimeout(idle.current);
-      idle.current = window.setTimeout(() => delete root.dataset.scrolling, 1100);
+      idle.current = window.setTimeout(() => delete root.dataset.scrolling, 1200);
     };
     const lenis = lenisRef.current;
     lenis?.on("scroll", onScroll);
@@ -170,13 +176,29 @@ function Bar() {
     };
   }, [measure, pathname]);
 
-  // Hover opens the index; drag the thumb; click the rail or a mark to jump.
+  // Hover opens the index and keeps it open while the pointer is anywhere on
+  // the rail or the names (with a short grace period for the trip between
+  // them). Drag the thumb; click a name or a tick to jump there; click the
+  // rail strip to jump to that point of the page.
   useEffect(() => {
     const rail = railRef.current!;
+    const index = indexRef.current!;
     const thumb = thumbRef.current!;
     const root = rootRef.current!;
     let dragging = false;
     let grab = 0;
+    let closeTimer = 0;
+
+    const open = () => {
+      window.clearTimeout(closeTimer);
+      root.dataset.active = "";
+    };
+    const scheduleClose = () => {
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        if (!dragging) delete root.dataset.active;
+      }, CLOSE_DELAY);
+    };
 
     const toScroll = (clientY: number, offset: number) => {
       const g = geo.current;
@@ -185,83 +207,117 @@ function Bar() {
       return Math.min(1, Math.max(0, p)) * g.max;
     };
 
-    const onEnter = () => (root.dataset.active = "");
-    const onLeave = () => {
-      if (!dragging) delete root.dataset.active;
+    const jumpTo = (target: EventTarget | null) => {
+      const mark = (target as Element | null)?.closest<HTMLElement>("[data-top]");
+      if (!mark) return false;
+      scrollToTarget(Number(mark.dataset.top));
+      return true;
     };
-    const onDown = (e: PointerEvent) => {
+
+    const onRailDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
       e.preventDefault();
-      const g = geo.current;
-      const mark = (e.target as Element).closest<HTMLElement>("[data-mark]");
-      if (mark) {
-        scrollToTarget(Number(mark.dataset.top));
-        return;
-      }
+      if (jumpTo(e.target)) return;
       const tr = thumb.getBoundingClientRect();
-      if (e.clientY >= tr.top - 4 && e.clientY <= tr.bottom + 4) {
+      if (e.clientY >= tr.top - 6 && e.clientY <= tr.bottom + 6) {
         dragging = true;
         grab = e.clientY - tr.top;
         root.dataset.dragging = "";
         rail.setPointerCapture(e.pointerId);
         return;
       }
-      // Jump: centre the window on the click.
-      scrollToTarget(toScroll(e.clientY, g.thumbH / 2));
+      if (window.innerWidth - e.clientX <= JUMP_STRIP) {
+        scrollToTarget(toScroll(e.clientY, geo.current.thumbH / 2));
+      }
     };
-    const onMove = (e: PointerEvent) => {
+    const onRailMove = (e: PointerEvent) => {
       if (!dragging) return;
       scrollToTarget(toScroll(e.clientY, grab), { immediate: true });
     };
-    const onUp = (e: PointerEvent) => {
+    const onRailUp = (e: PointerEvent) => {
       if (!dragging) return;
       dragging = false;
       delete root.dataset.dragging;
       rail.releasePointerCapture(e.pointerId);
       const r = rail.getBoundingClientRect();
       const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-      if (!inside) delete root.dataset.active;
+      if (!inside) scheduleClose();
+    };
+    const onIndexDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      jumpTo(e.target);
     };
 
-    rail.addEventListener("pointerenter", onEnter);
-    rail.addEventListener("pointerleave", onLeave);
-    rail.addEventListener("pointerdown", onDown);
-    rail.addEventListener("pointermove", onMove);
-    rail.addEventListener("pointerup", onUp);
-    rail.addEventListener("pointercancel", onUp);
+    rail.addEventListener("pointerenter", open);
+    rail.addEventListener("pointerleave", scheduleClose);
+    index.addEventListener("pointerenter", open);
+    index.addEventListener("pointerleave", scheduleClose);
+    rail.addEventListener("pointerdown", onRailDown);
+    rail.addEventListener("pointermove", onRailMove);
+    rail.addEventListener("pointerup", onRailUp);
+    rail.addEventListener("pointercancel", onRailUp);
+    index.addEventListener("pointerdown", onIndexDown);
     return () => {
-      rail.removeEventListener("pointerenter", onEnter);
-      rail.removeEventListener("pointerleave", onLeave);
-      rail.removeEventListener("pointerdown", onDown);
-      rail.removeEventListener("pointermove", onMove);
-      rail.removeEventListener("pointerup", onUp);
-      rail.removeEventListener("pointercancel", onUp);
+      window.clearTimeout(closeTimer);
+      rail.removeEventListener("pointerenter", open);
+      rail.removeEventListener("pointerleave", scheduleClose);
+      index.removeEventListener("pointerenter", open);
+      index.removeEventListener("pointerleave", scheduleClose);
+      rail.removeEventListener("pointerdown", onRailDown);
+      rail.removeEventListener("pointermove", onRailMove);
+      rail.removeEventListener("pointerup", onRailUp);
+      rail.removeEventListener("pointercancel", onRailUp);
+      index.removeEventListener("pointerdown", onIndexDown);
     };
   }, []);
 
   return (
     <div ref={rootRef} className={s.bar} aria-hidden="true">
       <div className={s.plate} />
+
       <div ref={railRef} className={s.rail}>
         <span className={s.track} />
         <span ref={fillRef} className={s.fill} />
-        {marks.map((m, i) => (
+        {marks.map((m) => (
           <span
             key={`${m.label}-${m.top}`}
-            className={s.mark}
-            data-mark
+            className={s.tick}
             data-top={m.top}
             data-sub={m.sub ? "" : undefined}
-            style={{ transform: `translate3d(0, ${m.y}px, 0)`, "--i": i } as React.CSSProperties}
-          >
-            {m.showLabel && <span className={`mono ${s.markLabel}`}>{m.label}</span>}
-          </span>
+            style={{ transform: `translate3d(0, ${m.y}px, 0)` }}
+          />
         ))}
         <span ref={thumbRef} className={s.thumb} />
       </div>
-      <div ref={headRef} className={s.head}>
-        <span className={s.beam} />
-        <span ref={readoutRef} className={`mono ${s.readout}`} />
+
+      <div ref={indexRef} className={s.index}>
+        {marks.map((m, i) =>
+          m.showLabel ? (
+            <span
+              key={`${m.label}-${m.top}`}
+              className={`mono ${s.name}`}
+              data-top={m.top}
+              data-idx={i}
+              data-sub={m.sub ? "" : undefined}
+              style={{ top: m.y, "--i": i } as React.CSSProperties}
+            >
+              {m.label}
+            </span>
+          ) : null,
+        )}
+      </div>
+
+      <div className={s.overlay}>
+        <span ref={currentRef} className={s.current} />
+        <div ref={headRef} className={s.head}>
+          <span className={s.beam} />
+          <span className={`mono ${s.tag}`}>
+            <span ref={tagLabelRef} className={s.tagLabel} />
+            <span className={s.tagSep}>·</span>
+            <span ref={tagPctRef} />
+          </span>
+        </div>
       </div>
     </div>
   );
