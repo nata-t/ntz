@@ -1,0 +1,1071 @@
+<title>ntz Direction Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Nothing+You+Could+Do&family=Noto+Serif+Ethiopic:wght@400;600&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<style>
+  :root {
+    color-scheme: dark;
+    --paper: #F1EBDF;
+    --canary: #EFE2B4;
+    --pink: #EFD3CB;
+    --ink: #171614;
+    --ink-2: rgba(23, 22, 20, .64);
+    --rule: rgba(23, 22, 20, .2);
+    --ballpoint: #2B3FBF;
+    --sys: #0F0F0E;
+    --sys-raised: #1A1917;
+    --sys-ink: #ECE6D9;
+    --sys-mute: rgba(236, 230, 217, .6);
+    --sys-rule: rgba(236, 230, 217, .14);
+    --stamp: #D93A26;
+    --stamp-ink: #F2644D;
+    --scan: #F4FFF8;
+    --f-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --f-hand: "Nothing You Could Do", "Bradley Hand", "Segoe Print", cursive;
+    --f-eth: "Noto Serif Ethiopic", "Abyssinica SIL", "Nyala", serif;
+    --gutter: clamp(16px, 4vw, 56px);
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .09  0 0 0 0 .08  0 0 0 0 .07  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --e-out: cubic-bezier(.16, 1, .3, 1);
+    --e-scan: cubic-bezier(.65, 0, .35, 1);
+  }
+
+  html { background: var(--sys); }
+  body {
+    background: var(--sys);
+    color: var(--sys-ink);
+    font-family: var(--f-display);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  * { box-sizing: border-box; }
+  h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--stamp-ink); outline-offset: 3px; }
+
+  .band { padding-block: clamp(56px, 9vw, 120px); padding-inline: var(--gutter); }
+  .band.paper { background: var(--paper) var(--grain); color: var(--ink); }
+  .band.sys { background: var(--sys); color: var(--sys-ink); }
+  .wrap { max-width: 1240px; margin-inline: auto; }
+
+  .m {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    line-height: 1.45;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+  .dim { opacity: .62; }
+  .eth { font-family: var(--f-eth); text-transform: none; letter-spacing: 0; }
+  .hand { font-family: var(--f-hand); color: var(--ballpoint); letter-spacing: 0; text-transform: none; }
+
+  /* ── Section header grammar ─────────────────────────────── */
+  .sec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 24px 48px;
+    padding-top: 14px;
+    border-top: 1px solid currentColor;
+    margin-bottom: clamp(32px, 5vw, 64px);
+  }
+  .paper .sec-head { border-color: var(--rule); }
+  .sys .sec-head { border-color: var(--sys-rule); }
+  .sec-head h2 {
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .sec-head p.lede { max-width: 60ch; font-size: 17px; }
+  .paper .lede { color: var(--ink-2); }
+  .sys .lede { color: var(--sys-mute); }
+  .sec-label { display: flex; gap: 10px; margin-bottom: 14px; }
+
+  /* ── Masthead ───────────────────────────────────────────── */
+  .masthead { padding-block: 20px 0; padding-inline: var(--gutter); }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+    gap: 8px 24px; padding-bottom: 14px; border-bottom: 1px solid var(--sys-rule);
+  }
+  .wordmark { font-weight: 800; font-size: 22px; letter-spacing: -.04em; line-height: 1; }
+  .wordmark i { font-style: normal; color: var(--stamp-ink); }
+  .topbar .m { color: var(--sys-mute); }
+  .thesis {
+    padding-block: clamp(48px, 8vw, 104px) clamp(32px, 5vw, 56px);
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 32px; align-items: end;
+  }
+  .thesis h1 {
+    font-size: clamp(36px, 5.6vw, 76px);
+    font-weight: 600;
+    line-height: .98;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .thesis h1 em { font-style: normal; color: var(--stamp-ink); }
+  .thesis h1 .hand-word {
+    font-family: var(--f-hand); font-weight: 400; letter-spacing: 0;
+    color: var(--sys-ink); font-size: .9em;
+  }
+  .thesis aside { color: var(--sys-mute); font-size: 15px; max-width: 34ch; }
+
+  /* ── The scan stage ─────────────────────────────────────── */
+  .stage-band { padding-top: 0; }
+  .stage-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+  .stage-bar .m { color: var(--sys-mute); }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .btn {
+    font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+    background: transparent; border: 1px solid var(--sys-rule); color: var(--sys-ink);
+    padding: 9px 14px; cursor: pointer; transition: background .2s, border-color .2s, color .2s;
+  }
+  .btn:hover { background: var(--sys-ink); color: var(--sys); border-color: var(--sys-ink); }
+  .paper .btn { border-color: var(--rule); color: var(--ink); }
+  .paper .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .range { display: flex; align-items: center; gap: 10px; }
+  .range input { width: 160px; accent-color: var(--scan); }
+
+  .stage {
+    --scan-pos: 40%;
+    position: relative;
+    height: clamp(600px, 66vw, 780px);
+    overflow: hidden;
+    touch-action: none;
+    cursor: ns-resize;
+    user-select: none;
+    border: 1px solid var(--sys-rule);
+  }
+  .layer { --pad: clamp(18px, 3vw, 40px); position: absolute; inset: 0; padding: var(--pad); display: flex; flex-direction: column; }
+  .paper-layer { background: var(--paper) var(--grain); color: var(--ink); }
+  .sys-layer {
+    background: var(--sys); color: var(--sys-ink);
+    clip-path: inset(0 0 calc(100% - var(--scan-pos)) 0);
+    isolation: isolate;
+  }
+  .doc-head { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+  .sys-layer .doc-head { border-color: var(--sys-rule); }
+  .doc-head .right { text-align: right; }
+  .doc-title { font-weight: 700; font-size: 15px; letter-spacing: -.01em; text-transform: uppercase; }
+
+  .photo {
+    position: absolute;
+    right: clamp(18px, 3vw, 40px);
+    top: clamp(90px, 10vw, 112px);
+    width: clamp(96px, 15vw, 196px);
+    aspect-ratio: 3 / 4;
+    border: 1px dashed var(--ink-2);
+    display: grid; place-items: center; text-align: center;
+    padding: 10px;
+  }
+  .photo .m { position: absolute; top: 8px; left: 8px; font-size: 10px; }
+  .sys-layer .photo { background: var(--sys-ink); border: 0; color: var(--sys); }
+  .on-file {
+    font-family: var(--f-mono); font-weight: 500; font-size: clamp(10px, 1.1vw, 13px); letter-spacing: .08em;
+    border: 2px solid currentColor; padding: 4px 8px; transform: rotate(-8deg);
+  }
+  .paper-layer .on-file { color: var(--stamp); filter: url(#rough); mix-blend-mode: multiply; }
+
+  .fields { margin-top: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: clamp(10px, 1.6vw, 18px); padding-right: calc(clamp(96px, 15vw, 196px) + 32px); }
+  .field { display: grid; grid-template-columns: clamp(88px, 13vw, 170px) minmax(0, 1fr); align-items: end; gap: 12px; }
+  .field.name { min-height: clamp(84px, 13vw, 184px); position: relative; }
+  .field dt { display: flex; flex-direction: column; gap: 0; padding-bottom: 6px; }
+  .field dt .eth { font-size: 13px; opacity: .7; line-height: 1.2; }
+  .field dd { border-bottom: 1px solid var(--rule); min-height: 1.6em; padding-bottom: 2px; line-height: 1.05; }
+  .paper-layer .field dd { font-family: var(--f-hand); color: var(--ballpoint); font-size: clamp(20px, 2.6vw, 34px); }
+  .paper-layer .field.name dd { font-size: clamp(30px, 4.6vw, 64px); }
+  .paper-layer .field.name .eth { font-size: .5em; margin-left: .4em; color: var(--ballpoint); }
+  .sys-layer .field dd { font-family: var(--f-mono); font-size: clamp(13px, 1.5vw, 18px); text-transform: uppercase; letter-spacing: .03em; border-color: var(--sys-rule); }
+  .sys-layer .field.name dd { border: 0; }
+  .sys-layer .field.name dt { align-self: start; padding-top: 4px; }
+  .box {
+    display: inline-grid; place-items: center; width: .9em; height: .9em; border: 1.5px solid var(--ink);
+    font-size: .9em; line-height: 1; margin-right: .35em; vertical-align: -.05em;
+  }
+  .sys-layer .box { border-color: var(--sys-ink); font-family: var(--f-mono); font-size: .8em; }
+
+  .marquee {
+    position: absolute; left: calc(-1 * var(--pad)); width: 400%; bottom: -.04em;
+    pointer-events: none;
+    mix-blend-mode: difference; color: var(--sys-ink); z-index: 2;
+  }
+  .marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+  .marquee span {
+    display: block; white-space: nowrap; padding-right: .3em;
+    font-size: clamp(76px, 15vw, 210px); font-weight: 600; line-height: .82; letter-spacing: -.045em;
+  }
+  .marquee span.eth { font-family: var(--f-eth); font-weight: 600; letter-spacing: -.01em; font-size: clamp(60px, 11.5vw, 160px); line-height: 1.02; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .stamp {
+    display: inline-block;
+    font-family: var(--f-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--stamp); border: 2.5px solid currentColor; outline: 1px solid currentColor; outline-offset: 3px;
+    padding: 6px 12px; line-height: 1.35; text-align: center;
+    transform: rotate(var(--rot, -6deg));
+    filter: url(#rough);
+    mix-blend-mode: multiply;
+  }
+  .stamp.ink { color: var(--ink); }
+  .stamp .eth { font-weight: 600; }
+  .doc-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  .doc-foot .note { font-size: clamp(22px, 2.4vw, 30px); transform: rotate(-2deg); }
+  .received { font-size: clamp(10px, 1.1vw, 13px); }
+  .sys-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .sys-foot .m { color: var(--sys-mute); }
+  .sys-foot .ok { color: var(--stamp-ink); }
+
+  .dither, .pixels { position: absolute; left: 0; right: 0; pointer-events: none; }
+  .dither {
+    top: var(--scan-pos); height: 84px;
+    background-image: radial-gradient(circle, var(--ink) 0 1.1px, transparent 1.4px);
+    background-size: 5px 5px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.35) 45%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.35) 45%, transparent 100%);
+    opacity: .5; mix-blend-mode: multiply;
+  }
+  .pixels {
+    bottom: calc(100% - var(--scan-pos)); height: 36px;
+    background-image: linear-gradient(var(--sys-ink) 0 0);
+    background-size: 4px 4px;
+    background-image:
+      linear-gradient(90deg, transparent 0 1px, var(--sys) 1px 4px),
+      linear-gradient(transparent 0 1px, var(--sys) 1px 4px),
+      linear-gradient(var(--sys-ink), var(--sys-ink));
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.5), transparent);
+    mask-image: linear-gradient(to top, rgba(0,0,0,.5), transparent);
+    opacity: .5;
+  }
+  .beam {
+    position: absolute; left: 0; right: 0; top: var(--scan-pos); height: 2px; margin-top: -1px;
+    background: var(--scan);
+    box-shadow: 0 0 10px 1px rgba(244, 255, 248, .7), 0 0 48px 8px rgba(196, 255, 222, .22);
+    pointer-events: none;
+  }
+  .beam .m {
+    position: absolute; right: 10px; top: -22px; color: var(--scan); font-size: 10px;
+    background: var(--sys); padding: 2px 6px;
+  }
+  .stage-caption { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; color: var(--sys-mute); font-size: 14px; }
+  .stage-caption b { color: var(--sys-ink); font-weight: 600; }
+
+  /* ── Type ───────────────────────────────────────────────── */
+  .specimens { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) 32px; }
+  .spec { display: flex; flex-direction: column; gap: 14px; padding-top: 12px; border-top: 1px solid var(--rule); min-width: 0; }
+  .spec-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--ink-2); }
+  .spec.display { grid-column: 1 / -1; }
+  .spec.mono, .spec.hand-s { grid-column: span 6; }
+  .spec.ethi { grid-column: 1 / -1; }
+  .big-name {
+    font-size: clamp(64px, 13.5vw, 196px); font-weight: 600; letter-spacing: -.045em; line-height: .82;
+    overflow-wrap: anywhere;
+  }
+  .big-name i { font-style: normal; color: var(--stamp); }
+  .statement { font-size: clamp(24px, 3.2vw, 44px); font-weight: 500; line-height: 1.06; letter-spacing: -.02em; max-width: 26ch; text-wrap: balance; }
+  .statement em { font-style: normal; color: var(--stamp); }
+  .weights { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 22px; letter-spacing: -.02em; }
+  .mono-sample { font-family: var(--f-mono); font-size: clamp(15px, 1.6vw, 19px); line-height: 1.6; text-transform: uppercase; letter-spacing: .02em; }
+  .mono-sample span { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px dotted var(--rule); }
+  .hand-sample { font-size: clamp(40px, 5vw, 64px); line-height: 1.05; }
+  .hand-sample small { display: block; font-size: .5em; margin-top: .3em; }
+  .eth-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; }
+  .eth-name { font-family: var(--f-eth); font-size: clamp(52px, 7vw, 104px); font-weight: 600; line-height: 1.1; }
+  .numerals { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; text-align: center; }
+  .numerals b { display: block; font-family: var(--f-eth); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.1; }
+  .numerals .m { color: var(--ink-2); }
+  .note-small { color: var(--ink-2); font-size: 14px; max-width: 62ch; }
+
+  /* ── Color ──────────────────────────────────────────────── */
+  .palette { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: 32px; }
+  .group h3 { margin-bottom: 12px; color: var(--sys-mute); }
+  .swatches { display: grid; gap: 8px; }
+  .swatch { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .chip { height: 72px; border: 1px solid var(--sys-rule); }
+  .swatch .name { font-weight: 600; font-size: 15px; line-height: 1.2; }
+  .swatch .m { color: var(--sys-mute); }
+  .swatch .role { color: var(--sys-mute); font-size: 13px; line-height: 1.35; }
+  .rule-chip { background: var(--paper); position: relative; }
+  .rule-chip::after { content: ""; position: absolute; inset: 50% 10px auto; height: 1px; background: var(--rule); }
+  .scan-chip { background: var(--sys); position: relative; }
+  .scan-chip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--scan); box-shadow: 0 0 10px 1px rgba(244,255,248,.7), 0 0 30px 6px rgba(196,255,222,.2); }
+  .pairings { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .pair { padding: 18px; min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .pair p:first-child { font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+
+  /* ── Form grammar ───────────────────────────────────────── */
+  .kit { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 32px; align-items: start; }
+  .kit > * { min-width: 0; }
+  .kit-a { grid-column: span 5; display: grid; gap: 22px; }
+  .kit-b { grid-column: 7 / -1; }
+  .boxed { border: 1px solid var(--ink); padding: 8px 12px 10px; position: relative; }
+  .boxed .m { font-size: 10px; color: var(--ink-2); }
+  .boxed .hand { display: block; font-size: 30px; line-height: 1.1; margin-top: 4px; }
+  .fill { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: end; }
+  .fill .hand { border-bottom: 1px solid var(--ink); font-size: 26px; line-height: 1.1; padding-inline: 4px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 16px; }
+  .checks .hand { color: var(--ballpoint); }
+  .docno { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ink); padding-top: 8px; }
+  .perf { position: relative; height: 26px; margin-block: 8px; }
+  .perf::before { content: ""; position: absolute; left: 14px; right: 14px; top: 50%; border-top: 1.5px dashed var(--ink-2); }
+  .perf::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 0 50%, rgba(23,22,20,.14) 0 9px, transparent 9.5px),
+      radial-gradient(circle at 100% 50%, rgba(23,22,20,.14) 0 9px, transparent 9.5px);
+  }
+  .stamps { display: flex; flex-wrap: wrap; gap: 28px 32px; align-items: center; padding: 28px 8px 8px; }
+  .stamps button { background: none; border: 0; padding: 0; cursor: pointer; }
+  .stamp.lg { font-size: 15px; padding: 8px 16px; }
+  .kit-note { margin-top: 18px; color: var(--ink-2); font-size: 14px; }
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  .verbs { display: grid; gap: 0; }
+  .verb {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1.5fr); gap: 20px 40px;
+    padding-block: 28px; border-top: 1px solid var(--sys-rule); align-items: center;
+  }
+  .verb:last-child { border-bottom: 1px solid var(--sys-rule); }
+  .verb h3 { font-size: clamp(40px, 5vw, 68px); font-weight: 600; letter-spacing: -.04em; line-height: .9; }
+  .verb .use { color: var(--sys-mute); font-size: 15px; }
+  .verb .use .m { display: block; margin-top: 10px; color: var(--sys-ink); opacity: .8; }
+  .demo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+  .demo-box {
+    position: relative; height: 112px; overflow: hidden;
+    background: var(--paper) var(--grain); color: var(--ink);
+    display: grid; place-items: center; padding: 12px;
+  }
+  .type-line { font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .caret { display: inline-block; width: .6em; height: 1.1em; background: var(--ink); vertical-align: -.2em; margin-left: 2px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .typeset { display: flex; font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+  .typeset .w { display: inline-flex; overflow: clip; }
+  .typeset .c { display: inline-block; }
+  .mini-scan { position: absolute; inset: 0; }
+  .mini-scan .sys-half {
+    position: absolute; inset: 0; background: var(--sys); color: var(--sys-ink);
+    display: grid; place-items: center; clip-path: inset(0 0 calc(100% - var(--p, 0%)) 0);
+    font-family: var(--f-mono); font-size: 13px; letter-spacing: .04em;
+  }
+  .mini-scan .paper-half { position: absolute; inset: 0; clip-path: inset(var(--p, 0%) 0 0 0); display: grid; place-items: center; font-family: var(--f-hand); color: var(--ballpoint); font-size: 28px; }
+  .mini-scan .bar { position: absolute; left: 0; right: 0; top: var(--p, 0%); height: 2px; margin-top: -1px; background: var(--scan); box-shadow: 0 0 10px 1px rgba(244,255,248,.8), 0 0 30px 6px rgba(196,255,222,.25); }
+  .file-sheet {
+    width: 70%; height: 74px; background: var(--canary); box-shadow: 0 10px 22px -12px rgba(0,0,0,.5);
+    display: grid; place-items: center; transform-origin: 50% 0;
+  }
+  .demo-box.sysbg { background: var(--sys-raised); }
+
+  /* ── Plan ───────────────────────────────────────────────── */
+  .ledger { width: 100%; border-collapse: collapse; }
+  .ledger-scroll { overflow-x: auto; }
+  .ledger th, .ledger td { text-align: left; vertical-align: top; padding: 16px 16px 16px 0; border-top: 1px solid var(--rule); }
+  .ledger th { font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); padding-block: 0 10px; border: 0; }
+  .ledger td:first-child { width: 48px; font-family: var(--f-mono); font-size: 13px; color: var(--ink-2); }
+  .ledger td.sname { font-weight: 600; font-size: 20px; letter-spacing: -.02em; line-height: 1.15; width: 22%; }
+  .ledger td.sname small { display: block; font-family: var(--f-mono); font-size: 11px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
+  .ledger td.job { font-size: 15px; color: var(--ink-2); width: 34%; }
+  .ledger td.what { font-size: 15px; }
+  .ledger tr:last-child td { border-bottom: 1px solid var(--rule); }
+  .cut { margin-top: 20px; color: var(--ink-2); font-size: 14px; }
+
+  .files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--sys-rule); border: 1px solid var(--sys-rule); }
+  .file { background: var(--sys); padding: 28px 24px 24px; display: grid; grid-template-rows: 272px auto; gap: 22px; min-width: 0; }
+  .file .desk { display: grid; place-items: center; background: var(--sys-raised); position: relative; overflow: hidden; }
+  .file-meta { display: grid; gap: 8px; }
+  .file-idx { display: flex; align-items: baseline; gap: 10px; }
+  .file-idx b { font-family: var(--f-eth); font-weight: 400; font-size: 34px; line-height: 1; color: var(--stamp-ink); }
+  .file-idx .m { color: var(--sys-mute); }
+  .file h3 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+  .file .m.k { color: var(--sys-mute); }
+  .file p.comp { color: var(--sys-mute); font-size: 14px; line-height: 1.45; }
+
+  /* artifacts */
+  .art {
+    position: relative; background: var(--paper) var(--grain); color: var(--ink);
+    box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 22px 34px -20px rgba(0,0,0,.8);
+    transform: rotate(var(--tilt, -2deg));
+    font-family: var(--f-mono); font-size: 9px; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .art.canary { background-color: var(--canary); }
+  .art.pink { background-color: var(--pink); }
+  .ticket { width: 118px; height: 212px; padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; text-align: center; --tilt: -3deg; }
+  .ticket::before, .ticket::after {
+    content: ""; position: absolute; left: -7px; right: -7px; top: 58px; height: 14px;
+    background:
+      radial-gradient(circle at 0 50%, var(--sys-raised) 0 6px, transparent 6.5px),
+      radial-gradient(circle at 100% 50%, var(--sys-raised) 0 6px, transparent 6.5px);
+  }
+  .ticket::after { top: 160px; }
+  .ticket .rule { border-top: 1px dashed var(--ink-2); margin: 4px -4px; }
+  .ticket .big { font-family: var(--f-display); font-size: 54px; font-weight: 700; letter-spacing: -.05em; line-height: .85; text-transform: none; }
+  .barcode { height: 22px; margin-top: auto; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 5px, transparent 5px 6px, var(--ink) 6px 7px, transparent 7px 10px); }
+
+  .receipt { width: 128px; height: 222px; padding: 14px 12px 22px; display: flex; flex-direction: column; gap: 5px; --tilt: 2.5deg;
+    clip-path: polygon(0 0, 100% 0, 100% 95%, 93.75% 100%, 87.5% 95%, 81.25% 100%, 75% 95%, 68.75% 100%, 62.5% 95%, 56.25% 100%, 50% 95%, 43.75% 100%, 37.5% 95%, 31.25% 100%, 25% 95%, 18.75% 100%, 12.5% 95%, 6.25% 100%, 0 95%);
+  }
+  .receipt .row { display: flex; justify-content: space-between; }
+  .receipt svg { width: 100%; height: 40px; margin-block: 6px; }
+  .receipt .hand { font-size: 15px; text-transform: none; }
+
+  .bol { width: 168px; height: 222px; padding: 10px; display: grid; grid-template-rows: auto 1fr; gap: 6px; --tilt: -1.5deg; }
+  .bol .cells { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; border: 1px solid var(--ink); }
+  .bol .cell { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 3px 4px; font-size: 6.5px; display: flex; flex-direction: column; justify-content: space-between; }
+  .bol .cell:nth-child(2n) { border-right: 0; }
+  .bol .cell:nth-last-child(-n+2) { border-bottom: 0; }
+  .bol .cell .hand { font-size: 12px; line-height: 1; text-transform: none; }
+
+  .transcript { width: 160px; height: 214px; padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; --tilt: 1.5deg; }
+  .transcript .hdr { font-weight: 500; font-size: 9.5px; border-bottom: 1.5px solid var(--ink); padding-bottom: 6px; margin-bottom: 4px; }
+  .transcript .tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--rule); padding-block: 5px; align-items: end; }
+  .transcript .tr .hand { font-size: 14px; line-height: 1; text-transform: none; }
+  .transcript .seal { margin-top: auto; align-self: flex-end; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--stamp); display: grid; place-items: center; color: var(--stamp); font-size: 6px; filter: url(#rough); transform: rotate(-12deg); }
+
+  .trifold { display: flex; perspective: 600px; --tilt: -1deg; background: none; box-shadow: none; }
+  .trifold .panel {
+    width: 62px; height: 200px; background: var(--canary) var(--grain); padding: 10px 7px; display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 22px 30px -20px rgba(0,0,0,.8);
+  }
+  .trifold .panel:nth-child(1) { transform: rotateY(18deg); transform-origin: right center; background-image: linear-gradient(90deg, rgba(0,0,0,.07), transparent 60%), var(--grain); }
+  .trifold .panel:nth-child(2) { transform: rotateY(-8deg); }
+  .trifold .panel:nth-child(3) { transform: rotateY(18deg); transform-origin: left center; background-image: linear-gradient(270deg, rgba(0,0,0,.09), transparent 60%), var(--grain); }
+  .trifold .k { font-family: var(--f-display); font-weight: 800; font-size: 26px; letter-spacing: -.05em; text-transform: none; line-height: 1; }
+  .trifold .line { font-size: 7.5px; line-height: 1.25; }
+
+  .card { width: 176px; height: 200px; padding: 12px; --tilt: 3deg; }
+  .card .frame { position: absolute; inset: 10px; border: 1px solid rgba(23,22,20,.45); }
+  .card .inner { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+  .card .hand { font-size: 36px; line-height: .95; text-transform: none; }
+  .card .amp { font-family: var(--f-hand); font-size: 18px; color: var(--ballpoint); text-transform: none; }
+
+  /* ── Decisions ──────────────────────────────────────────── */
+  .decisions { display: grid; gap: 0; counter-reset: d; }
+  .decision { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px 28px; padding-block: 20px; border-top: 1px solid var(--rule); align-items: baseline; }
+  .decision:last-child { border-bottom: 1px solid var(--rule); }
+  .decision .n { font-family: var(--f-mono); font-size: 13px; color: var(--ink-2); }
+  .decision h3 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+  .decision p { color: var(--ink-2); font-size: 15px; }
+  .decision .opts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); }
+  .decision .opts span::before { content: ""; display: inline-block; width: 11px; height: 11px; border: 1.5px solid var(--ink); margin-right: 8px; vertical-align: -1px; }
+
+  .footer { padding: 28px var(--gutter) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; border-top: 1px solid var(--sys-rule); }
+  .footer .m { color: var(--sys-mute); }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 960px) {
+    .sec-head { grid-template-columns: 1fr; }
+    .thesis { grid-template-columns: 1fr; }
+    .palette { grid-template-columns: 1fr 1fr; }
+    .palette .group:last-child { grid-column: 1 / -1; }
+    .pairings { grid-template-columns: 1fr 1fr; }
+    .spec.mono, .spec.hand-s { grid-column: 1 / -1; }
+    .kit-a, .kit-b { grid-column: 1 / -1; }
+    .verb { grid-template-columns: 1fr; }
+    .files { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stage-caption { grid-template-columns: 1fr; }
+    .eth-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .stage { height: 640px; }
+    .fields { padding-right: 0; }
+    .field.name dd { padding-right: 84px; }
+    .photo { top: 96px; width: 72px; }
+    .field { grid-template-columns: 92px minmax(0, 1fr); }
+    .palette { grid-template-columns: 1fr; }
+    .files { grid-template-columns: 1fr; }
+    .decision { grid-template-columns: 28px minmax(0, 1fr); }
+    .decision > div:last-child { grid-column: 2; }
+    .ledger td.sname { width: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track, .caret { animation: none; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feComponentTransfer in="t" result="speck"><feFuncA type="discrete" tableValues="1 1 1 1 0 1 1 1"/></feComponentTransfer>
+    <feComposite in="d" in2="speck" operator="in"/>
+  </filter>
+</svg>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="topbar">
+      <p class="wordmark">ntz<i>.</i></p>
+      <p class="m">Direction board · proposal, nothing built yet</p>
+      <p class="m"><span class="eth" data-ethdate>ጥቅምት 9, 2019</span> · <span data-gdate>19 Oct 2026</span> · Addis <span data-time>—</span></p>
+    </div>
+    <div class="thesis">
+      <h1>Every project starts as <span class="hand-word">paper</span> and ends as <em>a system.</em></h1>
+      <aside>Concept: <strong>On File.</strong> The work Natnael ships replaces counters and paperwork, so each project is introduced as the paper object it digitized and scanned into the system it became.</aside>
+    </div>
+  </div>
+</header>
+
+<section class="band sys stage-band" aria-labelledby="scan-title">
+  <div class="wrap">
+    <div class="stage-bar">
+      <p class="m" id="scan-title">Signature moment · The Scan</p>
+      <div class="controls">
+        <button class="btn" id="play" type="button">Play load + scan</button>
+        <label class="range m" for="scanpos">Scan line <input id="scanpos" type="range" min="0" max="100" value="40"></label>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="layer paper-layer">
+        <div class="doc-head">
+          <p class="doc-title" data-print>Form NTZ-01 · Engineer on file</p>
+          <p class="m right">Nº NTZ-2019-001</p>
+          <p class="m dim">Complete in ink. Block capitals not required.</p>
+          <p class="m dim right">Page 1 / 1</p>
+        </div>
+        <div class="photo"><span class="m">ፎቶ / Photo</span><span class="on-file">ON FILE</span></div>
+        <dl class="fields">
+          <div class="field name"><dt><span class="m">Name</span><span class="eth">ስም</span></dt><dd data-write>Natnael Tadele<span class="eth">ናትናኤል ታደለ</span></dd></div>
+          <div class="field"><dt><span class="m">Occupation</span><span class="eth">ሙያ</span></dt><dd data-write>Software Engineer</dd></div>
+          <div class="field"><dt><span class="m">Based in</span><span class="eth">አድራሻ</span></dt><dd data-write>Addis Ababa, Ethiopia</dd></div>
+          <div class="field"><dt><span class="m">Works in</span></dt><dd data-write>TypeScript, Go</dd></div>
+          <div class="field"><dt><span class="m">Status</span></dt><dd data-write><span class="box">✓</span>Available for work</dd></div>
+        </dl>
+        <div class="doc-foot">
+          <p class="hand note" data-write>Scroll to scan ↓</p>
+          <p class="stamp received" id="received" style="--rot:-7deg">Received<br><span class="eth" data-ethdate>ጥቅምት 9, 2019</span> · <span data-gdate>19 Oct 2026</span></p>
+        </div>
+      </div>
+
+      <div class="layer sys-layer" aria-hidden="true">
+        <div class="doc-head">
+          <p class="doc-title">Record 001 · Synced</p>
+          <p class="m right">NTZ / Software Engineer</p>
+          <p class="m" style="color:var(--sys-mute)">Source: Form NTZ-01</p>
+          <p class="m right" style="color:var(--sys-mute)">Addis <span data-time>—</span></p>
+        </div>
+        <div class="photo"><span class="m">IMG_001</span><span class="on-file">ON FILE</span></div>
+        <dl class="fields">
+          <div class="field name"><dt><span class="m">name</span></dt><dd></dd>
+            <div class="marquee"><div class="marquee-track">
+              <span>Natnael Tadele —</span><span class="eth">ናትናኤል ታደለ —</span><span>Natnael Tadele —</span><span class="eth">ናትናኤል ታደለ —</span>
+            </div></div>
+          </div>
+          <div class="field"><dt><span class="m">occupation</span></dt><dd>software_engineer</dd></div>
+          <div class="field"><dt><span class="m">based_in</span></dt><dd>Addis Ababa, ET · UTC+3</dd></div>
+          <div class="field"><dt><span class="m">works_in</span></dt><dd>[ "typescript", "go" ]</dd></div>
+          <div class="field"><dt><span class="m">status</span></dt><dd><span class="box">✓</span>available = true</dd></div>
+        </dl>
+        <div class="sys-foot">
+          <p class="m">39 banks · 6 branches + HQ · 3 national platforms</p>
+          <p class="m ok">● Live</p>
+        </div>
+      </div>
+
+      <div class="pixels" aria-hidden="true"></div>
+      <div class="dither" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"><span class="m">Scan</span></div>
+    </div>
+
+    <div class="stage-caption">
+      <p><b>Load.</b> The form prints: rules draw, labels type, ballpoint handwriting fills each field, the stamp lands with today's date in both calendars.</p>
+      <p><b>Scroll.</b> In the build the hero pins for ~120vh and the bar follows your scroll. Above it the document is the system; below it, still paper. Drag the stage here to feel it.</p>
+      <p><b>What WebGL adds.</b> This demo is the DOM fallback (clip-path plus a dot band). In the build, one shader turns the paper's actual ink and fibers into dither, then pixels, at the bar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" aria-labelledby="type-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="m sec-label"><span>Identity</span><span class="dim">Type</span></p><h2 id="type-h">Four voices, each with one job</h2></div>
+      <p class="lede">A newspaper grotesk carries the system at poster scale, a business-machine mono types the data, a ballpoint hand fills in the paper, and Ethiopic serif carries the name and the indices. The contrast between 300px names and 12px labels does most of the work.</p>
+    </div>
+
+    <div class="specimens">
+      <div class="spec display">
+        <div class="spec-head m"><span>Display / UI · Schibsted Grotesk 400–900</span><span>Marquee 300px → 28vw · tracking −4.5% · leading 0.82</span></div>
+        <p class="big-name">Natnael Tadele<i>.</i></p>
+        <p class="statement">I build the software behind Ethiopian banks, shipping lines and classrooms <em>— and the interfaces people use to reach it.</em></p>
+        <div class="weights"><span style="font-weight:400">Regular 400</span><span style="font-weight:500">Medium 500</span><span style="font-weight:600">Semibold 600</span><span style="font-weight:800">Extrabold 800</span></div>
+      </div>
+
+      <div class="spec mono">
+        <div class="spec-head m"><span>Data · IBM Plex Mono 400/500</span><span>Labels 12px uppercase · +4%</span></div>
+        <div class="mono-sample">
+          <span><b style="font-weight:500">Client</b><i style="font-style:normal">Commercial Bank of Ethiopia</i></span>
+          <span><b style="font-weight:500">Year</b><i style="font-style:normal">2026</i></span>
+          <span><b style="font-weight:500">Scale</b><i style="font-style:normal">06 branches + HQ</i></span>
+          <span><b style="font-weight:500">Stack</b><i style="font-style:normal">Go · Gin · SQL Server</i></span>
+        </div>
+      </div>
+
+      <div class="spec hand-s">
+        <div class="spec-head m"><span>Hand · Nothing You Could Do</span><span>Ballpoint blue, paper only</span></div>
+        <p class="hand hand-sample">Natnael Tadele<small>Available for work ✓</small></p>
+        <p class="note-small">Only ever a value someone wrote into a form. It never appears on the system side, never in a heading.</p>
+      </div>
+
+      <div class="spec ethi">
+        <div class="spec-head m"><span>Ethiopic · Noto Serif Ethiopic, subset to ~40 glyphs</span><span>Name · bilingual labels · Ge'ez indices</span></div>
+        <div class="eth-row">
+          <p class="eth-name">ናትናኤል ታደለ</p>
+          <div class="numerals" role="list" aria-label="Project indices">
+            <div role="listitem"><b>፩</b><span class="m">01</span></div>
+            <div role="listitem"><b>፪</b><span class="m">02</span></div>
+            <div role="listitem"><b>፫</b><span class="m">03</span></div>
+            <div role="listitem"><b>፬</b><span class="m">04</span></div>
+            <div role="listitem"><b>፭</b><span class="m">05</span></div>
+            <div role="listitem"><b>፮</b><span class="m">06</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sys" aria-labelledby="color-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="m sec-label"><span>Identity</span><span class="dim">Color</span></p><h2 id="color-h">Two worlds, one accent</h2></div>
+      <p class="lede">Paper takes the sheets of a carbon-copy form: white, canary, pink. The system is black with paper-colored text, so the paper survives the scan as type. Stamp red is the only saturated color; ballpoint blue exists only as handwriting.</p>
+    </div>
+    <div class="palette">
+      <div class="group">
+        <h3 class="m">Paper world</h3>
+        <div class="swatches">
+          <div class="swatch"><div class="chip" style="background:var(--paper) var(--grain)"></div><div><p class="name">Paper</p><p class="m">#F1EBDF</p><p class="role">Sheet one; the hero and every artifact's default</p></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--canary)"></div><div><p class="name">Canary</p><p class="m">#EFE2B4</p><p class="role">Sheet two; files ፪ and ፭</p></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--pink)"></div><div><p class="name">Pink</p><p class="m">#EFD3CB</p><p class="role">Sheet three; files ፫ and ፮</p></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div><p class="name">Ink</p><p class="m">#171614</p><p class="role">Printed text and form rules</p></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--ballpoint)"></div><div><p class="name">Ballpoint</p><p class="m">#2B3FBF</p><p class="role">Handwriting only</p></div></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3 class="m">System world</h3>
+        <div class="swatches">
+          <div class="swatch"><div class="chip" style="background:var(--sys)"></div><div><p class="name">System</p><p class="m">#0F0F0E</p><p class="role">Ground after the scan</p></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--sys-raised)"></div><div><p class="name">Raised</p><p class="m">#1A1917</p><p class="role">The desk the artifacts sit on</p></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--sys-ink)"></div><div><p class="name">System ink</p><p class="m">#ECE6D9</p><p class="role">Text: the paper color, carried over</p></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--sys-mute)"></div><div><p class="name">Mute</p><p class="m">ink 60%</p><p class="role">Secondary text, labels</p></div></div>
+        </div>
+      </div>
+      <div class="group">
+        <h3 class="m">Shared</h3>
+        <div class="swatches">
+          <div class="swatch"><div class="chip" style="background:var(--stamp)"></div><div><p class="name">Stamp</p><p class="m">#D93A26</p><p class="role">Stamps on paper, key words on system</p></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--stamp-ink)"></div><div><p class="name">Stamp ink</p><p class="m">#F2644D</p><p class="role">Small red text on black (AA)</p></div></div>
+          <div class="swatch"><div class="chip scan-chip"></div><div><p class="name">Scan</p><p class="m">#F4FFF8</p><p class="role">The bar; the only glow anywhere</p></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pairings" aria-label="Color pairings in use">
+      <div class="pair" style="background:var(--paper) var(--grain);color:var(--ink)"><p>Paper / ink</p><p class="m">Hero, artifacts</p></div>
+      <div class="pair" style="background:var(--canary);color:var(--ballpoint)"><p class="hand" style="font-weight:400;font-size:30px">Canary / pen</p><p class="m" style="color:var(--ink)">Filled fields</p></div>
+      <div class="pair" style="background:var(--sys);color:var(--sys-ink);border:1px solid var(--sys-rule)"><p>System / <span style="color:var(--stamp-ink)">stamp</span></p><p class="m" style="color:var(--sys-mute)">Statement, titles</p></div>
+      <div class="pair" style="background:var(--pink);color:var(--stamp)"><p style="letter-spacing:.02em;font-family:var(--f-mono);font-weight:500;font-size:20px">RECEIVED</p><p class="m" style="color:var(--ink)">Stamps on carbon</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" aria-labelledby="form-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="m sec-label"><span>Identity</span><span class="dim">Micro-detail</span></p><h2 id="form-h">Form grammar instead of HUD grammar</h2></div>
+      <p class="lede">The small details speak one language: the vocabulary of forms. Boxed fields with corner labels, fill-in lines, checkboxes, document numbers, perforations and stamps. On the system side the same grammar survives as hairlines and mono labels.</p>
+    </div>
+    <div class="kit">
+      <div class="kit-a">
+        <div class="boxed"><span class="m">Client / ደንበኛ</span><span class="hand">Commercial Bank of Ethiopia</span></div>
+        <div class="fill"><span class="m">Live in</span><span class="hand">6 smart branches + head office</span></div>
+        <div class="checks"><span><span class="box">✓</span>Confidential</span><span><span class="box"></span>Public link</span><span><span class="box">✓</span>Live</span></div>
+        <div class="docno m"><span>Nº NTZ-2019-001</span><span>File ፩ / 01</span><span>Sheet 1 of 3</span></div>
+      </div>
+      <div class="kit-b">
+        <div class="perf" aria-hidden="true"></div>
+        <div class="stamps" aria-label="Stamps (select to replay)">
+          <button type="button" data-stamp aria-label="Replay Received stamp"><span class="stamp lg" style="--rot:-6deg">Received</span></button>
+          <button type="button" data-stamp aria-label="Replay Live stamp"><span class="stamp lg" style="--rot:4deg">Live ↗</span></button>
+          <button type="button" data-stamp aria-label="Replay Confidential stamp"><span class="stamp lg ink" style="--rot:-3deg">Confidential</span></button>
+          <button type="button" data-stamp aria-label="Replay Copied stamp"><span class="stamp lg" style="--rot:7deg">Copied</span></button>
+        </div>
+        <p class="kit-note">Stamps carry state: <strong>Live</strong> links out, <strong>Confidential</strong> marks the bank systems that can't be shown, <strong>Copied</strong> confirms the email went to your clipboard. Select one to replay it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sys" aria-labelledby="motion-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="m sec-label"><span>Identity</span><span class="dim">Motion</span></p><h2 id="motion-h">Print, scan, stamp, file</h2></div>
+      <p class="lede">Four verbs cover every animation on the site. Scroll scrubs only where scrolling means something; everything else plays once. Nothing floats or idles.</p>
+    </div>
+    <div class="verbs">
+      <div class="verb">
+        <h3>Print</h3>
+        <p class="use">Things arriving. Headlines typeset sideways in nested word and letter masks; mono labels type behind a block caret.<span class="m">0.6–0.9s · expo.out · caret steps()</span></p>
+        <div class="demo">
+          <div class="demo-box" id="demo-print">
+            <div style="display:grid;gap:10px;justify-items:start">
+              <p class="type-line"><span data-type>File ፩ · Smart Branch · 2026</span><span class="caret" aria-hidden="true"></span></p>
+              <p class="typeset" data-typeset>Smart Branch</p>
+            </div>
+          </div>
+          <button class="btn" type="button" data-replay="print">Replay</button>
+        </div>
+      </div>
+      <div class="verb">
+        <h3>Scan</h3>
+        <p class="use">Paper becoming system. Scroll-scrubbed in the hero; timed in page transitions and on project hover.<span class="m">1.1s · power2.inOut · or scrub</span></p>
+        <div class="demo">
+          <div class="demo-box" id="demo-scan">
+            <div class="mini-scan">
+              <div class="paper-half">Smart Branch</div>
+              <div class="sys-half">SMART_BRANCH · LIVE</div>
+              <div class="bar"></div>
+            </div>
+          </div>
+          <button class="btn" type="button" data-replay="scan">Replay</button>
+        </div>
+      </div>
+      <div class="verb">
+        <h3>Stamp</h3>
+        <p class="use">Confirmation. The hero's received stamp, a project's status, a copied email. Rare on purpose.<span class="m">0.14s · 1.3 → 1 · slight rotation</span></p>
+        <div class="demo">
+          <div class="demo-box" id="demo-stamp"><span class="stamp lg" style="--rot:-6deg">Received</span></div>
+          <button class="btn" type="button" data-replay="stamp">Replay</button>
+        </div>
+      </div>
+      <div class="verb">
+        <h3>File</h3>
+        <p class="use">Things leaving. The page slides up and compresses into a strip, which becomes the scan bar for the next page.<span class="m">0.7s · power3.in → scan</span></p>
+        <div class="demo">
+          <div class="demo-box sysbg" id="demo-file"><div class="file-sheet"><span class="m" style="color:var(--ink)">File ፪ · Voice Guidance</span></div></div>
+          <button class="btn" type="button" data-replay="file">Replay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="m sec-label"><span>Plan</span><span class="dim">Home</span></p><h2 id="plan-h">Five sections, one job each</h2></div>
+      <p class="lede">Everything that couldn't justify itself is cut. The loader isn't a separate screen: the intake form printing is the loading state.</p>
+    </div>
+    <div class="ledger-scroll">
+      <table class="ledger">
+        <thead><tr><th scope="col">§</th><th scope="col">Section</th><th scope="col">Job</th><th scope="col">What's in it</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td class="sname">Loader<small>Print</small></td><td class="job">Hide font and texture loading without a spinner</td><td class="what">The form's header prints its document number while the hand font and hero texture load. Returning visitors get it at triple speed; any input fast-forwards.</td></tr>
+          <tr><td>1</td><td class="sname">Intake form<small>Paper</small></td><td class="job">Who, what and where in three seconds</td><td class="what">Name in Latin and Amharic, occupation, city, languages, availability, photo box, the received stamp.</td></tr>
+          <tr><td>2</td><td class="sname">The Scan → statement<small>Scan · scrub</small></td><td class="job">The turn; state the thesis</td><td class="what">Marquee name through the photo box; the statement fills in stamp red as you scroll; 39 banks · 6 branches + HQ · 3 national platforms.</td></tr>
+          <tr><td>3</td><td class="sname">On file<small>System · stacking</small></td><td class="job">Proof, and the way into each case study</td><td class="what">Six files stack as sticky sheets: the paper artifact beside its system card. A giant Ge'ez index updates as they stack. Hover runs a mini scan; select opens the case.</td></tr>
+          <tr><td>4</td><td class="sname">Desk<small>About</small></td><td class="job">Credibility for a recruiter or a client</td><td class="what">Two-paragraph bio, experience as a ruled ledger (Moti Engineering, Koket Investment, Alpha ICT Tech), education, skills in five typed groups, CV.</td></tr>
+          <tr><td>5</td><td class="sname">Your turn<small>Contact + footer</small></td><td class="job">Conversion</td><td class="what">A closing marquee and a blank intake form whose fields are the links: email (select to copy), Telegram, LinkedIn, GitHub, CV. Addis time in both clocks.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cut"><strong>Cut:</strong> services, testimonials, the 50-logo skills grid, a blog, a separate numbers section. Projects left out: Jewelry Shop, Finot Hulentenawi Lemat, the Remedial Tutorial bot, Boss Burger ERP.</p>
+  </div>
+</section>
+
+<section class="band sys" aria-labelledby="files-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="m sec-label"><span>Plan</span><span class="dim">Case studies</span></p><h2 id="files-h">Six files, six paper objects</h2></div>
+      <p class="lede">Each project is drawn in code as the paper thing it replaced, printed on its carbon sheet, and its case study is composed around that object. Shared parts (before, built, facts, evidence, stack, next file), different layouts.</p>
+    </div>
+    <div class="files">
+      <article class="file">
+        <div class="desk">
+          <div class="art ticket">
+            <span>CBE · Smart branch</span><span class="dim">Queue</span>
+            <div class="rule"></div>
+            <span class="dim">Now serving</span>
+            <span class="big">06</span>
+            <span>+ HQ</span>
+            <div class="rule"></div>
+            <div class="barcode"></div>
+          </div>
+        </div>
+        <div class="file-meta">
+          <div class="file-idx"><b aria-hidden="true">፩</b><span class="m">01 · Banking · 2026</span></div>
+          <h3>Smart Branch</h3>
+          <p class="m k">Queue ticket · white · confidential</p>
+          <p class="comp">A narrow perforated roll down the center of the page; facts read "now serving 06 + HQ".</p>
+        </div>
+      </article>
+      <article class="file">
+        <div class="desk">
+          <div class="art receipt canary">
+            <div class="row"><span>ATM</span><span>Voice</span></div>
+            <span class="dim">Guidance enabled</span>
+            <svg viewBox="0 0 104 40" aria-hidden="true"><g fill="#171614">
+              <rect x="0" y="17" width="2" height="6"/><rect x="4" y="13" width="2" height="14"/><rect x="8" y="8" width="2" height="24"/><rect x="12" y="15" width="2" height="10"/><rect x="16" y="4" width="2" height="32"/><rect x="20" y="11" width="2" height="18"/><rect x="24" y="16" width="2" height="8"/><rect x="28" y="6" width="2" height="28"/><rect x="32" y="12" width="2" height="16"/><rect x="36" y="2" width="2" height="36"/><rect x="40" y="9" width="2" height="22"/><rect x="44" y="14" width="2" height="12"/><rect x="48" y="7" width="2" height="26"/><rect x="52" y="17" width="2" height="6"/><rect x="56" y="10" width="2" height="20"/><rect x="60" y="5" width="2" height="30"/><rect x="64" y="13" width="2" height="14"/><rect x="68" y="16" width="2" height="8"/><rect x="72" y="8" width="2" height="24"/><rect x="76" y="12" width="2" height="16"/><rect x="80" y="15" width="2" height="10"/><rect x="84" y="6" width="2" height="28"/><rect x="88" y="14" width="2" height="12"/><rect x="92" y="17" width="2" height="6"/><rect x="96" y="12" width="2" height="16"/><rect x="100" y="18" width="2" height="4"/></g></svg>
+            <div class="row"><span>Banks</span><span>39</span></div>
+            <div class="row"><span>ATMs</span><span>1,000s</span></div>
+            <span class="hand" style="margin-top:auto">read aloud</span>
+          </div>
+        </div>
+        <div class="file-meta">
+          <div class="file-idx"><b aria-hidden="true">፪</b><span class="m">02 · Accessibility · 2026</span></div>
+          <h3>Voice Guidance</h3>
+          <p class="m k">ATM receipt · canary · confidential</p>
+          <p class="comp">Horizontal: a waveform runs the page and draws with scroll, plus a "read this page aloud" control using the browser's own speech.</p>
+        </div>
+      </article>
+      <article class="file">
+        <div class="desk">
+          <div class="art bol pink">
+            <span style="font-weight:500">Bill of lading · ESL</span>
+            <div class="cells">
+              <div class="cell"><span>Client</span><span class="hand">service request</span></div>
+              <div class="cell"><span>Staff</span><span class="hand">workflow</span></div>
+              <div class="cell"><span>Admin</span><span class="hand">all of it</span></div>
+              <div class="cell"><span>Tracking</span><span class="hand">online</span></div>
+              <div class="cell"><span>Carrier</span><span class="hand">ESL</span></div>
+              <div class="cell"><span>Link</span><span class="hand">esl.et</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="file-meta">
+          <div class="file-idx"><b aria-hidden="true">፫</b><span class="m">03 · Logistics · 2025</span></div>
+          <h3>Ethiopian Shipping &amp; Logistics</h3>
+          <p class="m k">Bill of lading · pink · live</p>
+          <p class="comp">A box grid: shipper, consignee and port fields become the page's content blocks around real screenshots.</p>
+        </div>
+      </article>
+      <article class="file">
+        <div class="desk">
+          <div class="art transcript">
+            <span class="hdr">BMLA · Academic record</span>
+            <div class="tr"><span>Student</span><span class="hand">✓</span></div>
+            <div class="tr"><span>Instructor</span><span class="hand">✓</span></div>
+            <div class="tr"><span>Admin</span><span class="hand">✓</span></div>
+            <div class="tr"><span>Assessments</span><span class="hand">online</span></div>
+            <div class="seal">BMLA</div>
+          </div>
+        </div>
+        <div class="file-meta">
+          <div class="file-idx"><b aria-hidden="true">፬</b><span class="m">04 · Education · 2025</span></div>
+          <h3>Babogaya Maritime Academy</h3>
+          <p class="m k">Transcript · white · live</p>
+          <p class="comp">Tabular: what was built and the screenshots are laid out as rows of a grade report.</p>
+        </div>
+      </article>
+      <article class="file">
+        <div class="desk">
+          <div class="art trifold">
+            <div class="panel"><span class="k">K</span><span class="line">Design &amp; build</span></div>
+            <div class="panel"><span class="line">Koket Investment</span><span class="line">Digital solutions</span></div>
+            <div class="panel"><span class="line">Profile</span><span class="line">Trading</span></div>
+          </div>
+        </div>
+        <div class="file-meta">
+          <div class="file-idx"><b aria-hidden="true">፭</b><span class="m">05 · Corporate · 2025</span></div>
+          <h3>Koket Investment</h3>
+          <p class="m k">Company profile · canary · live</p>
+          <p class="comp">The tri-fold opens with scroll into the three business lines.</p>
+        </div>
+      </article>
+      <article class="file">
+        <div class="desk">
+          <div class="art card pink">
+            <div class="frame"></div>
+            <div class="inner">
+              <span>With love from</span>
+              <span class="hand">Thank you</span>
+              <span class="amp">Minte &amp; Geni</span>
+            </div>
+          </div>
+        </div>
+        <div class="file-meta">
+          <div class="file-idx"><b aria-hidden="true">፮</b><span class="m">06 · Personal · year to confirm</span></div>
+          <h3>Minte &amp; Geni</h3>
+          <p class="m k">Thank-you card · pink · live</p>
+          <p class="comp">The softest page: an envelope opens and handwriting is allowed to lead.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" aria-labelledby="dec-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="m sec-label"><span>Before building</span><span class="dim">Your call</span></p><h2 id="dec-h">Six decisions to fill in</h2></div>
+      <p class="lede">The build starts once these are answered. Defaults in bold are what I'll do if you say "go".</p>
+    </div>
+    <div class="decisions">
+      <div class="decision"><span class="n">1</span><h3>The concept</h3><div><p>On File: paper → scan → system, with onseis as the paper world and alexfolio as the system world.</p><div class="opts"><span><strong>Approve</strong></span><span>Redirect</span></div></div></div>
+      <div class="decision"><span class="n">2</span><h3>Ethiopian details</h3><div><p>Ge'ez indices, both calendars, the Ethiopian clock. Confirm the spelling ናትናኤል ታደለ.</p><div class="opts"><span><strong>Keep</strong></span><span>Drop</span></div></div></div>
+      <div class="decision"><span class="n">3</span><h3>Portrait</h3><div><p>Send a photo and the name marquee runs through it in black and white. Without one, the box is stamped "on file".</p><div class="opts"><span>I'll send one</span><span><strong>Use the stamp</strong></span></div></div></div>
+      <div class="decision"><span class="n">4</span><h3>Screenshots</h3><div><p>Capture esl.et, bmla.esl.et, koketinvestment.com and minte-and-geni.vercel.app as case-study evidence.</p><div class="opts"><span><strong>Capture</strong></span><span>Don't</span></div></div></div>
+      <div class="decision"><span class="n">5</span><h3>Copy to confirm</h3><div><p>Years for ESL, BMLA, Koket and Minte &amp; Geni; each project's "before" line; the availability line.</p><div class="opts"><span>I'll correct them</span><span><strong>Ship drafts, mark for review</strong></span></div></div></div>
+      <div class="decision"><span class="n">6</span><h3>Cut projects</h3><div><p>Jewelry Shop, Finot Hulentenawi Lemat, Remedial Tutorial bot, Boss Burger ERP. Each would need a full case study.</p><div class="opts"><span><strong>Keep cut</strong></span><span>Bring some back</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="m">ntz · direction board · docs/design-direction.md</p>
+  <p class="m"><span class="eth" data-ethdate>ጥቅምት 9, 2019</span> · <span data-gdate>19 Oct 2026</span></p>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ── Ethiopian calendar + Addis time ─────────────────────────
+  const ETH_MONTHS = ["መስከረም","ጥቅምት","ኅዳር","ታኅሣሥ","ጥር","የካቲት","መጋቢት","ሚያዝያ","ግንቦት","ሰኔ","ሐምሌ","ነሐሴ","ጳጉሜ"];
+  const G_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function addisParts(date) {
+    const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Addis_Ababa", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+    const p = Object.fromEntries(f.formatToParts(date).map(x => [x.type, x.value]));
+    return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour, min: +p.minute };
+  }
+  function toEthiopian(y, m, d) {
+    const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+    const jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+    const r = (jdn - 1723856) % 1461;
+    const n = (r % 365) + 365 * Math.floor(r / 1460);
+    const year = 4 * Math.floor((jdn - 1723856) / 1461) + Math.floor(r / 365) - Math.floor(r / 1460);
+    return { year, month: Math.floor(n / 30) + 1, day: (n % 30) + 1 };
+  }
+  function paintDates() {
+    const t = addisParts(new Date());
+    const e = toEthiopian(t.y, t.m, t.d);
+    const eth = `${ETH_MONTHS[e.month - 1]} ${e.day}, ${e.year}`;
+    const greg = `${t.d} ${G_MONTHS[t.m - 1]} ${t.y}`;
+    const ethHour = ((t.h + 6) % 12) || 12;
+    const part = t.h >= 6 && t.h < 12 ? "ጠዋት" : t.h >= 12 && t.h < 18 ? "ከሰዓት" : t.h >= 18 ? "ማታ" : "ሌሊት";
+    const mm = String(t.min).padStart(2, "0");
+    const time = `${String(t.h).padStart(2, "0")}:${mm} EAT · ${ethHour}:${mm} ${part}`;
+    document.querySelectorAll("[data-ethdate]").forEach(el => el.textContent = eth);
+    document.querySelectorAll("[data-gdate]").forEach(el => el.textContent = greg);
+    document.querySelectorAll("[data-time]").forEach(el => el.textContent = time);
+  }
+  paintDates();
+  setInterval(paintDates, 30000);
+
+  // ── Scan stage ──────────────────────────────────────────────
+  const stage = document.getElementById("stage");
+  const range = document.getElementById("scanpos");
+  let scan = 40;
+  const setScan = v => { scan = Math.max(0, Math.min(100, v)); stage.style.setProperty("--scan-pos", scan + "%"); range.value = Math.round(scan); };
+  setScan(40);
+  range.addEventListener("input", () => { cancelTween(); setScan(+range.value); });
+
+  let dragging = false;
+  const fromPointer = e => { const r = stage.getBoundingClientRect(); setScan(((e.clientY - r.top) / r.height) * 100); };
+  stage.addEventListener("pointerdown", e => { cancelTween(); dragging = true; stage.setPointerCapture(e.pointerId); fromPointer(e); });
+  stage.addEventListener("pointermove", e => { if (dragging) fromPointer(e); });
+  stage.addEventListener("pointerup", () => { dragging = false; });
+  stage.addEventListener("pointercancel", () => { dragging = false; });
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let raf = 0;
+  function cancelTween() { cancelAnimationFrame(raf); raf = 0; }
+  function tweenScan(to, ms) {
+    return new Promise(res => {
+      cancelTween();
+      const from = scan, t0 = performance.now();
+      const step = now => {
+        const k = Math.min(1, (now - t0) / ms);
+        setScan(from + (to - from) * ease(k));
+        if (k < 1) raf = requestAnimationFrame(step); else { raf = 0; res(); }
+      };
+      raf = requestAnimationFrame(step);
+    });
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  const writes = [...stage.querySelectorAll(".paper-layer [data-write]")];
+  const stampEl = document.getElementById("received");
+  const printEl = stage.querySelector("[data-print]");
+  const rules = [...stage.querySelectorAll(".paper-layer .field dd, .paper-layer .doc-head")];
+
+  let playing = false;
+  document.getElementById("play").addEventListener("click", async () => {
+    if (playing) return;
+    if (reduce) { setScan(100); return; }
+    playing = true;
+    setScan(0);
+    writes.forEach(el => el.style.clipPath = "inset(-20% 100% -20% 0)");
+    stampEl.style.opacity = "0";
+    const text = printEl.textContent;
+    printEl.textContent = "";
+    rules.forEach(el => el.animate([{ borderBottomColor: "transparent" }, { borderBottomColor: "rgba(23,22,20,.2)" }], { duration: 500, fill: "none" }));
+    await wait(250);
+    for (let i = 0; i <= text.length; i++) { printEl.textContent = text.slice(0, i); await wait(18); }
+    for (const el of writes) {
+      const a = el.animate([{ clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% 0% -20% 0)" }], { duration: Math.min(900, 160 + el.textContent.length * 38), easing: "cubic-bezier(.45,.05,.55,.95)", fill: "forwards" });
+      await a.finished; el.style.clipPath = ""; a.cancel();
+    }
+    stampEl.style.opacity = "";
+    stampEl.animate([{ transform: "rotate(-11deg) scale(1.35)", opacity: 0 }, { transform: "rotate(-7deg) scale(1)", opacity: 1 }], { duration: 160, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+    await wait(700);
+    await tweenScan(100, 1800);
+    playing = false;
+  });
+
+  // ── Stamps ──────────────────────────────────────────────────
+  function stampIn(el) {
+    if (reduce) return;
+    const rot = getComputedStyle(el).getPropertyValue("--rot").trim() || "-6deg";
+    el.animate([
+      { transform: `rotate(calc(${rot} - 5deg)) scale(1.32)`, opacity: 0 },
+      { transform: `rotate(${rot}) scale(.97)`, opacity: 1, offset: .75 },
+      { transform: `rotate(${rot}) scale(1)`, opacity: 1 }
+    ], { duration: 190, easing: "cubic-bezier(.2,.9,.3,1)" });
+  }
+  document.querySelectorAll("[data-stamp]").forEach(b => b.addEventListener("click", () => stampIn(b.querySelector(".stamp"))));
+
+  // ── Motion demos ────────────────────────────────────────────
+  const typeEl = document.querySelector("[data-type]");
+  const typeText = typeEl.textContent;
+  const typesetEl = document.querySelector("[data-typeset]");
+  const word = typesetEl.textContent;
+  typesetEl.textContent = "";
+  word.split(" ").forEach((w, wi, arr) => {
+    const mask = document.createElement("span"); mask.className = "w";
+    [...w].forEach(ch => { const c = document.createElement("span"); c.className = "c"; c.textContent = ch; mask.appendChild(c); });
+    typesetEl.appendChild(mask);
+    if (wi < arr.length - 1) typesetEl.appendChild(document.createTextNode(" "));
+  });
+
+  const demos = {
+    async print() {
+      typeEl.textContent = "";
+      const letters = [...typesetEl.querySelectorAll(".c")], masks = [...typesetEl.querySelectorAll(".w")];
+      masks.forEach((m, i) => m.animate([{ transform: "translateX(80%)" }, { transform: "translateX(0)" }], { duration: 900, delay: 300 + i * 60, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+      letters.forEach((c, i) => c.animate([{ transform: "translateX(150%)" }, { transform: "translateX(0)" }], { duration: 900, delay: 300 + i * 22, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }));
+      for (let i = 0; i <= typeText.length; i++) { typeEl.textContent = typeText.slice(0, i); await wait(24); }
+    },
+    scan() {
+      const box = document.querySelector("#demo-scan .mini-scan");
+      const t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 1100); box.style.setProperty("--p", (ease(k) * 100) + "%"); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    },
+    stamp() { stampIn(document.querySelector("#demo-stamp .stamp")); },
+    file() {
+      const s = document.querySelector("#demo-file .file-sheet");
+      s.animate([
+        { transform: "translateY(0) scaleY(1)", opacity: 1 },
+        { transform: "translateY(-46px) scaleY(.03)", opacity: 1, offset: .7 },
+        { transform: "translateY(-46px) scaleY(.03)", opacity: 0, offset: .82 },
+        { transform: "translateY(30px) scaleY(1)", opacity: 0, offset: .83 },
+        { transform: "translateY(0) scaleY(1)", opacity: 1 }
+      ], { duration: 1500, easing: "cubic-bezier(.55,0,.1,1)" });
+    }
+  };
+  document.querySelector("#demo-scan .mini-scan").style.setProperty("--p", "0%");
+  document.querySelectorAll("[data-replay]").forEach(b => b.addEventListener("click", () => { if (!reduce) demos[b.dataset.replay](); }));
+})();
+</script>
