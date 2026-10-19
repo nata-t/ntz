@@ -279,7 +279,7 @@
   padding-bottom: 6px;
   min-width: min(340px, 40vw);
 }
-.sign .mono {
+.sign :global(.mono) {
   opacity: 0.62;
   padding-bottom: 4px;
 }
@@ -299,7 +299,7 @@
   opacity: 0.4;
 }
 
-.system .foot .mono:first-child {
+.system .foot :global(.mono):first-child {
   opacity: 0.62;
 }
 
@@ -358,7 +358,8 @@
   background-size: 5px 5px;
   -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.3) 45%, transparent);
   mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.3) 45%, transparent);
-  opacity: 0.5;
+  opacity: 0;
+  visibility: hidden;
   mix-blend-mode: multiply;
 }
 .dots[data-off] {
@@ -399,14 +400,14 @@
     grid-row: 4;
   }
   .field {
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: 84px minmax(0, 1fr);
   }
   .value,
   .box {
     font-size: clamp(20px, 5.4vw, 32px);
   }
   .name {
-    font-size: clamp(40px, 11vw, 76px);
+    font-size: min(8.4vw, 76px);
   }
   .sign {
     min-width: 0;
@@ -421,7 +422,7 @@
 }
 
 @media (max-width: 480px) {
-  .sign .mono {
+  .sign :global(.mono) {
     display: none;
   }
   .headRight p:last-child {

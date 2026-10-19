@@ -202,7 +202,7 @@
 .cell:nth-child(2n) {
   border-right: 0;
 }
-.cell .hand {
+.cell :global(.hand) {
   font-size: 1.95em;
   line-height: 1;
 }
@@ -213,8 +213,8 @@
 }
 .bolStamp {
   position: absolute;
-  right: 1.4em;
-  top: 1.2em;
+  right: 1.8em;
+  bottom: 2.6em;
   font-size: 1.1em !important;
   --rot: 8deg;
 }
@@ -241,7 +241,7 @@
   padding: 0.55em 0 0.35em;
   align-items: flex-end;
 }
-.tr .hand {
+.tr :global(.hand) {
   font-size: 1.8em;
   line-height: 0.9;
 }

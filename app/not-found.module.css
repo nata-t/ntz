@@ -1,0 +1,50 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav-h) + 32px) var(--pad) 64px;
+}
+
+.slip {
+  width: min(100%, 560px);
+  display: grid;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--ink);
+}
+.slip > p {
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 12px;
+}
+.title {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.fields {
+  display: grid;
+}
+.fields > div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: end;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.fields dt {
+  color: var(--ink-2);
+  padding-bottom: 4px;
+}
+.fields dd {
+  font-size: 26px;
+  line-height: 1;
+}
+.back {
+  justify-self: start;
+  font-weight: 600;
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 2px;
+}

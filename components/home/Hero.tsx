@@ -34,6 +34,7 @@ export default function Hero() {
   const paperTop = useRef<HTMLDivElement>(null);
   const marquee = useRef<HTMLDivElement>(null);
   const beam = useRef<HTMLDivElement>(null);
+  const dots = useRef<HTMLDivElement>(null);
   const intro = useRef<gsap.core.Timeline | null>(null);
   const state = useRef<PortraitState>({
     line: -1,
@@ -113,7 +114,7 @@ export default function Hero() {
         const h = pinEl.offsetHeight;
         st.line = t <= 0 ? -1 : t >= 1 ? h + 1 : t * h;
         apply();
-        gsap.set(beam.current, { autoAlpha: t > 0 && t < 1 ? 1 : 0 });
+        gsap.set([beam.current, dots.current], { autoAlpha: t > 0 && t < 1 ? 1 : 0 });
         const top = pinEl.getBoundingClientRect().top;
         scanState.lineY = t <= 0 ? -Infinity : t >= 1 ? Infinity : top + st.line;
       };
@@ -409,7 +410,7 @@ export default function Hero() {
           <Marquee text={`${person.name} — ${person.title} —`} speed={36} />
         </div>
 
-        <div className={s.dots} data-off={glReady ? "" : undefined} aria-hidden="true" />
+        <div ref={dots} className={s.dots} data-off={glReady ? "" : undefined} aria-hidden="true" />
         <div ref={beam} className={s.beam} aria-hidden="true">
           <span className="mono">Scan</span>
         </div>

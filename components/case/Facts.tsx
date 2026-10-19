@@ -23,7 +23,8 @@ export default function Facts({ project: p }: { project: Project }) {
       const pause = i % 23 > 19 ? 0.08 : 1;
       out.push(Math.max(0.06, (0.25 + rnd() * 0.75) * word * pause));
     }
-    return out;
+    // Fixed precision: server and client Math.sin can differ in the last digits.
+    return out.map((h) => h.toFixed(3));
   }, []);
 
   useGSAP(

@@ -135,7 +135,7 @@
   flex-direction: column;
   gap: 16px;
 }
-.menuFoot .hand {
+.menuFoot :global(.hand) {
   font-size: 26px;
 }
 .menuSocial {
