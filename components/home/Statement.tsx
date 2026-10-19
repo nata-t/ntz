@@ -22,9 +22,10 @@ export default function Statement() {
       if (reducedMotion()) return;
       const q = gsap.utils.selector(root);
       const split = SplitText.create(q("[data-fill]"), { type: "words" });
-      gsap.set(split.words, { opacity: 0.14 });
-      gsap.to(split.words, {
-        opacity: 1,
+      // Unread words start in a gray that still clears 3:1 on black, then
+      // fill to their own color (ink, or stamp red for the named clause).
+      gsap.from(split.words, {
+        color: "#6f6b64",
         ease: "none",
         stagger: 0.12,
         scrollTrigger: { trigger: q("[data-fill]")[0], start: "top 78%", end: "bottom 42%", scrub: true },

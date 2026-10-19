@@ -64,9 +64,11 @@ export default function About() {
                 ["Status", person.availability],
               ].map(([k, v]) => (
                 <div key={k} className={s.cardRow}>
-                  <dt className="mono">{k}</dt>
+                  <dt className="mono">
+                    {k}
+                    <span className={s.rowRule} data-rule />
+                  </dt>
                   <dd>{v}</dd>
-                  <span className={s.rowRule} data-rule />
                 </div>
               ))}
             </dl>

@@ -86,6 +86,9 @@
 .captionRow dt {
   color: var(--sys-mute);
 }
+.captionRow dt > span:first-child {
+  display: inline-block;
+}
 .captionRow dd {
   font-size: 15px;
   line-height: 1.35;

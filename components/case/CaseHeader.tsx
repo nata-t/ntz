@@ -102,11 +102,11 @@ export default function CaseHeader({ project: p, index }: { project: Project; in
         <dl className={s.caption}>
           {rows.map(([k, v]) => (
             <div key={k} className={s.captionRow}>
-              <dt className="mono" data-rise>
-                {k}
+              <dt className="mono">
+                <span data-rise>{k}</span>
+                <span className={s.rowRule} data-rule />
               </dt>
               <dd data-rise>{v}</dd>
-              <span className={s.rowRule} data-rule />
             </div>
           ))}
         </dl>

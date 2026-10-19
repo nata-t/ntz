@@ -145,7 +145,9 @@ export default function Hero() {
         return () => ro.disconnect();
       }
 
-      const labels = SplitText.create(q("[data-type]"), { type: "chars" });
+      // aria "none": these are <p>s, where aria-label is prohibited; the split
+      // is reverted once the intro finishes, restoring plain text.
+      const labels = SplitText.create(q("[data-type]"), { type: "chars", aria: "none" });
       const rules = q("[data-rule]");
       const writes = q("[data-write]");
       const check = q("[data-check]");
@@ -172,6 +174,7 @@ export default function Hero() {
             localStorage.setItem("ntz:seen", "1");
           } catch {}
           detach();
+          labels.revert();
         },
       });
       tl.to(rules, { scaleX: 1, duration: 0.7, stagger: 0.035 }, 0)

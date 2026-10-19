@@ -46,7 +46,7 @@ export default function Nav() {
   return (
     <>
       <header className={s.nav} data-hidden={hidden && !open ? "" : undefined} data-intro-hide>
-        <TLink href="/" className={s.brand} aria-label="ntz, home" data-cursor="Home" label="Home">
+        <TLink href="/" className={s.brand} data-cursor="Home" label="Home">
           <span className={s.word}>ntz</span>
           <span className={`mono ${s.name}`}>{person.name}</span>
         </TLink>

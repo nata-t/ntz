@@ -94,9 +94,8 @@ function Folder({ project: p, index }: { project: Project; index: number }) {
       label={`File ${n} — ${p.title}`}
       className={s.folder}
       data-cursor-frame="Open file ▸"
-      aria-label={`File ${n}: ${p.title}, ${p.client}, ${p.year}. Open case study.`}
     >
-      <span className={s.tab} data-carbon={p.carbon} style={{ "--tab": index } as React.CSSProperties}>
+      <span className={s.tab} data-carbon={p.carbon} style={{ "--tab": index } as React.CSSProperties} aria-hidden="true">
         <span className="mono">{n}</span>
         <span className="mono">{p.short}</span>
       </span>
@@ -110,7 +109,7 @@ function Folder({ project: p, index }: { project: Project; index: number }) {
         </span>
 
         <span className={s.meta}>
-          <span className={`mono ${s.metaTop}`}>
+          <span className={`mono ${s.metaTop}`} aria-hidden="true">
             <span>File {n} / 06</span>
             <span>{p.sector}</span>
             <span>{p.year}</span>
@@ -128,8 +127,10 @@ function Folder({ project: p, index }: { project: Project; index: number }) {
               </span>
             ))}
           </span>
-          <span className={`mono ${s.stack}`}>{p.stack.slice(0, 6).join(" · ")}</span>
-          <span className={s.footRow}>
+          <span className={`mono ${s.stack}`} aria-hidden="true">
+            {p.stack.slice(0, 6).join(" · ")}
+          </span>
+          <span className={s.footRow} aria-hidden="true">
             <span className="stamp" data-tone={p.confidential ? "paper" : undefined} style={{ "--rot": "-4deg" } as React.CSSProperties}>
               {p.confidential ? "Confidential" : "Live"}
             </span>
