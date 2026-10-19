@@ -72,7 +72,7 @@ export default function CaseHeader({ project: p, index }: { project: Project; in
   ];
 
   return (
-    <header ref={root} className={s.header} data-zone="system" data-artifact={p.artifact}>
+    <header ref={root} className={s.header} data-zone="system" data-artifact={p.artifact} data-section={`File ${n}`}>
       <div className={s.top}>
         <p className={`mono ${s.file}`} data-rise>
           File {n} / {pad2(projects.length)}

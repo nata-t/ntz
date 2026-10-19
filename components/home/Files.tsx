@@ -60,7 +60,7 @@ export default function Files() {
   );
 
   return (
-    <section ref={root} id="work" className={s.work} data-zone="system" aria-labelledby="work-title">
+    <section ref={root} id="work" className={s.work} data-zone="system" aria-labelledby="work-title" data-section="Work">
       <header className={s.head}>
         <p className={`mono ${s.eyebrow}`}>
           <span>Work</span>
@@ -76,7 +76,14 @@ export default function Files() {
 
       <ol className={s.drawer}>
         {projects.map((p, i) => (
-          <li key={p.slug} className={s.slot} data-slot style={{ "--i": i } as React.CSSProperties}>
+          <li
+            key={p.slug}
+            className={s.slot}
+            data-slot
+            data-section={`${pad2(i + 1)} ${p.short}`}
+            data-section-sub
+            style={{ "--i": i } as React.CSSProperties}
+          >
             <Folder project={p} index={i} />
           </li>
         ))}

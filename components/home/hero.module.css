@@ -338,7 +338,8 @@
 }
 .beam span {
   position: absolute;
-  right: var(--pad);
+  /* Clear of the scan rail at the window's edge. */
+  right: calc(var(--pad) + 48px);
   bottom: 8px;
   font-size: 10px;
   color: var(--scan);

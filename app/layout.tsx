@@ -4,6 +4,7 @@ import MotionProvider from "@/components/motion/MotionProvider";
 import TransitionProvider from "@/components/transition/TransitionProvider";
 import Nav from "@/components/nav/Nav";
 import Cursor from "@/components/cursor/Cursor";
+import Scrollbar from "@/components/scrollbar/Scrollbar";
 import { person } from "@/content/site";
 import "./globals.css";
 
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TransitionProvider>
             <Nav />
             <main id="main">{children}</main>
+            <Scrollbar />
             <Cursor />
           </TransitionProvider>
         </MotionProvider>

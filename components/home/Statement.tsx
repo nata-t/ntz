@@ -45,7 +45,7 @@ export default function Statement() {
   );
 
   return (
-    <section ref={root} className={s.statement} data-zone="system" aria-labelledby="statement-title">
+    <section ref={root} className={s.statement} data-zone="system" aria-labelledby="statement-title" data-section="Statement">
       <p className={`mono ${s.eyebrow}`}>
         <span>Record 001</span>
         <span>What I do</span>

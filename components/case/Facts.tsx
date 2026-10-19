@@ -78,7 +78,7 @@ export default function Facts({ project: p }: { project: Project }) {
   );
 
   return (
-    <section ref={root} className={s.facts} data-zone="system" data-variant={variant} aria-label="Scale">
+    <section ref={root} className={s.facts} data-zone="system" data-variant={variant} aria-label="Scale" data-section="Scale">
       {variant === "queue" && (
         <div className={s.board} role="img" aria-label="Now serving: 6 smart branches, plus the head office">
           <p className={`mono ${s.boardLabel}`}>Now serving</p>

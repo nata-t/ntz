@@ -52,7 +52,7 @@ export default function Screens({ project: p }: { project: Project }) {
   if (!page && !mobile) return null;
 
   return (
-    <section ref={root} className={s.screens} data-zone="system" data-variant={p.artifact} aria-labelledby={`ev-${p.slug}`}>
+    <section ref={root} className={s.screens} data-zone="system" data-variant={p.artifact} aria-labelledby={`ev-${p.slug}`} data-section="Evidence">
       <header className={s.head}>
         <p className={`mono ${s.eyebrow}`}>Evidence</p>
         <h2 id={`ev-${p.slug}`} className={s.title}>

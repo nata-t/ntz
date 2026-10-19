@@ -239,7 +239,7 @@ export default function Hero() {
   });
 
   return (
-    <section ref={root} className={s.hero} id="top" aria-label="Introduction">
+    <section ref={root} className={s.hero} id="top" aria-label="Introduction" data-section="Form">
       <div ref={pin} className={s.pin} data-zone="scan">
         {/* Paper: the intake form */}
         <div className={`paper-surface ${s.sheet} ${s.paper}`}>

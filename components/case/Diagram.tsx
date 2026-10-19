@@ -122,7 +122,7 @@ export default function Diagram({ project: p }: { project: Project }) {
   );
 
   return (
-    <section ref={root} className={`paper-surface ${s.section}`} data-carbon={p.carbon} data-zone="paper" aria-labelledby={`arch-${p.slug}`}>
+    <section ref={root} className={`paper-surface ${s.section}`} data-carbon={p.carbon} data-zone="paper" aria-labelledby={`arch-${p.slug}`} data-section="Architecture">
       <header className={s.head}>
         <p className="mono">Evidence · architecture</p>
         <h2 id={`arch-${p.slug}`} className={s.title}>

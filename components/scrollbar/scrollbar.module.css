@@ -1,0 +1,161 @@
+/*
+ * The scan rail. Everything ink-coloured lives in .rail, which blends with
+ * `difference` so the rail reads as ink on paper and as paper on black
+ * without knowing which world it's over. The scan head's glow sits outside
+ * the blend so it stays light everywhere, like the hero's beam.
+ */
+
+.bar {
+  --x: 22px; /* rail line, from the bar's right edge */
+
+  position: fixed;
+  top: calc(var(--nav-h) + 8px);
+  bottom: 20px;
+  right: 0;
+  width: 56px;
+  z-index: 85;
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  inset: 0;
+  color: var(--sys-ink);
+  mix-blend-mode: difference;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Still to read: a faint dotted guide. */
+.track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--x);
+  width: 1px;
+  background-image: linear-gradient(currentColor 50%, transparent 50%);
+  background-size: 1px 4px;
+  opacity: 0.45;
+}
+
+/* Already scanned: solid. */
+.fill {
+  position: absolute;
+  top: 0;
+  right: var(--x);
+  width: 1px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+/* The scan bed's window. */
+.thumb {
+  position: absolute;
+  top: 0;
+  right: calc(var(--x) - 1px);
+  width: 3px;
+  height: 28px;
+  background: currentColor;
+  will-change: transform;
+  transition: width 0.3s var(--ease-out), right 0.3s var(--ease-out);
+}
+.bar:hover .thumb,
+.bar[data-dragging] .thumb {
+  width: 5px;
+  right: calc(var(--x) - 2px);
+}
+
+/* Section marks: a tick left of the rail; the name appears on hover. */
+.mark {
+  position: absolute;
+  top: 0;
+  right: calc(var(--x) + 4px);
+  width: 8px;
+  height: 1px;
+  margin-top: -0.5px;
+  background: currentColor;
+}
+.mark::before {
+  /* A taller invisible hit area. */
+  content: "";
+  position: absolute;
+  inset: -6px -6px -6px -6px;
+}
+.mark[data-sub] {
+  width: 4px;
+  opacity: 0.7;
+}
+.markLabel {
+  position: absolute;
+  right: 14px;
+  top: -7px;
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.4s var(--ease-out);
+  pointer-events: none;
+}
+.bar:hover .markLabel,
+.bar[data-dragging] .markLabel {
+  opacity: 1;
+  transform: none;
+}
+.bar:hover .mark:hover .markLabel {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Section and progress, beside the head while you scroll. */
+.readout {
+  position: absolute;
+  top: -7px;
+  right: calc(var(--x) + 16px);
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  will-change: transform;
+}
+.bar[data-scrolling] .readout {
+  opacity: 1;
+}
+/* While the section names are showing, the readout steps aside. */
+.bar:hover .readout,
+.bar[data-dragging] .readout {
+  opacity: 0;
+}
+
+/* The scan line crossing the rail. */
+.head {
+  position: absolute;
+  top: 0;
+  right: calc(var(--x) - 8px);
+  width: 17px;
+  height: 0;
+  will-change: transform;
+}
+.beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--scan);
+  box-shadow: 0 0 8px 1px rgba(244, 255, 248, 0.75), 0 0 22px 4px rgba(196, 255, 222, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb,
+  .markLabel,
+  .readout {
+    transition: none;
+  }
+}

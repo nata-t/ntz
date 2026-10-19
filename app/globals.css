@@ -147,6 +147,15 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* The scan rail replaces the native scrollbar only when it is mounted
+   (fine pointers); touch devices keep their own. */
+html.has-scrollbar {
+  scrollbar-width: none;
+}
+html.has-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Custom cursor hides the native one only when it is mounted. */
 html.has-cursor,
 html.has-cursor * {

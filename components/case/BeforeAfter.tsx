@@ -59,7 +59,7 @@ export default function BeforeAfter({ project: p }: { project: Project }) {
   );
 
   return (
-    <section ref={root} className={s.section} data-artifact={p.artifact} aria-labelledby={`built-${p.slug}`}>
+    <section ref={root} className={s.section} data-artifact={p.artifact} aria-labelledby={`built-${p.slug}`} data-section="Before / after">
       <div ref={stage} className={s.stage} data-zone="scan">
         <div className={`paper-surface ${s.paper}`} data-carbon={p.carbon} data-zone="paper">
           <div className={s.paperHead}>

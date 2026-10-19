@@ -40,7 +40,7 @@ export default function About() {
   );
 
   return (
-    <section ref={root} id="about" className={s.about} aria-labelledby="about-title">
+    <section ref={root} id="about" className={s.about} aria-labelledby="about-title" data-section="About">
       <div className={`paper-surface ${s.sheet}`} data-zone="paper">
         <header className={s.head} data-block>
           <p className={`mono ${s.eyebrow}`} data-rise>

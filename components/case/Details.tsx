@@ -5,7 +5,7 @@ import s from "./details.module.css";
 export default function Details({ project: p }: { project: Project }) {
   const host = p.url ? new URL(p.url).host : null;
   return (
-    <section className={s.details} data-zone="system" aria-label="Role and stack">
+    <section className={s.details} data-zone="system" aria-label="Role and stack" data-section="Role & stack">
       <dl className={s.index}>
         <div className={s.row}>
           <dt className="mono">My role</dt>

@@ -10,7 +10,7 @@ import s from "./next.module.css";
 export default function NextFile({ project: p, index }: { project: Project; index: number }) {
   const n = pad2(index + 1);
   return (
-    <section className={s.next} data-zone="system" aria-label="Next project">
+    <section className={s.next} data-zone="system" aria-label="Next project" data-section="Next file">
       <TLink
         href={`/work/${p.slug}`}
         flight={p.slug}

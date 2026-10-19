@@ -151,7 +151,7 @@
 }
 .beam span {
   position: absolute;
-  right: var(--pad);
+  right: calc(var(--pad) + 48px);
   bottom: 8px;
   font-size: 10px;
   color: var(--scan);

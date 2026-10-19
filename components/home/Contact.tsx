@@ -58,7 +58,7 @@ export default function Contact() {
   };
 
   return (
-    <section ref={root} id="contact" className={s.contact} data-zone="system" aria-labelledby="contact-title">
+    <section ref={root} id="contact" className={s.contact} data-zone="system" aria-labelledby="contact-title" data-section="Contact">
       <div className={s.marquee}>
         <Marquee text="Let's build it —" speed={22} />
       </div>
