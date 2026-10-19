@@ -430,12 +430,14 @@
   }
 }
 
-/* Reduced motion: no pin, no scan — the form stands as printed. */
+/* Reduced motion: no pin, no scan — the form stands as printed, and the
+   note that promises a scan goes with it. */
 @media (prefers-reduced-motion: reduce) {
   .system,
   .marquee,
   .beam,
-  .dots {
+  .dots,
+  .note {
     display: none;
   }
 }
