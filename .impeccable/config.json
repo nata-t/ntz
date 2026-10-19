@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "components/gl/portrait-shader.ts"
+        ],
+        "createdAt": "2026-10-19T10:24:51.250Z",
+        "reason": "Claude: L55 is a GLSL comment mentioning '<img>s', not markup"
+      }
+    ]
+  }
+}

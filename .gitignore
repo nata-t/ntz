@@ -9,3 +9,4 @@ next-env.d.ts
 # Raw source photos never ship; only processed outputs in public/ do.
 assets-src/
 __pycache__/
+brand
