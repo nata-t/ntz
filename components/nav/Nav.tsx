@@ -20,6 +20,14 @@ export default function Nav() {
   const [time, setTime] = useState("--:--");
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const backRef = useRef<HTMLDivElement>(null);
+  // A route change closes the menu (adjusted during render, not in an effect).
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const tick = () => setTime(clock());
@@ -41,11 +49,50 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  // When the bar comes back mid-page it would sit on body text. Slide a strip
+  // of whatever surface is under it in behind — paper under paper, black
+  // under black, inset to the sheet it covers — so the links read cleanly
+  // without a panel the page doesn't have. The hero's scan stays bare.
+  useEffect(() => {
+    const back = backRef.current;
+    const nav = navRef.current;
+    if (!back || !nav) return;
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const y = nav.offsetHeight / 2;
+      const hit = document.elementsFromPoint(window.innerWidth / 2, y).find((el) => !nav.contains(el) && el !== back);
+      const zone = hit?.closest<HTMLElement>("[data-zone]");
+      if (window.scrollY < 8 || !zone || zone.dataset.zone === "scan") {
+        back.removeAttribute("data-on");
+        return;
+      }
+      const cs = getComputedStyle(zone);
+      const r = zone.getBoundingClientRect();
+      back.style.backgroundColor = cs.backgroundColor;
+      back.style.left = `${Math.max(0, r.left)}px`;
+      back.style.right = `${Math.max(0, window.innerWidth - r.right)}px`;
+      back.dataset.on = zone.dataset.zone;
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    queue();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, [pathname]);
+
+  const tucked = hidden && !open ? "" : undefined;
 
   return (
     <>
-      <header className={s.nav} data-hidden={hidden && !open ? "" : undefined} data-intro-hide>
+      <div ref={backRef} className={s.backing} data-hidden={tucked} aria-hidden="true" />
+      <header ref={navRef} className={s.nav} data-hidden={tucked} data-intro-hide>
         <TLink href="/" className={s.brand} data-cursor="Home" label="Home">
           <span className={s.word}>ntz</span>
           <span className={`mono ${s.name}`}>{person.name}</span>

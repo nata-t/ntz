@@ -28,9 +28,6 @@
   align-content: start;
   gap: 20px;
 }
-.eyebrow {
-  color: var(--sys-mute);
-}
 .title {
   font-size: clamp(32px, 3.6vw, 60px);
   font-weight: 600;
@@ -123,16 +120,29 @@ a.action:hover {
     grid-template-columns: 1fr;
   }
 }
+/* Phones: key and action share the top line so the value gets the full
+   width — the email address must never break. */
 @media (max-width: 600px) {
   .value {
     font-size: min(5.2vw, 26px);
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
   .rowInner {
     grid-template-columns: 1fr auto;
-    row-gap: 4px;
+    grid-template-areas:
+      "key action"
+      "value value";
+    row-gap: 2px;
   }
   .key {
-    grid-column: 1 / -1;
+    grid-area: key;
+  }
+  .value {
+    grid-area: value;
+  }
+  .actions {
+    grid-area: action;
   }
   .built {
     display: none;

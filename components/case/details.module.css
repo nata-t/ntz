@@ -62,12 +62,22 @@ a.visit:focus-visible {
   border-color: var(--sys-rule);
   outline-color: var(--sys-rule);
 }
+/* The address sets on one line, sized to the stamp: --len is its length
+   in characters, ~0.56em each at this weight and tracking. */
+a.visit {
+  container-type: inline-size;
+}
 .host {
   font-size: clamp(28px, 3.4vw, 56px);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;
   overflow-wrap: anywhere;
+}
+a.visit .host {
+  font-size: min(clamp(28px, 3.4vw, 56px), 100cqi / (var(--len) * 0.56));
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
 .visit[data-static] .host {
   font-size: clamp(22px, 2.2vw, 34px);

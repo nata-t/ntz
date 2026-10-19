@@ -131,6 +131,10 @@ video {
   outline: 2px solid var(--stamp-ink);
   outline-offset: 3px;
 }
+/* The light red is for black; on paper it falls under 3:1, the stamp holds. */
+[data-zone="paper"] :focus-visible {
+  outline-color: var(--stamp);
+}
 
 /* Lenis */
 html.lenis,

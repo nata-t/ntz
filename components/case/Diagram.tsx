@@ -40,7 +40,27 @@ function layout(d: DiagramData): { placed: Placed[]; cols: number; rows: number 
   };
 }
 
-type Path = { d: string; lx: number; ly: number; label?: string };
+type Path = { d: string; lx: number; ly: number; lines: string[]; anchor: "start" | "middle" };
+
+// Edge labels are 10px IBM Plex Mono (0.6em advance + 0.04em tracking).
+const CH = 6.4;
+const LINE = 11;
+
+// Break a label into lines no wider than `room` px, at spaces.
+function wrap(label: string | undefined, room = Infinity): string[] {
+  if (!label) return [];
+  const lines: string[] = [];
+  let line = "";
+  for (const word of label.split(" ")) {
+    const next = line ? `${line} ${word}` : word;
+    if (line && next.length * CH > room) {
+      lines.push(line);
+      line = word;
+    } else line = next;
+  }
+  lines.push(line);
+  return lines;
+}
 
 // What can be shown of an internal bank system: its shape. Drawn on paper
 // like a schematic; Natnael's parts are stamped in red. Connectors are
@@ -69,15 +89,22 @@ export default function Diagram({ project: p }: { project: Project }) {
           const x2 = r2.left + r2.width / 2 - b.left;
           const y2 = r2.top - b.top;
           const my = (y1 + y2) / 2;
-          return { d: `M${x1},${y1} V${my} H${x2} V${y2 - 6}`, lx: x2 + 10, ly: my, label };
+          return { d: `M${x1},${y1} V${my} H${x2} V${y2 - 6}`, lx: x2 + 10, ly: my + 3, lines: wrap(label), anchor: "start" };
         }
         const x1 = r1.right - b.left;
         const y1 = r1.top + r1.height / 2 - b.top;
         const x2 = r2.left - b.left;
         const y2 = r2.top + r2.height / 2 - b.top;
         const mx = (x1 + x2) / 2;
-        // Label the last segment, so edges that share a start don't collide.
-        return { d: `M${x1},${y1} H${mx} V${y2} H${x2 - 6}`, lx: (mx + x2) / 2, ly: y2 - 8, label };
+        // A straight run is labelled at its middle, above the wire. A bent
+        // one is labelled beside its drop, in the empty gutter between rows,
+        // so edges that share a start never stack their labels.
+        if (Math.abs(y2 - y1) < 2) {
+          return { d: `M${x1},${y1} H${x2 - 6}`, lx: mx, ly: y1 - 8, lines: wrap(label, x2 - x1 - 12), anchor: "middle" };
+        }
+        const [upper, lower] = r1.top < r2.top ? [r1, r2] : [r2, r1];
+        const ly = (upper.bottom + lower.top) / 2 - b.top + 3;
+        return { d: `M${x1},${y1} H${mx} V${y2} H${x2 - 6}`, lx: mx + 8, ly, lines: wrap(label), anchor: "start" };
       });
       setSize({ w: b.width, h: b.height });
       setPaths(next);
@@ -147,9 +174,15 @@ export default function Diagram({ project: p }: { project: Project }) {
           {paths.map((path, i) => (
             <g key={i}>
               <path data-path d={path.d} fill="none" stroke="currentColor" strokeWidth="1.25" markerEnd={`url(#arrow-${p.slug})`} />
-              {path.label && (
-                <text data-edge-label x={path.lx} y={path.ly} className={s.edgeLabel} textAnchor="middle">
-                  {path.label}
+              {path.lines.length > 0 && (
+                // Multi-line labels grow upward, so the last line keeps its
+                // place against the wire.
+                <text data-edge-label y={path.ly - (path.lines.length - 1) * LINE} className={s.edgeLabel} textAnchor={path.anchor}>
+                  {path.lines.map((l, j) => (
+                    <tspan key={j} x={path.lx} dy={j ? LINE : 0}>
+                      {l}
+                    </tspan>
+                  ))}
                 </text>
               )}
             </g>

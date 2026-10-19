@@ -16,6 +16,38 @@
   transform: translateY(-100%);
 }
 
+/* A strip of the surface underneath, behind the returning bar (Nav.tsx sets
+   its colour and horizontal extent). Not blended: it's the page, not chrome. */
+.backing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 78;
+  height: var(--nav-h);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-100%);
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0s linear 0.6s;
+}
+.backing[data-on]:not([data-hidden]) {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0s;
+}
+.backing[data-on="paper"] {
+  background-image: var(--grain);
+  background-size: 192px;
+  box-shadow: 0 1px 0 var(--rule);
+}
+.backing[data-on="system"] {
+  box-shadow: 0 1px 0 var(--sys-rule);
+}
+
 .brand {
   display: inline-flex;
   align-items: baseline;
@@ -116,7 +148,7 @@
   padding: 6px 0;
 }
 .menuIdx {
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 .menuMask {
   overflow: clip;

@@ -28,7 +28,7 @@ export default function Details({ project: p }: { project: Project }) {
       {host ? (
         <a className={s.visit} href={p.url!} target="_blank" rel="noopener noreferrer" data-cursor="Visit ↗" data-magnet>
           <span className="mono">Visit the live site</span>
-          <span className={s.host}>
+          <span className={s.host} style={{ "--len": host.length + 2 } as React.CSSProperties}>
             {host} <span aria-hidden="true">↗</span>
           </span>
         </a>

@@ -65,7 +65,6 @@ export default function Contact() {
 
       <div className={s.inner}>
         <div className={s.lead}>
-          <p className={`mono ${s.eyebrow}`}>Contact · your turn</p>
           <h2 id="contact-title" className={s.title}>
             Have a system that still runs on paper?
           </h2>
