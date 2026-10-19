@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-19T14:15:55+00:00",
+  "title": "Design System: ntz",
+  "extensions": {
+    "colorMeta": {
+      "form-paper": {
+        "role": "neutral",
+        "displayName": "Form Paper",
+        "canonical": "oklch(94.1% 0.017 85)",
+        "purpose": "The paper world: hero form, About sheet, artifacts, before-sheets, diagrams. Always with grain.",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251d",
+          "#464138",
+          "#666156",
+          "#878277",
+          "#a9a49a",
+          "#ccc9c3",
+          "#efeeec"
+        ]
+      },
+      "carbon-canary": {
+        "role": "neutral",
+        "displayName": "Carbon Canary",
+        "canonical": "oklch(91.2% 0.062 94)",
+        "purpose": "Second sheet of a carbon-copy form; a project's paper colour.",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2d2402",
+          "#4d4117",
+          "#6d6137",
+          "#8e8257",
+          "#b0a57e",
+          "#d0c9b2",
+          "#f0eee7"
+        ]
+      },
+      "carbon-pink": {
+        "role": "neutral",
+        "displayName": "Carbon Pink",
+        "canonical": "oklch(88.8% 0.033 36)",
+        "purpose": "Third sheet of a carbon-copy form; a project's paper colour.",
+        "tonalRamp": [
+          "#110907",
+          "#31201b",
+          "#523c36",
+          "#735b54",
+          "#957c75",
+          "#b79f98",
+          "#d4c5c1",
+          "#f2edec"
+        ]
+      },
+      "typewriter-ink": {
+        "role": "neutral",
+        "displayName": "Typewriter Ink",
+        "canonical": "oklch(20.1% 0.004 85)",
+        "purpose": "Printed text and rules on paper.",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262523",
+          "#43423f",
+          "#62615e",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c6",
+          "#f0eeeb"
+        ]
+      },
+      "ballpoint-blue": {
+        "role": "secondary",
+        "displayName": "Ballpoint Blue",
+        "canonical": "oklch(44.3% 0.199 269)",
+        "purpose": "Handwriting on paper only.",
+        "tonalRamp": [
+          "#030132",
+          "#0e0575",
+          "#1e28a9",
+          "#364fd0",
+          "#5374f8",
+          "#789cff",
+          "#adc7ff",
+          "#e6eeff"
+        ]
+      },
+      "scanner-black": {
+        "role": "neutral",
+        "displayName": "Scanner Black",
+        "canonical": "oklch(16.8% 0.002 107)",
+        "purpose": "The system world's ground.",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252524",
+          "#424241",
+          "#616160",
+          "#828281",
+          "#a5a5a4",
+          "#c9c9c8",
+          "#eeeeed"
+        ]
+      },
+      "desk-black": {
+        "role": "neutral",
+        "displayName": "Desk Black",
+        "canonical": "oklch(21.4% 0.004 85)",
+        "purpose": "Raised system surfaces: folders, next-file drawer, queue board.",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262523",
+          "#43423f",
+          "#62615f",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c6",
+          "#f0eeeb"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Paper Ink",
+        "canonical": "oklch(92.6% 0.019 86)",
+        "purpose": "Text on black — the paper colour carried through the scan.",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251c",
+          "#464137",
+          "#666155",
+          "#878276",
+          "#aaa59a",
+          "#ccc9c2",
+          "#efeeec"
+        ]
+      },
+      "rubber-stamp-red": {
+        "role": "primary",
+        "displayName": "Rubber-Stamp Red",
+        "canonical": "oklch(58.7% 0.199 31)",
+        "purpose": "Stamps on paper, ownership, the current position.",
+        "tonalRamp": [
+          "#270000",
+          "#5f0000",
+          "#8f0000",
+          "#b70b00",
+          "#e0422d",
+          "#ff735d",
+          "#ffb0a0",
+          "#ffe7e2"
+        ]
+      },
+      "stamp-red-light": {
+        "role": "primary",
+        "displayName": "Stamp Red, Light",
+        "canonical": "oklch(67.9% 0.180 31)",
+        "purpose": "Small red text on black, where #d93a26 would not hold contrast.",
+        "tonalRamp": [
+          "#250000",
+          "#5a0000",
+          "#890000",
+          "#b0230e",
+          "#d94c37",
+          "#f97a64",
+          "#ffb3a3",
+          "#ffe8e3"
+        ]
+      },
+      "scan-light": {
+        "role": "tertiary",
+        "displayName": "Scan Light",
+        "canonical": "oklch(99.0% 0.015 158)",
+        "purpose": "The scan bar and its glow, nothing else.",
+        "tonalRamp": [
+          "#090c0a",
+          "#202723",
+          "#3c443f",
+          "#5b645e",
+          "#7b857f",
+          "#9fa8a2",
+          "#c5cbc7",
+          "#edefee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "marquee": {
+        "displayName": "Marquee",
+        "purpose": "The moving name through the portrait and the closing line. Clipped to the system side."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Case-study titles and section headlines."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The statement and other one-sentence theses."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Folder and next-file titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Summaries and bios; reading text under ~38ch."
+      },
+      "label": {
+        "displayName": "Typed Label",
+        "purpose": "Every eyebrow, field name, caption, date, number and stack list. Uppercase."
+      },
+      "hand": {
+        "displayName": "Ballpoint Hand",
+        "purpose": "Filled form values and annotations on paper only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-on-desk",
+        "value": "drop-shadow(0 0.1em 0.05em rgba(0,0,0,.28)) drop-shadow(0 1.8em 2.4em rgba(0,0,0,.42))",
+        "purpose": "Every paper artifact lying on the black desk; em-based so it scales with the artifact."
+      },
+      {
+        "name": "sheet",
+        "value": "0 30px 60px -30px rgba(0,0,0,.8)",
+        "purpose": "The About sheet lifting off the desk."
+      },
+      {
+        "name": "tag",
+        "value": "inset 0 0 0 1px rgba(236,230,217,.12), 0 6px 16px -8px rgba(0,0,0,.55)",
+        "purpose": "Scroll index tags."
+      },
+      {
+        "name": "scan-glow",
+        "value": "0 0 10px 1px rgba(244,255,248,.75), 0 0 48px 8px rgba(196,255,222,.2)",
+        "purpose": "The scan bar only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default for reveals, lifts and state changes (print, file)."
+      },
+      {
+        "name": "ease-scan",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "The scan bar's travel and page-transition sheets."
+      },
+      {
+        "name": "pop",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Scroll rail parts growing when it wakes."
+      },
+      {
+        "name": "stamp",
+        "value": "0.14s–0.16s, scale 1.3 → 1",
+        "purpose": "A stamp landing."
+      },
+      {
+        "name": "print",
+        "value": "SplitText lines from yPercent 105, 0.9–1.1s, stagger 0.06–0.08s",
+        "purpose": "Headlines printing in."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 767px"
+      },
+      {
+        "name": "tablet",
+        "value": "max-width: 1023px"
+      },
+      {
+        "name": "tall",
+        "value": "max-aspect-ratio: 4/5"
+      },
+      {
+        "name": "small",
+        "value": "max-width: 480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Stamp",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "Status mark on paper: RECEIVED, LIVE, MY PART. Rotated, double rule, rough ink.",
+      "html": "<div class=\"ds-paper\"><span class=\"ds-stamp\">Received</span> <span class=\"ds-stamp ds-stamp-ink\" style=\"--rot:4deg\">Live</span></div>",
+      "css": ".ds-paper{background:#f1ebdf;padding:36px 28px;display:flex;gap:28px;align-items:center}.ds-stamp{display:inline-block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.08em;line-height:1.35;color:#d93a26;border:2.5px solid currentColor;outline:1px solid currentColor;outline-offset:3px;padding:6px 12px;transform:rotate(var(--rot,-6deg));white-space:nowrap}.ds-stamp-ink{color:#171614}"
+    },
+    {
+      "name": "Stamp Button",
+      "kind": "button",
+      "refersTo": "stamp-on-black",
+      "description": "A call to action in stamp form (Download CV, Visit the live site); fills with its ink on hover.",
+      "html": "<div class=\"ds-black\"><a href=\"#\" class=\"ds-stampbtn\">Download CV ↓</a></div>",
+      "css": ".ds-black{background:#0f0f0e;padding:36px 28px}.ds-stampbtn{display:inline-block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#ece6d9;border:2.5px solid currentColor;outline:1px solid currentColor;outline-offset:3px;padding:8px 14px;transform:rotate(-4deg);text-decoration:none;transition:background-color .2s,color .2s,transform .3s cubic-bezier(.16,1,.3,1)}.ds-stampbtn:hover,.ds-stampbtn:focus-visible{background:#ece6d9;color:#0f0f0e;transform:rotate(-2deg)}.ds-stampbtn:focus-visible{outline:2px solid #f2644d;outline-offset:5px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Fixed three-column bar drawn with difference blending; links swap to a second copy on hover.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\"><b>ntz</b><span class=\"ds-mono\">Natnael Tadele</span></span><span class=\"ds-nav-links\"><a href=\"#\" class=\"ds-mono ds-link\"><span data-text=\"Work\">Work</span></a><a href=\"#\" class=\"ds-mono ds-link\"><span data-text=\"About\">About</span></a><a href=\"#\" class=\"ds-mono ds-link\"><span data-text=\"Contact\">Contact</span></a></span><span class=\"ds-mono\">Addis Ababa 14:02 <span style=\"opacity:.6\">GMT+3</span></span></nav>",
+      "css": ".ds-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;height:64px;padding:0 28px;background:#0f0f0e;color:#ece6d9;font-family:'Schibsted Grotesk',sans-serif}.ds-nav>:last-child{justify-self:end}.ds-nav-brand{display:inline-flex;align-items:baseline;gap:12px}.ds-nav-brand b{font-weight:800;font-size:22px;letter-spacing:-.05em}.ds-mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.ds-nav-links{display:flex;gap:36px}.ds-link{display:inline-block;overflow:clip;line-height:1.3;color:inherit;text-decoration:none}.ds-link span{position:relative;display:inline-block;transition:transform .45s cubic-bezier(.16,1,.3,1)}.ds-link span::after{content:attr(data-text);position:absolute;left:0;top:100%}.ds-link:hover span,.ds-link:focus-visible span{transform:translateY(-100%)}.ds-link:focus-visible{outline:2px solid #f2644d;outline-offset:3px}"
+    },
+    {
+      "name": "File Folder",
+      "kind": "card",
+      "refersTo": "folder",
+      "description": "A project in the work drawer: paper tab in the project's carbon colour, record on Desk Black.",
+      "html": "<div class=\"ds-folder-wrap\"><div class=\"ds-tab ds-mono\">01 · Smart Branch</div><article class=\"ds-folder\"><p class=\"ds-mono ds-mute\">CBE · 2024 · Banking</p><h3>Smart Branch Visit Management</h3><p class=\"ds-mute\">Customer visits queued, routed and logged across six branches and head office.</p><a class=\"ds-mono ds-open\" href=\"#\">Open file →</a></article></div>",
+      "css": ".ds-folder-wrap{background:#0f0f0e;padding:28px}.ds-mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.ds-tab{display:inline-block;background:#efe2b4;color:#171614;height:38px;line-height:38px;padding:0 28px;margin-left:12%;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}.ds-folder{background:#1a1917;color:#ece6d9;padding:28px;display:grid;gap:12px;border-top:2px solid #efe2b4;font-family:'Schibsted Grotesk',sans-serif}.ds-folder h3{margin:0;font-size:44px;font-weight:600;letter-spacing:-.045em;line-height:.92}.ds-folder p{margin:0}.ds-mute{color:rgba(236,230,217,.6)}.ds-open{color:#ece6d9;text-decoration:none;justify-self:start;padding:6px 0;background:linear-gradient(#f2644d,#f2644d) 0 100%/0 2px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1)}.ds-open:hover,.ds-open:focus-visible{background-size:100% 2px}"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": null,
+      "description": "Typed label and a ruled value; on paper the value is ballpoint handwriting.",
+      "html": "<div class=\"ds-form\"><div class=\"ds-field\"><span class=\"ds-mono\">Role</span><span class=\"ds-hand\">Software engineer</span></div><div class=\"ds-field\"><span class=\"ds-mono\">Based in</span><span class=\"ds-hand\">Addis Ababa</span></div></div>",
+      "css": ".ds-form{background:#f1ebdf;color:#171614;padding:28px;display:grid;gap:14px}.ds-field{display:grid;grid-template-columns:110px 1fr;align-items:end;gap:16px}.ds-mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:rgba(23,22,20,.64)}.ds-hand{font-family:'Nothing You Could Do','Bradley Hand',cursive;font-size:28px;line-height:1;color:#2b3fbf;border-bottom:1px solid rgba(23,22,20,.18);padding-bottom:4px}"
+    },
+    {
+      "name": "Contact Row",
+      "kind": "custom",
+      "refersTo": "contact-row",
+      "description": "Typed key, large value, action; a stamp-red underline draws under the value on hover.",
+      "html": "<div class=\"ds-rows\"><div class=\"ds-row\"><span class=\"ds-mono ds-mute\">Email</span><a href=\"#\" class=\"ds-value\">natnael@example.com</a><button class=\"ds-mono ds-mute ds-act\">Copy</button></div><div class=\"ds-row\"><span class=\"ds-mono ds-mute\">LinkedIn</span><a href=\"#\" class=\"ds-value\">in/natnael-tadele</a><span class=\"ds-mono ds-mute\">↗</span></div></div>",
+      "css": ".ds-rows{background:#0f0f0e;color:#ece6d9;padding:12px 28px;border-top:1px solid rgba(236,230,217,.14);font-family:'Schibsted Grotesk',sans-serif}.ds-row{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid rgba(236,230,217,.14)}.ds-mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.ds-mute{color:rgba(236,230,217,.6)}.ds-act{background:none;border:0;cursor:pointer;padding:8px 0}.ds-act:hover{color:#ece6d9}.ds-value{justify-self:start;color:inherit;text-decoration:none;font-size:32px;font-weight:500;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(#f2644d,#f2644d) 0 100%/0 2px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1)}.ds-value:hover,.ds-value:focus-visible{background-size:100% 2px}.ds-value:focus-visible{outline:2px solid #f2644d;outline-offset:3px}"
+    },
+    {
+      "name": "Scroll Index Tag",
+      "kind": "chip",
+      "refersTo": "index-tag",
+      "description": "A section name beside its tick on the scan rail; the current section is stamp red.",
+      "html": "<div class=\"ds-idx\"><span class=\"ds-tag\">Statement</span><span class=\"ds-tag ds-cur\">Work</span><span class=\"ds-tag ds-sub\">01 Smart Branch</span></div>",
+      "css": ".ds-idx{background:#f1ebdf;padding:28px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.ds-tag{display:inline-flex;align-items:center;gap:7px;padding:4px 8px 4px 9px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;line-height:12px;letter-spacing:.05em;text-transform:uppercase;color:#ece6d9;background:rgba(15,15,14,.9);box-shadow:inset 0 0 0 1px rgba(236,230,217,.12),0 6px 16px -8px rgba(0,0,0,.55);cursor:pointer;transition:background-color .2s,color .2s}.ds-tag:hover{background:#ece6d9;color:#0f0f0e}.ds-sub{color:rgba(236,230,217,.6);padding-block:3px}.ds-cur{color:#f2644d;box-shadow:inset 0 0 0 1px #f2644d,0 6px 16px -8px rgba(0,0,0,.55)}.ds-cur::after{content:'';width:5px;height:5px;background:currentColor}.ds-cur:hover{background:#f2644d;color:#0f0f0e}"
+    },
+    {
+      "name": "Scan Bar",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The line between paper and system: 2px of scan light with its glow.",
+      "html": "<div class=\"ds-scan\"><div class=\"ds-scan-paper\"></div><div class=\"ds-scan-line\"></div><div class=\"ds-scan-sys\"></div></div>",
+      "css": ".ds-scan{position:relative;height:160px}.ds-scan-paper{position:absolute;inset:0 0 50% 0;background:#f1ebdf}.ds-scan-sys{position:absolute;inset:50% 0 0 0;background:#0f0f0e}.ds-scan-line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;z-index:1;background:#f4fff8;box-shadow:0 0 10px 1px rgba(244,255,248,.75),0 0 48px 8px rgba(196,255,222,.2)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "On File",
+    "overview": "Every project on this site starts as the paper process it replaced and ends as the system that was built. The design is two worlds and the line between them. Paper is the analog before: warm form paper, printed rules, ballpoint handwriting, rubber stamps, carbon copies. System is the built after: scanner black, poster-scale grotesk, typed mono data. The scan — a thin bar of light — is the line between them; it converts the hero, opens every case study, moves the page transitions and is the scrollbar's head.\n\nThe page is quiet at rest and decisive in motion. Density comes from small things — 12px mono labels, hairline rules, document numbers, stamps — against a few enormous words. Paper never appears as decoration on the system side; it appears as an object (a ticket, a receipt, a bill of lading) or as the record's text colour, which is the paper carried through the scan.\n\nRejected on purpose: Ethiopian script, Ge'ez numerals and the Ethiopian calendar (declined for an international audience); photography shown plain (the portrait only ships as halftone or dither); generic 3D (particles, floating objects); rounded, glossy UI.",
+    "keyCharacteristics": [
+      "Two worlds, one line: paper (before) and system (after), always split by the scan.",
+      "Scale contrast: 300px names against 12px labels, little in between.",
+      "Form grammar for micro-detail: fill-in rules, boxed fields, checkboxes, perforations, stamps, file tabs.",
+      "Hard corners everywhere; the only curve is a phone frame.",
+      "One accent (stamp red), one glow (scan light), one handwriting colour (ballpoint blue)."
+    ],
+    "rules": [
+      {
+        "name": "The One Stamp Rule",
+        "body": "Red is the stamp. It marks status, ownership or the current position — never decoration, never a background fill larger than a tag.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Hand Rule",
+        "body": "Ballpoint blue exists only as handwriting on paper. On black, handwriting is paper ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scan Light Rule",
+        "body": "Only the scan glows. No other element gets a glow, gradient or light leak.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typed Label Rule",
+        "body": "Any label, caption, number or metadata is IBM Plex Mono, uppercase, 12px or smaller. If it isn't a sentence or a name, it's typed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Written-In Rule",
+        "body": "The hand font only fills in a field or annotates paper. It never sets a heading or a button.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Document Rule",
+        "body": "Layers that the scan converts share the same grid and row heights. If the paper and the record don't line up, the scan reads as a wipe.",
+        "section": "layout"
+      },
+      {
+        "name": "The Objects-Cast-Shadows Rule",
+        "body": "Only physical things — paper, sheets, tags — get shadows. Panels, sections and text never do.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do split every paper/system transition with the scan bar (2px Scan Light with its glow).",
+      "Do set every label, date, number and caption in IBM Plex Mono, uppercase, at 12px or smaller.",
+      "Do print project artifacts on Form Paper, Carbon Canary or Carbon Pink, and keep each project on its sheet everywhere it appears.",
+      "Do keep corners square (0px); let paper edges — perforations, notches, zigzags, tabs — carry the shape.",
+      "Do use Stamp Red, Light (#f2644d) instead of Rubber-Stamp Red (#d93a26) for small red text on black."
+    ],
+    "donts": [
+      "Don't show the portrait unprocessed; use the halftone (paper) or dither (system) treatments only.",
+      "Don't use Ethiopian script, Ge'ez numerals or the Ethiopian calendar or clock.",
+      "Don't use ballpoint blue outside handwriting, or handwriting for headings and buttons.",
+      "Don't add glows, gradients or light effects other than the scan.",
+      "Don't add random particles, floating 3D objects or default gradients; WebGL only converts paper to pixels.",
+      "Don't put a large blurred or boxed panel over the page; overlays are tags sized to their content."
+    ]
+  }
+}

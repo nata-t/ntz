@@ -102,7 +102,7 @@ export const person = {
     years: "2019–2024",
     note: "CGPA 3.85",
   },
-  availability: "Open to full-time roles, remote or relocation", // REVIEW
+  availability: "Open to full-time roles, remote or relocation", // confirmed 2026-10-19
 };
 
 export const experience: Role[] = [

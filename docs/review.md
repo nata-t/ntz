@@ -5,7 +5,6 @@ source. Each is marked `// REVIEW` in `content/site.ts`; change it there.
 
 | Where | Current copy | Why it needs a look |
 |---|---|---|
-| `person.availability` | Open to full-time roles, remote or relocation | Not in any source |
 | Smart Branch · `before` | Every visit queued and logged at the counter, one branch at a time. | Inferred from "digitizing branch operations" |
 | ESL · `year` | 2025 | Built during the Koket Investment role (Jun 2025 – Mar 2026); exact year unknown |
 | ESL · `before` | Service requests, tracking and hand-offs spread across offices, forms and phone calls. | Inferred |
