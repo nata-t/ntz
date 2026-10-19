@@ -1,0 +1,126 @@
+.section {
+  padding: clamp(64px, 8vw, 140px) var(--pad);
+  /* Graph paper: the schematic is drawn on a grid. */
+  background-image:
+    linear-gradient(rgba(23, 22, 20, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 22, 20, 0.06) 1px, transparent 1px),
+    var(--grain);
+  background-size:
+    24px 24px,
+    24px 24px,
+    192px;
+}
+.section[data-carbon="canary"] {
+  background-color: var(--canary);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: clamp(48px, 6vw, 96px);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 16px;
+}
+.head > p:first-child {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+}
+.title {
+  font-size: clamp(36px, 5vw, 84px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+}
+.key {
+  width: 18px;
+  height: 12px;
+  border: 2px solid var(--stamp);
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: clamp(36px, 5vw, 96px);
+  row-gap: clamp(40px, 5vw, 80px);
+  color: var(--ink);
+}
+.wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.edgeLabel {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--ink-2);
+}
+
+.node {
+  grid-column: var(--col);
+  grid-row: var(--row);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 16px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  min-height: 96px;
+}
+.section[data-carbon="canary"] .node {
+  background: var(--canary);
+}
+.note {
+  color: var(--ink-2);
+  font-size: 10px;
+}
+.label {
+  font-size: clamp(17px, 1.5vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.node[data-mine] {
+  border: 2px solid var(--stamp);
+  outline: 1px solid var(--stamp);
+  outline-offset: 3px;
+}
+.mineStamp {
+  position: absolute;
+  right: -10px;
+  top: -14px;
+  font-size: 10px !important;
+  padding: 3px 7px !important;
+  background: var(--paper);
+}
+
+.caption {
+  margin-top: clamp(40px, 5vw, 72px);
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+
+@media (max-width: 767px) {
+  .board {
+    grid-template-columns: repeat(var(--rows), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--cols), auto);
+    row-gap: 56px;
+  }
+  .node {
+    grid-column: var(--row);
+    grid-row: var(--col);
+  }
+}

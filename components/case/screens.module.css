@@ -1,0 +1,144 @@
+.screens {
+  background: var(--sys);
+  color: var(--sys-ink);
+  padding: clamp(64px, 8vw, 140px) var(--pad);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 18px;
+  margin-bottom: clamp(40px, 5vw, 80px);
+}
+.eyebrow {
+  grid-column: 1 / -1;
+  color: var(--sys-mute);
+  border-top: 1px solid var(--sys-rule);
+  padding-top: 12px;
+}
+.title {
+  grid-column: 1 / 9;
+  font-size: clamp(40px, 5.6vw, 96px);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+.note {
+  grid-column: 9 / -1;
+  align-self: end;
+  color: var(--sys-mute);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 48px;
+  align-items: end;
+}
+
+.label {
+  display: block;
+  color: var(--sys-mute);
+  margin-bottom: 10px;
+}
+
+.browser {
+  grid-column: 1 / 9;
+}
+.chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--sys-rule);
+  border-bottom: 0;
+  background: var(--sys-raised);
+}
+.chrome i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--sys-faint);
+  border-radius: 50%;
+}
+.chrome span {
+  margin-left: 12px;
+  color: var(--sys-mute);
+}
+.viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  border: 1px solid var(--sys-rule);
+  background: #fff;
+}
+.page {
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+}
+
+.phone {
+  grid-column: 9 / -1;
+  justify-self: center;
+  width: min(100%, 300px);
+}
+.phoneFrame {
+  border: 1px solid var(--sys-rule);
+  border-radius: 22px;
+  padding: 8px;
+  background: var(--sys-raised);
+}
+.phoneFrame img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+.cap {
+  margin-top: 12px;
+  color: var(--sys-mute);
+}
+.handCap {
+  margin-top: 10px;
+  font-size: 26px;
+  color: var(--sys-ink);
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+/* Bill of lading: the evidence sits in boxed fields with corner labels. */
+.screens[data-variant="bill-of-lading"] .browser,
+.screens[data-variant="bill-of-lading"] .phone {
+  border: 1px solid var(--sys-rule);
+  padding: 32px 14px 14px;
+  position: relative;
+}
+.screens[data-variant="bill-of-lading"] .label {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  margin: 0;
+}
+
+/* Transcript: figures read as rows of a record. */
+.screens[data-variant="transcript"] .label {
+  border-bottom: 1px solid var(--sys-rule);
+  padding-bottom: 8px;
+}
+
+@media (max-width: 1023px) {
+  .head,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .title,
+  .note,
+  .browser,
+  .phone {
+    grid-column: 1 / -1;
+  }
+}

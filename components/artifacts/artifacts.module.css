@@ -1,0 +1,358 @@
+/*
+ * Paper artifacts. All sizes are em, so the parent's font-size scales the
+ * whole object. 1em ≈ 10px at the default size.
+ *
+ * The outer element ([data-flight]) carries the tilt and the shadow; the
+ * inner .sheet carries the paper and any cut-out shape (notches, zigzag),
+ * so the shadow follows the silhouette via drop-shadow.
+ */
+
+.artifact {
+  position: relative;
+  display: inline-block;
+  font-size: var(--art-size, 10px);
+  transform: rotate(var(--tilt, 0deg));
+  filter: drop-shadow(0 0.1em 0.05em rgba(0, 0, 0, 0.28)) drop-shadow(0 1.8em 2.4em rgba(0, 0, 0, 0.42));
+  color: var(--ink);
+  font-family: var(--f-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sheet {
+  position: relative;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  background-size: 19.2em;
+}
+.artifact[data-carbon="canary"] .sheet {
+  background-color: var(--canary);
+}
+.artifact[data-carbon="pink"] .sheet {
+  background-color: var(--pink);
+}
+
+.small {
+  font-size: 0.95em;
+  font-weight: 500;
+}
+.smaller {
+  font-size: 0.78em;
+}
+.dim {
+  opacity: 0.55;
+}
+.center {
+  text-align: center;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+/* ── Queue ticket ───────────────────────────────────────── */
+
+.ticket {
+  width: 13em;
+  height: 28em;
+  padding: 1.8em 1.4em 1.4em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35em;
+  /* Tear notches at both perforations. */
+  -webkit-mask:
+    radial-gradient(circle at 0 23.5%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 100% 23.5%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 0 79%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 100% 79%, #0000 0.62em, #000 0.68em);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at 0 23.5%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 100% 23.5%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 0 79%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 100% 79%, #0000 0.62em, #000 0.68em);
+  mask-composite: intersect;
+}
+.perf {
+  align-self: stretch;
+  margin: 0.7em -1.4em;
+  border-top: 0.12em dashed rgba(23, 22, 20, 0.45);
+}
+.ticketNum {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 8.4em;
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+  margin-top: 0.08em;
+}
+.ticketSub {
+  font-size: 1.5em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.barcode {
+  align-self: stretch;
+  height: 2.6em;
+  margin-top: auto;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 0.1em,
+    transparent 0.1em 0.3em,
+    var(--ink) 0.3em 0.5em,
+    transparent 0.5em 0.6em,
+    var(--ink) 0.6em 0.7em,
+    transparent 0.7em 1em
+  );
+}
+
+/* ── ATM receipt ────────────────────────────────────────── */
+
+.receipt {
+  width: 14em;
+  height: 27em;
+  padding: 1.6em 1.3em 2.6em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  font-size: 1em;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 96%,
+    93.75% 100%,
+    87.5% 96%,
+    81.25% 100%,
+    75% 96%,
+    68.75% 100%,
+    62.5% 96%,
+    56.25% 100%,
+    50% 96%,
+    43.75% 100%,
+    37.5% 96%,
+    31.25% 100%,
+    25% 96%,
+    18.75% 100%,
+    12.5% 96%,
+    6.25% 100%,
+    0 96%
+  );
+}
+.dash {
+  border-top: 0.12em dashed rgba(23, 22, 20, 0.45);
+  margin: 0.3em 0;
+}
+.wave {
+  width: 100%;
+  height: 4em;
+  margin: 0.4em 0;
+  fill: var(--ink);
+}
+.receiptHand {
+  font-size: 2em;
+  line-height: 1;
+  transform: rotate(-4deg);
+  margin: 0.15em 0 auto;
+}
+
+/* ── Bill of lading ─────────────────────────────────────── */
+
+.bol {
+  width: 21em;
+  height: 27em;
+  padding: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+}
+.bolHead {
+  border-bottom: 0.14em solid var(--ink);
+  padding-bottom: 0.6em;
+}
+.bolTitle {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.9em;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.25em;
+}
+.cells {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  border: 0.1em solid var(--ink);
+}
+.cell {
+  border-right: 0.1em solid var(--ink);
+  border-bottom: 0.1em solid var(--ink);
+  padding: 0.45em 0.5em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.72em;
+}
+.cell:nth-child(2n) {
+  border-right: 0;
+}
+.cell .hand {
+  font-size: 1.95em;
+  line-height: 1;
+}
+.cellWide {
+  grid-column: 1 / -1;
+  border-right: 0;
+  border-bottom: 0;
+}
+.bolStamp {
+  position: absolute;
+  right: 1.4em;
+  top: 1.2em;
+  font-size: 1.1em !important;
+  --rot: 8deg;
+}
+
+/* ── Transcript ─────────────────────────────────────────── */
+
+.transcript {
+  width: 18em;
+  height: 25em;
+  padding: 1.6em 1.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+}
+.transHead {
+  font-weight: 500;
+  font-size: 1.05em;
+  border-bottom: 0.16em solid var(--ink);
+  padding-bottom: 0.7em;
+  margin-bottom: 0.6em;
+}
+.tr {
+  border-bottom: 0.1em solid rgba(23, 22, 20, 0.2);
+  padding: 0.55em 0 0.35em;
+  align-items: flex-end;
+}
+.tr .hand {
+  font-size: 1.8em;
+  line-height: 0.9;
+}
+.seal {
+  margin-top: auto;
+  align-self: flex-end;
+  width: 5.2em;
+  height: 5.2em;
+  border-radius: 50%;
+  border: 0.18em solid var(--stamp);
+  outline: 0.08em solid var(--stamp);
+  outline-offset: 0.25em;
+  color: var(--stamp);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 0.8em;
+  line-height: 1.2;
+  transform: rotate(-14deg);
+  filter: url(#ink-rough);
+}
+
+/* ── Tri-fold company profile ───────────────────────────── */
+
+.trifold {
+  display: flex;
+  perspective: 60em;
+}
+.panel {
+  width: 8.2em;
+  height: 25em;
+  padding: 1.2em 0.9em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-origin: right center;
+  transition: transform 1.2s var(--ease-out);
+}
+.panel:nth-child(1) {
+  transform: rotateY(var(--fold, 18deg));
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.08), transparent 70%), var(--grain);
+}
+.panel:nth-child(2) {
+  transform: rotateY(calc(var(--fold, 18deg) * -0.45));
+}
+.panel:nth-child(3) {
+  transform: rotateY(var(--fold, 18deg));
+  transform-origin: left center;
+  background-image: linear-gradient(270deg, rgba(0, 0, 0, 0.1), transparent 70%), var(--grain);
+}
+.k {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 4.2em;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  text-transform: none;
+}
+.lines {
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.6;
+}
+/* Opened (case page): the folds flatten. */
+[data-open] .trifoldWrap,
+.trifoldWrap[data-open] {
+  --fold: 0deg;
+}
+
+/* ── Thank-you card ─────────────────────────────────────── */
+
+.card {
+  width: 18em;
+  height: 23em;
+  padding: 2.4em 1.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  text-align: center;
+}
+.cardFrame {
+  position: absolute;
+  inset: 1.1em;
+  border: 0.1em solid rgba(23, 22, 20, 0.45);
+  pointer-events: none;
+}
+.cardFrame::after {
+  content: "";
+  position: absolute;
+  inset: 0.35em;
+  border: 0.05em solid rgba(23, 22, 20, 0.3);
+}
+.cardThanks {
+  font-size: 4.4em;
+  line-height: 0.9;
+  transform: rotate(-4deg);
+  margin: 0.2em 0 0.1em;
+}
+.cardNames {
+  font-size: 2.2em;
+  line-height: 1;
+}
+
+/* Per-type hooks for contexts that place or open a specific artifact. */
+.ticketWrap,
+.receiptWrap,
+.bolWrap,
+.transcriptWrap,
+.trifoldWrap,
+.cardWrap {
+  vertical-align: top;
+}

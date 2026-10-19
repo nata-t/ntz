@@ -1,0 +1,183 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { reducedMotion } from "@/lib/env";
+import type { Diagram as DiagramData, Project } from "@/content/site";
+import s from "./diagram.module.css";
+
+type Placed = { id: string; col: number; row: number };
+
+// Lay nodes out in layers by longest path from a root; a node's first child
+// stays on its row, later children take the next free row in their layer.
+function layout(d: DiagramData): { placed: Placed[]; cols: number; rows: number } {
+  const layer: Record<string, number> = Object.fromEntries(d.nodes.map((n) => [n.id, 0]));
+  for (let i = 0; i < d.nodes.length; i++) {
+    for (const [a, b] of d.edges) layer[b] = Math.max(layer[b]!, layer[a]! + 1);
+  }
+  const children = (id: string) => d.edges.filter(([a]) => a === id).map(([, b]) => b);
+  const hasParent = new Set(d.edges.map(([, b]) => b));
+  const row: Record<string, number> = {};
+  const used: Record<number, Set<number>> = {};
+  const take = (l: number, r: number) => {
+    used[l] ??= new Set();
+    while (used[l]!.has(r)) r++;
+    used[l]!.add(r);
+    return r;
+  };
+  const visit = (id: string, r: number) => {
+    if (row[id] !== undefined) return;
+    row[id] = take(layer[id]!, r);
+    children(id).forEach((c, i) => visit(c, i === 0 ? row[id]! : row[id]! + i));
+  };
+  d.nodes.filter((n) => !hasParent.has(n.id)).forEach((n, i) => visit(n.id, i));
+  d.nodes.forEach((n) => visit(n.id, 0));
+  const placed = d.nodes.map((n) => ({ id: n.id, col: layer[n.id]!, row: row[n.id]! }));
+  return {
+    placed,
+    cols: Math.max(...placed.map((p) => p.col)) + 1,
+    rows: Math.max(...placed.map((p) => p.row)) + 1,
+  };
+}
+
+type Path = { d: string; lx: number; ly: number; label?: string };
+
+// What can be shown of an internal bank system: its shape. Drawn on paper
+// like a schematic; Natnael's parts are stamped in red. Connectors are
+// measured from the laid-out boxes and draw themselves in on arrival.
+export default function Diagram({ project: p }: { project: Project }) {
+  const d = p.diagram!;
+  const root = useRef<HTMLElement>(null);
+  const board = useRef<HTMLDivElement>(null);
+  const { placed, cols, rows } = useMemo(() => layout(d), [d]);
+  const [paths, setPaths] = useState<Path[]>([]);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+
+  useEffect(() => {
+    const el = board.current;
+    if (!el) return;
+    const measure = () => {
+      const b = el.getBoundingClientRect();
+      const vertical = window.matchMedia("(max-width: 767px)").matches;
+      const box = (id: string) => el.querySelector<HTMLElement>(`[data-node="${id}"]`)!.getBoundingClientRect();
+      const next: Path[] = d.edges.map(([a, c, label]) => {
+        const r1 = box(a);
+        const r2 = box(c);
+        if (vertical) {
+          const x1 = r1.left + r1.width / 2 - b.left;
+          const y1 = r1.bottom - b.top;
+          const x2 = r2.left + r2.width / 2 - b.left;
+          const y2 = r2.top - b.top;
+          const my = (y1 + y2) / 2;
+          return { d: `M${x1},${y1} V${my} H${x2} V${y2 - 6}`, lx: x2 + 10, ly: my, label };
+        }
+        const x1 = r1.right - b.left;
+        const y1 = r1.top + r1.height / 2 - b.top;
+        const x2 = r2.left - b.left;
+        const y2 = r2.top + r2.height / 2 - b.top;
+        const mx = (x1 + x2) / 2;
+        // Label the last segment, so edges that share a start don't collide.
+        return { d: `M${x1},${y1} H${mx} V${y2} H${x2 - 6}`, lx: (mx + x2) / 2, ly: y2 - 8, label };
+      });
+      setSize({ w: b.width, h: b.height });
+      setPaths(next);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [d]);
+
+  useGSAP(
+    () => {
+      if (reducedMotion() || !paths.length) return;
+      const q = gsap.utils.selector(root);
+      const lines = Array.from(root.current?.querySelectorAll<SVGPathElement>("[data-path]") ?? []);
+      lines.forEach((l) => {
+        const len = l.getTotalLength();
+        gsap.set(l, { strokeDasharray: len, strokeDashoffset: len });
+      });
+      gsap.set(q("[data-node]"), { autoAlpha: 0, y: 16 });
+      gsap.set(q("[data-edge-label]"), { autoAlpha: 0 });
+      ScrollTrigger.create({
+        trigger: board.current,
+        start: "top 75%",
+        once: true,
+        onEnter: () => {
+          const tl = gsap.timeline();
+          tl.to(q("[data-node]"), { autoAlpha: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.12 }, 0)
+            .to(lines, {
+              strokeDashoffset: 0,
+              duration: 0.9,
+              ease: "power2.inOut",
+              stagger: 0.12,
+              // Drawn; a later resize re-measures paths, so drop the dash pattern.
+              onComplete: () => gsap.set(lines, { clearProps: "strokeDasharray,strokeDashoffset" }),
+            }, 0.3)
+            .to(q("[data-edge-label]"), { autoAlpha: 1, duration: 0.4, stagger: 0.12 }, 0.8);
+        },
+      });
+    },
+    { scope: root, dependencies: [paths.length], revertOnUpdate: true },
+  );
+
+  return (
+    <section ref={root} className={`paper-surface ${s.section}`} data-carbon={p.carbon} data-zone="paper" aria-labelledby={`arch-${p.slug}`}>
+      <header className={s.head}>
+        <p className="mono">Evidence · architecture</p>
+        <h2 id={`arch-${p.slug}`} className={s.title}>
+          The shape of the system
+        </h2>
+        <p className={`mono ${s.legend}`}>
+          <span className={s.key} /> My part
+        </p>
+      </header>
+
+      <div
+        ref={board}
+        className={s.board}
+        style={{ "--cols": cols, "--rows": rows } as React.CSSProperties}
+      >
+        <svg className={s.wires} width={size.w} height={size.h} aria-hidden="true">
+          <defs>
+            <marker id={`arrow-${p.slug}`} viewBox="0 0 10 10" refX="4" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+            </marker>
+          </defs>
+          {paths.map((path, i) => (
+            <g key={i}>
+              <path data-path d={path.d} fill="none" stroke="currentColor" strokeWidth="1.25" markerEnd={`url(#arrow-${p.slug})`} />
+              {path.label && (
+                <text data-edge-label x={path.lx} y={path.ly} className={s.edgeLabel} textAnchor="middle">
+                  {path.label}
+                </text>
+              )}
+            </g>
+          ))}
+        </svg>
+        {placed.map((pl) => {
+          const n = d.nodes.find((x) => x.id === pl.id)!;
+          return (
+            <div
+              key={n.id}
+              data-node={n.id}
+              className={s.node}
+              data-mine={n.mine ? "" : undefined}
+              style={{ "--col": pl.col + 1, "--row": pl.row + 1 } as React.CSSProperties}
+            >
+              {n.note && <span className={`mono ${s.note}`}>{n.note}</span>}
+              <span className={s.label}>{n.label}</span>
+              {n.mine && (
+                <span className={`stamp ${s.mineStamp}`} style={{ "--rot": "6deg" } as React.CSSProperties}>
+                  My part
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <p className={`mono ${s.caption}`}>{d.caption}</p>
+    </section>
+  );
+}

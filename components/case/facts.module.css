@@ -1,0 +1,104 @@
+.facts {
+  position: relative;
+  background: var(--sys);
+  color: var(--sys-ink);
+  padding: clamp(80px, 10vw, 160px) var(--pad);
+  display: grid;
+  gap: clamp(48px, 6vw, 96px);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--gap);
+}
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 14px;
+  border-top: 1px solid var(--sys-rule);
+  padding-top: 14px;
+}
+.label {
+  color: var(--sys-mute);
+}
+.mask {
+  overflow: clip;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.value {
+  display: block;
+  font-size: clamp(88px, 14vw, 240px);
+  font-weight: 600;
+  line-height: 0.84;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The queue variant shows its numbers on the board instead. */
+.facts[data-variant="queue"] .list {
+  display: none;
+}
+
+/* ── Queue display board ─────────────────────────────────── */
+
+.board {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: clamp(32px, 4vw, 56px) var(--pad);
+  border: 1px solid var(--sys-rule);
+  background: var(--sys-raised);
+  text-align: center;
+}
+.boardLabel {
+  color: var(--sys-mute);
+}
+.counter {
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(120px, 24vw, 420px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.digit {
+  display: block;
+  height: 0.86em;
+  overflow: clip;
+}
+.reel {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.86;
+}
+.reel span {
+  display: block;
+  height: 0.86em;
+}
+.plus {
+  font-size: 0.22em;
+  letter-spacing: -0.02em;
+  margin: 0.25em 0 0 0.3em;
+  color: var(--stamp-ink);
+}
+
+/* ── Waveform ───────────────────────────────────────────── */
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.35vw, 5px);
+  height: clamp(120px, 18vw, 260px);
+}
+.bar {
+  flex: 1;
+  height: calc(var(--h) * 100%);
+  background: var(--sys-ink);
+  transform-origin: center;
+}
+.bar:nth-child(7n) {
+  background: var(--stamp-ink);
+}

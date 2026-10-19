@@ -1,0 +1,35 @@
+.marquee {
+  overflow: clip;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide var(--speed, 28s) linear infinite;
+  animation-direction: var(--dir, normal);
+  animation-play-state: paused;
+  will-change: transform;
+}
+.marquee[data-running] .track {
+  animation-play-state: running;
+}
+
+.track span {
+  display: block;
+  padding-right: 0.28em;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
