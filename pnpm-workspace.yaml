@@ -1,3 +1,0 @@
-allowBuilds:
-  # Prebuilt bindings ship as optional deps; the postinstall is not needed.
-  unrs-resolver: false

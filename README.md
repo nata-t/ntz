@@ -9,9 +9,9 @@ system — and a scan line between them. See [docs/design-direction.md](docs/des
 ## Run
 
 ```bash
-pnpm install
-pnpm dev          # http://localhost:3000
-pnpm build && pnpm start
+bun install
+bun dev           # http://localhost:3000
+bun run build && bun start
 ```
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin before deploying (used for
@@ -26,8 +26,8 @@ Everything on the site comes from [content/site.ts](content/site.ts). Lines mark
 
 | Command | What it does |
 |---|---|
-| `pnpm portrait` | Keys out the passport photo in `assets-src/` (git-ignored) and writes the shader source plus halftone/dither fallbacks to `public/portrait/` |
-| `pnpm screens` | Captures the four public project sites with headless Chrome into `assets-src/screens/` |
+| `bun portrait` | Keys out the passport photo in `assets-src/` (git-ignored) and writes the shader source plus halftone/dither fallbacks to `public/portrait/` |
+| `bun screens` | Captures the four public project sites with headless Chrome into `assets-src/screens/` |
 | `python3 scripts/optimize-screens.py` | Converts those captures to WebP in `public/work/` and regenerates `content/screens.ts` |
 
 The OG image is rendered from `scripts/og/og.html` with headless Chrome.
