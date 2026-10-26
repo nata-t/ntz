@@ -370,6 +370,61 @@
     linear-gradient(#000, #000) 0 7px / 100% 100% no-repeat;
 }
 
+/* Artifacts are sized in em (1em ≈ 10px at the default size). */
+
+/* Queue ticket: tear notches at both perforations. */
+@utility ticket-notches {
+  -webkit-mask:
+    radial-gradient(circle at 0 23.5%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 100% 23.5%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 0 79%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 100% 79%, #0000 0.62em, #000 0.68em);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle at 0 23.5%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 100% 23.5%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 0 79%, #0000 0.62em, #000 0.68em),
+    radial-gradient(circle at 100% 79%, #0000 0.62em, #000 0.68em);
+  mask-composite: intersect;
+}
+
+@utility barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-ink) 0 0.1em,
+    transparent 0.1em 0.3em,
+    var(--color-ink) 0.3em 0.5em,
+    transparent 0.5em 0.6em,
+    var(--color-ink) 0.6em 0.7em,
+    transparent 0.7em 1em
+  );
+}
+
+/* ATM receipt: torn off along a zigzag. */
+@utility receipt-edge {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 96%,
+    93.75% 100%,
+    87.5% 96%,
+    81.25% 100%,
+    75% 96%,
+    68.75% 100%,
+    62.5% 96%,
+    56.25% 100%,
+    50% 96%,
+    43.75% 100%,
+    37.5% 96%,
+    31.25% 100%,
+    25% 96%,
+    18.75% 100%,
+    12.5% 96%,
+    6.25% 100%,
+    0 96%
+  );
+}
+
 /* Unlayered on purpose: as !important it then yields to the few component
    rules that switch transitions off entirely, as it did before layers. */
 @media (prefers-reduced-motion: reduce) {

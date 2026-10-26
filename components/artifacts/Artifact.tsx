@@ -1,47 +1,66 @@
 import type { Project } from "@/content/site";
-import s from "./artifacts.module.css";
+
+// The outer element ([data-flight]) carries the tilt and the shadow; the
+// inner sheet carries the paper and any cut-out shape (notches, zigzag), so
+// the shadow follows the silhouette via drop-shadow. Everything is in em:
+// the parent's font-size (--art-size) scales the whole object.
+const ARTIFACT = [
+  "group/artifact relative inline-block align-top text-[length:var(--art-size,10px)] transform-[rotate(var(--tilt,0deg))]",
+  "[filter:drop-shadow(0_0.1em_0.05em_rgba(0,0,0,0.28))_drop-shadow(0_1.8em_2.4em_rgba(0,0,0,0.42))]",
+  "font-mono leading-[1.3] tracking-[0.05em] text-ink uppercase select-none",
+].join(" ");
+
+const PAPER = "relative bg-paper bg-size-[19.2em] group-data-[carbon=canary]/artifact:bg-canary group-data-[carbon=pink]/artifact:bg-pink";
+const SHEET = `${PAPER} bg-(image:--grain)`;
+
+const SMALL = "text-[0.95em] font-medium";
+const SMALLER = "text-[0.78em]";
+const DIM = "opacity-55";
+const ROW = "flex justify-between gap-[1em]";
+const DASHED = "[border-top:0.12em_dashed_rgba(23,22,20,0.45)]";
 
 // The paper object each project replaced, drawn in code. Sized in em, so
 // one font-size scales the whole artifact crisply — in a folder on the
 // home page, in a case header, and mid-flight between the two.
 // [data-flight] marks it as the element that rides the page transition.
-export default function Artifact({ project, tilt }: { project: Project; tilt?: number }) {
+export default function Artifact({ project, tilt, className = "" }: { project: Project; tilt?: number; className?: string }) {
   const style = { "--tilt": `${tilt ?? TILT[project.artifact]}deg` } as React.CSSProperties;
   const common = { "data-flight": "", "data-carbon": project.carbon, style, "aria-hidden": true } as const;
   switch (project.artifact) {
     case "queue-ticket":
       return (
-        <div className={`${s.artifact} ${s.ticketWrap}`} {...common}>
+        <div className={`${ARTIFACT} ${className}`} {...common}>
           <QueueTicket />
         </div>
       );
     case "atm-receipt":
       return (
-        <div className={`${s.artifact} ${s.receiptWrap}`} {...common}>
+        <div className={`${ARTIFACT} ${className}`} {...common}>
           <Receipt />
         </div>
       );
     case "bill-of-lading":
       return (
-        <div className={`${s.artifact} ${s.bolWrap}`} {...common}>
+        <div className={`${ARTIFACT} ${className}`} {...common}>
           <BillOfLading />
         </div>
       );
     case "transcript":
       return (
-        <div className={`${s.artifact} ${s.transcriptWrap}`} {...common}>
+        <div className={`${ARTIFACT} ${className}`} {...common}>
           <Transcript />
         </div>
       );
     case "company-profile":
+      // Opened (case page): the folds flatten.
       return (
-        <div className={`${s.artifact} ${s.trifoldWrap}`} {...common}>
+        <div className={`${ARTIFACT} in-data-open:[--fold:0deg] ${className}`} {...common}>
           <Trifold />
         </div>
       );
     case "thank-you-card":
       return (
-        <div className={`${s.artifact} ${s.cardWrap}`} {...common}>
+        <div className={`${ARTIFACT} ${className}`} {...common}>
           <Card />
         </div>
       );
@@ -58,53 +77,55 @@ const TILT: Record<Project["artifact"], number> = {
 };
 
 function QueueTicket() {
+  const perf = `-mx-[1.4em] my-[0.7em] self-stretch ${DASHED}`;
   return (
-    <div className={`${s.sheet} ${s.ticket}`}>
-      <p className={s.small}>Commercial Bank of Ethiopia</p>
-      <p className={s.smaller}>Smart branch · Queue</p>
-      <span className={s.perf} />
-      <p className={s.dim}>Now serving</p>
-      <p className={s.ticketNum}>06</p>
-      <p className={s.ticketSub}>+ HQ</p>
-      <p className={s.dim}>Branches live</p>
-      <span className={s.perf} />
-      <span className={s.barcode} />
-      <p className={s.smaller}>2026 · Nº 0006</p>
+    <div className={`${SHEET} flex h-[28em] w-[13em] flex-col items-center gap-[0.35em] px-[1.4em] pt-[1.8em] pb-[1.4em] text-center ticket-notches`}>
+      <p className={SMALL}>Commercial Bank of Ethiopia</p>
+      <p className={SMALLER}>Smart branch · Queue</p>
+      <span className={perf} />
+      <p className={DIM}>Now serving</p>
+      <p className="mt-[0.08em] font-display text-[8.4em] leading-[0.82] font-bold tracking-[-0.06em]">06</p>
+      <p className="text-[1.5em] font-medium tracking-[0.02em]">+ HQ</p>
+      <p className={DIM}>Branches live</p>
+      <span className={perf} />
+      <span className="mt-auto h-[2.6em] self-stretch barcode" />
+      <p className={SMALLER}>2026 · Nº 0006</p>
     </div>
   );
 }
 
 function Receipt() {
   const bars = [6, 14, 24, 10, 32, 18, 8, 28, 16, 36, 22, 12, 26, 6, 20, 30, 14, 8, 24, 16, 10, 28, 12, 6, 16, 4];
+  const dash = `my-[0.3em] ${DASHED}`;
   return (
-    <div className={`${s.sheet} ${s.receipt}`}>
-      <p className={s.center}>ATM · Voice guidance</p>
-      <p className={`${s.center} ${s.dim}`}>Customer copy</p>
-      <span className={s.dash} />
-      <p className={s.row}>
+    <div className={`${SHEET} flex h-[27em] w-[14em] flex-col gap-[0.55em] px-[1.3em] pt-[1.6em] pb-[2.6em] text-[1em] receipt-edge`}>
+      <p className="text-center">ATM · Voice guidance</p>
+      <p className={`text-center ${DIM}`}>Customer copy</p>
+      <span className={dash} />
+      <p className={ROW}>
         <span>Mode</span>
         <span>Audio</span>
       </p>
-      <p className={s.row}>
+      <p className={ROW}>
         <span>Guidance</span>
         <span>On</span>
       </p>
-      <p className={s.row}>
+      <p className={ROW}>
         <span>Banks</span>
         <span>39</span>
       </p>
-      <p className={s.row}>
+      <p className={ROW}>
         <span>ATMs</span>
         <span>1,000s</span>
       </p>
-      <svg className={s.wave} viewBox="0 0 104 40" preserveAspectRatio="none">
+      <svg className="my-[0.4em] h-[4em] w-full fill-ink" viewBox="0 0 104 40" preserveAspectRatio="none">
         {bars.map((h, i) => (
           <rect key={i} x={i * 4} y={20 - h / 2} width="2" height={h} />
         ))}
       </svg>
-      <span className={s.dash} />
-      <p className={`hand ${s.receiptHand}`}>read it aloud</p>
-      <p className={`${s.center} ${s.dim}`}>Thank you</p>
+      <span className={dash} />
+      <p className="hand mt-[0.15em] mb-auto text-[2em] leading-none transform-[rotate(-4deg)]">read it aloud</p>
+      <p className={`text-center ${DIM}`}>Thank you</p>
     </div>
   );
 }
@@ -118,25 +139,27 @@ function BillOfLading() {
     ["Port of loading", "esl.et"],
     ["Tracking", "online"],
   ];
+  const cell = "flex flex-col justify-between px-[0.5em] py-[0.45em] text-[0.72em]";
+  const value = "hand text-[1.95em] leading-none";
   return (
-    <div className={`${s.sheet} ${s.bol}`}>
-      <div className={s.bolHead}>
-        <p className={s.bolTitle}>Bill of lading</p>
-        <p className={s.smaller}>Ethiopian Shipping &amp; Logistics</p>
+    <div className={`${SHEET} flex h-[27em] w-[21em] flex-col gap-[0.9em] p-[1.3em]`}>
+      <div className="border-b-[0.14em] border-b-ink pb-[0.6em]">
+        <p className="mb-[0.25em] font-display text-[1.9em] leading-none font-bold tracking-[-0.03em]">Bill of lading</p>
+        <p className={SMALLER}>Ethiopian Shipping &amp; Logistics</p>
       </div>
-      <div className={s.cells}>
+      <div className="grid flex-1 auto-rows-[1fr] grid-cols-[1fr_1fr] border-[0.1em] border-ink">
         {cells.map(([k, v]) => (
-          <div key={k} className={s.cell}>
+          <div key={k} className={`${cell} border-r-[0.1em] border-b-[0.1em] border-r-ink border-b-ink even:border-r-0`}>
             <span>{k}</span>
-            <span className="hand">{v}</span>
+            <span className={value}>{v}</span>
           </div>
         ))}
-        <div className={`${s.cell} ${s.cellWide}`}>
+        <div className={`${cell} col-span-full`}>
           <span>Description of goods</span>
-          <span className="hand">3 dashboards, 1 platform</span>
+          <span className={value}>3 dashboards, 1 platform</span>
         </div>
       </div>
-      <span className={`stamp ${s.bolStamp}`}>Live</span>
+      <span className="stamp absolute right-[1.8em] bottom-[2.6em] text-[1.1em] [--rot:8deg]">Live</span>
     </div>
   );
 }
@@ -150,19 +173,19 @@ function Transcript() {
     ["Announcements", "online"],
   ];
   return (
-    <div className={`${s.sheet} ${s.transcript}`}>
-      <p className={s.transHead}>BMLA · Academic record</p>
-      <p className={`${s.row} ${s.dim}`}>
+    <div className={`${SHEET} flex h-[25em] w-[18em] flex-col gap-[0.35em] px-[1.5em] py-[1.6em]`}>
+      <p className="mb-[0.6em] border-b-[0.16em] border-b-ink pb-[0.7em] text-[1.05em] font-medium">BMLA · Academic record</p>
+      <p className={`${ROW} ${DIM}`}>
         <span>Role</span>
         <span>Access</span>
       </p>
       {rows.map(([k, v]) => (
-        <p key={k} className={`${s.row} ${s.tr}`}>
+        <p key={k} className={`${ROW} items-end border-b-[0.1em] border-b-[rgba(23,22,20,0.2)] pt-[0.55em] pb-[0.35em]`}>
           <span>{k}</span>
-          <span className="hand">{v}</span>
+          <span className="hand text-[1.8em] leading-[0.9]">{v}</span>
         </p>
       ))}
-      <span className={s.seal}>
+      <span className="mt-auto grid size-[5.2em] place-items-center self-end rounded-[50%] border-[0.18em] border-stamp text-center text-[0.8em] leading-[1.2] text-stamp outline-[0.08em] outline-stamp outline-offset-[0.25em] transform-[rotate(-14deg)] filter-[url(#ink-rough)]">
         BMLA
         <br />
         2025
@@ -172,15 +195,18 @@ function Transcript() {
 }
 
 function Trifold() {
+  const panel = `${PAPER} flex h-[25em] w-[8.2em] flex-col justify-between px-[0.9em] py-[1.2em] transition-[transform] duration-1200 ease-out`;
   return (
-    <div className={s.trifold}>
-      <div className={`${s.sheet} ${s.panel}`}>
-        <span className={s.k}>K</span>
-        <span className={s.smaller}>Koket Investment</span>
+    <div className="flex perspective-[60em]">
+      <div
+        className={`${panel} origin-right bg-[image:linear-gradient(90deg,rgba(0,0,0,0.08),transparent_70%),var(--grain)] transform-[rotateY(var(--fold,18deg))]`}
+      >
+        <span className="font-display text-[4.2em] leading-[0.9] font-extrabold tracking-[-0.06em] normal-case">K</span>
+        <span className={SMALLER}>Koket Investment</span>
       </div>
-      <div className={`${s.sheet} ${s.panel}`}>
-        <span className={s.smaller}>Company profile</span>
-        <span className={s.lines}>
+      <div className={`${panel} origin-right bg-(image:--grain) transform-[rotateY(calc(var(--fold,18deg)*-0.45))]`}>
+        <span className={SMALLER}>Company profile</span>
+        <span className="text-[0.9em] leading-[1.6] font-medium">
           Design &amp; build
           <br />
           Digital solutions
@@ -188,9 +214,11 @@ function Trifold() {
           Trading
         </span>
       </div>
-      <div className={`${s.sheet} ${s.panel}`}>
-        <span className={s.smaller}>koketinvestment.com</span>
-        <span className={s.smaller}>2025</span>
+      <div
+        className={`${panel} origin-left bg-[image:linear-gradient(270deg,rgba(0,0,0,0.1),transparent_70%),var(--grain)] transform-[rotateY(var(--fold,18deg))]`}
+      >
+        <span className={SMALLER}>koketinvestment.com</span>
+        <span className={SMALLER}>2025</span>
       </div>
     </div>
   );
@@ -198,12 +226,12 @@ function Trifold() {
 
 function Card() {
   return (
-    <div className={`${s.sheet} ${s.card}`}>
-      <span className={s.cardFrame} />
-      <p className={s.smaller}>With love from</p>
-      <p className={`hand ${s.cardThanks}`}>Thank you</p>
-      <p className={`hand ${s.cardNames}`}>Minte &amp; Geni</p>
-      <p className={s.smaller}>01 · 02 · 2026</p>
+    <div className={`${SHEET} flex h-[23em] w-[18em] flex-col items-center justify-center gap-[0.6em] px-[1.6em] py-[2.4em] text-center`}>
+      <span className="pointer-events-none absolute inset-[1.1em] border-[0.1em] border-[rgba(23,22,20,0.45)] after:absolute after:inset-[0.35em] after:border-[0.05em] after:border-[rgba(23,22,20,0.3)] after:content-['']" />
+      <p className={SMALLER}>With love from</p>
+      <p className="hand mt-[0.2em] mb-[0.1em] text-[4.4em] leading-[0.9] transform-[rotate(-4deg)]">Thank you</p>
+      <p className="hand text-[2.2em] leading-none">Minte &amp; Geni</p>
+      <p className={SMALLER}>01 · 02 · 2026</p>
     </div>
   );
 }
