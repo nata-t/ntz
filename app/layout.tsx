@@ -54,7 +54,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: PREPAINT }} />
       </head>
       <body>
-        <a href="#main" className="skip-link">
+        <a
+          href="#main"
+          className="fixed top-3 left-page z-200 bg-sys-ink px-3.5 py-2.5 font-mono text-[12px] tracking-[0.04em] text-sys uppercase transform-[translateY(-160%)] transition-[transform] duration-250 ease-out focus-visible:transform-none"
+        >
           Skip to content
         </a>
         <InkFilters />

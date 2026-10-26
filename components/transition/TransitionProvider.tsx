@@ -13,7 +13,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { lenisRef, scrollToTarget } from "@/lib/lenis";
 import { reducedMotion } from "@/lib/env";
-import s from "./transition.module.css";
 
 // Page transitions — the "file" and "scan" verbs.
 //
@@ -235,11 +234,15 @@ export default function TransitionProvider({ children }: { children: React.React
   return (
     <TransitionContext.Provider value={value}>
       {children}
-      <div ref={sheetRef} className={s.sheet} aria-hidden="true">
-        {label && <p className={`mono ${s.label}`}>{label}</p>}
+      <div ref={sheetRef} className="pointer-events-none invisible fixed inset-0 z-90 flex items-end bg-sys p-page" aria-hidden="true">
+        {label && <p className="mono text-sys-mute">{label}</p>}
       </div>
-      <div ref={beamRef} className={s.beam} aria-hidden="true" />
-      <div ref={flightLayerRef} className={s.flights} aria-hidden="true" />
+      <div
+        ref={beamRef}
+        className="pointer-events-none invisible fixed inset-x-0 top-0 z-92 -mt-px h-0.5 bg-scan shadow-scan will-change-transform"
+        aria-hidden="true"
+      />
+      <div ref={flightLayerRef} className="pointer-events-none fixed inset-0 z-95" aria-hidden="true" />
     </TransitionContext.Provider>
   );
 }

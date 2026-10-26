@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import s from "./marquee.module.css";
+
+const COPY = "block pr-[0.28em]";
 
 // An endless line of display type. The track holds two copies and slides
 // -50%; it only runs while on screen, and holds still for reduced motion.
@@ -33,15 +34,15 @@ export default function Marquee({
   return (
     <div
       ref={ref}
-      className={`${s.marquee} ${className}`}
+      className={`group/marquee pointer-events-none overflow-clip whitespace-nowrap select-none ${className}`}
       style={{ "--speed": `${speed}s`, "--dir": reverse ? "reverse" : "normal" } as React.CSSProperties}
       aria-hidden="true"
     >
-      <div className={s.track}>
-        <span>{text}</span>
-        <span>{text}</span>
-        <span>{text}</span>
-        <span>{text}</span>
+      <div className="flex w-max animate-marquee will-change-transform group-data-running/marquee:[animation-play-state:running] motion-reduce:animate-none">
+        <span className={COPY}>{text}</span>
+        <span className={COPY}>{text}</span>
+        <span className={COPY}>{text}</span>
+        <span className={COPY}>{text}</span>
       </div>
     </div>
   );
