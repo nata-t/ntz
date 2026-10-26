@@ -48,6 +48,21 @@ content/             site.ts (content), screens.ts (generated)
 docs/                research, design direction, direction board, review list
 ```
 
+## Styling
+
+Tailwind CSS v4, set up in [app/globals.css](app/globals.css):
+
+- Design tokens live in `@theme`: colors (`bg-paper`, `text-sys-mute`, `border-sys-rule`…),
+  page padding and gutter (`px-page`, `gap-gutter`), nav height (`h-nav`), easings and fonts.
+- No preflight: the site keeps its own small reset in `@layer base`.
+- `.mono`, `.hand`, `.stamp` and `.paper-surface` are component classes, so utilities override them.
+- Paint recipes too long for a class attribute (the scan clip, the dot screen, perforations,
+  the artifacts' notches, zigzag and barcode) are named `@utility` classes.
+- `hover:` is plain `:hover`; `max-xs`, `max-phone` and `stacked` are the site's own breakpoints.
+
+The scan rail ([components/scrollbar/scrollbar.module.css](components/scrollbar/scrollbar.module.css))
+stays plain CSS: it is a small state machine whose later rules deliberately win.
+
 ## Motion and fallbacks
 
 - Lenis runs on GSAP's ticker; ScrollTrigger updates on the same frame.
