@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { reducedMotion } from "@/lib/env";
 import type { Diagram as DiagramData, Project } from "@/content/site";
-import s from "./diagram.module.css";
 
 type Placed = { id: string; col: number; row: number };
 
@@ -149,23 +148,31 @@ export default function Diagram({ project: p }: { project: Project }) {
   );
 
   return (
-    <section ref={root} className={`paper-surface ${s.section}`} data-carbon={p.carbon} data-zone="paper" aria-labelledby={`arch-${p.slug}`} data-section="Architecture">
-      <header className={s.head}>
-        <p className="mono">Evidence · architecture</p>
-        <h2 id={`arch-${p.slug}`} className={s.title}>
+    <section
+      ref={root}
+      className="group/diagram paper-surface px-page py-[clamp(64px,8vw,140px)] [--knock:var(--color-paper)] data-[carbon=canary]:bg-canary data-[carbon=canary]:[--knock:var(--color-canary)] data-[carbon=pink]:bg-pink data-[carbon=pink]:[--knock:var(--color-pink)]"
+      data-carbon={p.carbon}
+      data-zone="paper"
+      aria-labelledby={`arch-${p.slug}`}
+      data-section="Architecture"
+    >
+      <header className="mb-[clamp(48px,6vw,96px)] grid grid-cols-[1fr_auto] items-end gap-[18px] border-b border-b-rule pb-4">
+        <p className="mono col-span-full text-ink-2">Evidence · architecture</p>
+        <h2 id={`arch-${p.slug}`} className="text-[clamp(36px,5vw,84px)] leading-[0.92] font-semibold tracking-[-0.05em]">
           The shape of the system
         </h2>
-        <p className={`mono ${s.legend}`}>
-          <span className={s.key} /> My part
+        <p className="mono inline-flex items-center gap-2.5 text-ink-2">
+          <span className="h-3 w-[18px] border-2 border-stamp" /> My part
         </p>
       </header>
 
+      {/* Column gaps leave room for an edge label. */}
       <div
         ref={board}
-        className={s.board}
+        className="relative grid grid-cols-[repeat(var(--cols),minmax(0,1fr))] grid-rows-[repeat(var(--rows),auto)] gap-x-[clamp(56px,6vw,104px)] gap-y-[clamp(40px,5vw,80px)] text-ink max-md:grid-cols-[repeat(var(--rows),minmax(0,1fr))] max-md:grid-rows-[repeat(var(--cols),auto)] max-md:gap-y-14"
         style={{ "--cols": cols, "--rows": rows } as React.CSSProperties}
       >
-        <svg className={s.wires} width={size.w} height={size.h} aria-hidden="true">
+        <svg className="pointer-events-none absolute inset-0 overflow-visible" width={size.w} height={size.h} aria-hidden="true">
           <defs>
             <marker id={`arrow-${p.slug}`} viewBox="0 0 10 10" refX="4" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
@@ -177,7 +184,13 @@ export default function Diagram({ project: p }: { project: Project }) {
               {path.lines.length > 0 && (
                 // Multi-line labels grow upward, so the last line keeps its
                 // place against the wire.
-                <text data-edge-label y={path.ly - (path.lines.length - 1) * LINE} className={s.edgeLabel} textAnchor={path.anchor}>
+                // Knocked out of the wires and the graph paper behind it.
+                <text
+                  data-edge-label
+                  y={path.ly - (path.lines.length - 1) * LINE}
+                  className="fill-ink-2 stroke-(--knock) stroke-[5px] font-mono text-[10px] tracking-[0.04em] uppercase [paint-order:stroke] [stroke-linejoin:round]"
+                  textAnchor={path.anchor}
+                >
                   {path.lines.map((l, j) => (
                     <tspan key={j} x={path.lx} dy={j ? LINE : 0}>
                       {l}
@@ -194,14 +207,14 @@ export default function Diagram({ project: p }: { project: Project }) {
             <div
               key={n.id}
               data-node={n.id}
-              className={s.node}
+              className={`relative col-(--col) row-(--row) flex min-h-24 flex-col gap-2.5 bg-paper px-3.5 pt-3 pb-4 group-data-[carbon=canary]/diagram:bg-canary group-data-[carbon=pink]/diagram:bg-pink max-md:col-(--row) max-md:row-(--col) ${n.mine ? "border-2 border-stamp outline outline-stamp outline-offset-3" : "border border-ink"}`}
               data-mine={n.mine ? "" : undefined}
               style={{ "--col": pl.col + 1, "--row": pl.row + 1 } as React.CSSProperties}
             >
-              {n.note && <span className={`mono ${s.note}`}>{n.note}</span>}
-              <span className={s.label}>{n.label}</span>
+              {n.note && <span className="mono text-ink-2">{n.note}</span>}
+              <span className="text-[clamp(17px,1.5vw,24px)] leading-[1.1] font-semibold tracking-[-0.02em]">{n.label}</span>
               {n.mine && (
-                <span className={`stamp ${s.mineStamp}`} style={{ "--rot": "6deg" } as React.CSSProperties}>
+                <span className="stamp absolute -top-3.5 -right-2.5 bg-(--knock) px-2 py-[3px] text-[11px]" style={{ "--rot": "6deg" } as React.CSSProperties}>
                   My part
                 </span>
               )}
@@ -210,7 +223,7 @@ export default function Diagram({ project: p }: { project: Project }) {
         })}
       </div>
 
-      <p className={`mono ${s.caption}`}>{d.caption}</p>
+      <p className="mono mt-[clamp(40px,5vw,72px)] max-w-[70ch] text-ink-2">{d.caption}</p>
     </section>
   );
 }
