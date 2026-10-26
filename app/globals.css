@@ -9,9 +9,9 @@
 
 :root {
   /* Paper world */
-  --paper: #f1ebdf;
-  --canary: #efe2b4;
-  --pink: #efd3cb;
+  --paper: #f5f4f0;
+  --canary: var(--paper);
+  --pink: var(--paper);
   --ink: #171614;
   --ink-2: rgba(23, 22, 20, 0.64);
   --ink-3: rgba(23, 22, 20, 0.42);
@@ -32,7 +32,7 @@
   --scan: #f4fff8;
   --scan-glow: 0 0 10px 1px rgba(244, 255, 248, 0.75), 0 0 48px 8px rgba(196, 255, 222, 0.2);
 
-  --grain: url("/grain.png");
+  --grain: none;
 
   --pad: clamp(16px, 2.8vw, 40px);
   --gap: clamp(12px, 1.7vw, 24px);

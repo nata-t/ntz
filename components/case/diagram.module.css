@@ -1,14 +1,5 @@
 .section {
   padding: clamp(64px, 8vw, 140px) var(--pad);
-  /* Graph paper: the schematic is drawn on a grid. */
-  background-image:
-    linear-gradient(rgba(23, 22, 20, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 22, 20, 0.06) 1px, transparent 1px),
-    var(--grain);
-  background-size:
-    24px 24px,
-    24px 24px,
-    192px;
 }
 .section {
   --knock: var(--paper);

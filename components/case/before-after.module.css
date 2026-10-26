@@ -33,28 +33,6 @@
   background-color: var(--pink);
 }
 
-/* Each form ruled the way its paper was. */
-.section[data-artifact="queue-ticket"] .paper,
-.section[data-artifact="thank-you-card"] .paper {
-  background-image:
-    repeating-linear-gradient(to bottom, transparent 0 55px, rgba(23, 22, 20, 0.13) 55px 56px), var(--grain);
-}
-.section[data-artifact="bill-of-lading"] .paper {
-  background-image:
-    linear-gradient(90deg, rgba(23, 22, 20, 0.16) 1px, transparent 1px),
-    linear-gradient(rgba(23, 22, 20, 0.16) 1px, transparent 1px), var(--grain);
-  background-size:
-    25% 33.33%,
-    25% 33.33%,
-    192px;
-}
-.section[data-artifact="transcript"] .paper {
-  background-image:
-    repeating-linear-gradient(to bottom, transparent 0 44px, rgba(23, 22, 20, 0.14) 44px 45px),
-    linear-gradient(90deg, transparent calc(70% - 1px), rgba(23, 22, 20, 0.2) 70%, transparent calc(70% + 1px)),
-    var(--grain);
-}
-
 .paperHead,
 .sysHead {
   display: flex;
