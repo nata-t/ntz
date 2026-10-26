@@ -4,7 +4,6 @@ import { useMemo, useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { reducedMotion } from "@/lib/env";
 import type { Project } from "@/content/site";
-import s from "./facts.module.css";
 
 // Scale, at display size. Two projects get their own instrument:
 //   Smart Branch    a queue display: the counter rolls up to 06 as you scroll
@@ -78,41 +77,62 @@ export default function Facts({ project: p }: { project: Project }) {
   );
 
   return (
-    <section ref={root} className={s.facts} data-zone="system" data-variant={variant} aria-label="Scale" data-section="Scale">
+    <section
+      ref={root}
+      className="relative grid gap-[clamp(48px,6vw,96px)] bg-sys px-page py-[clamp(80px,10vw,160px)] text-sys-ink"
+      data-zone="system"
+      data-variant={variant}
+      aria-label="Scale"
+      data-section="Scale"
+    >
+      {/* Queue display board */}
       {variant === "queue" && (
-        <div className={s.board} role="img" aria-label="Now serving: 6 smart branches, plus the head office">
-          <p className={`mono ${s.boardLabel}`}>Now serving</p>
-          <div className={s.counter} aria-hidden="true">
+        <div
+          className="grid justify-items-center gap-[18px] border border-sys-rule bg-sys-raised px-page py-[clamp(32px,4vw,56px)] text-center"
+          role="img"
+          aria-label="Now serving: 6 smart branches, plus the head office"
+        >
+          <p className="mono text-sys-mute">Now serving</p>
+          <div className="flex items-start text-[clamp(120px,24vw,420px)] leading-none font-bold tracking-[-0.06em] tabular-nums" aria-hidden="true">
             {[0, 1].map((r) => (
-              <span key={r} className={s.digit}>
+              <span key={r} className="block h-[0.86em] overflow-clip">
                 {/* Rest on the final count; the scroll animation starts from 00. */}
-                <span className={s.reel} data-reel style={{ transform: `translateY(-${[0, 6][r]! * 10}%)` }}>
+                <span className="flex flex-col leading-[0.86]" data-reel style={{ transform: `translateY(-${[0, 6][r]! * 10}%)` }}>
                   {Array.from({ length: 10 }, (_, d) => (
-                    <span key={d}>{d}</span>
+                    <span key={d} className="block h-[0.86em]">
+                      {d}
+                    </span>
                   ))}
                 </span>
               </span>
             ))}
-            <span className={s.plus}>+HQ</span>
+            <span className="mt-[0.25em] ml-[0.3em] text-[0.22em] tracking-[-0.02em] text-stamp-ink">+HQ</span>
           </div>
-          <p className={`mono ${s.boardLabel}`}>Smart branches live · Commercial Bank of Ethiopia</p>
+          <p className="mono text-sys-mute">Smart branches live · Commercial Bank of Ethiopia</p>
         </div>
       )}
 
+      {/* Waveform */}
       {variant === "wave" && (
-        <div className={s.wave} aria-hidden="true">
+        <div className="flex h-[clamp(120px,18vw,260px)] items-center gap-[clamp(2px,0.35vw,5px)]" aria-hidden="true">
           {bars.map((h, i) => (
-            <span key={i} className={s.bar} data-bar style={{ "--h": h } as React.CSSProperties} />
+            <span
+              key={i}
+              className="h-[calc(var(--h)*100%)] flex-1 origin-center bg-sys-ink nth-[7n]:bg-stamp-ink"
+              data-bar
+              style={{ "--h": h } as React.CSSProperties}
+            />
           ))}
         </div>
       )}
 
-      <dl className={s.list}>
+      {/* The queue variant shows its numbers on the board instead. */}
+      <dl className={`grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-gutter ${variant === "queue" ? "hidden" : ""}`}>
         {p.facts.map((f) => (
-          <div key={f.label} className={s.fact}>
-            <dt className={`mono ${s.label}`}>{f.label}</dt>
-            <dd className={s.mask}>
-              <span className={s.value} data-value>
+          <div key={f.label} className="flex flex-col-reverse gap-3.5 border-t border-t-sys-rule pt-3.5">
+            <dt className="mono text-sys-mute">{f.label}</dt>
+            <dd className="-mb-[0.12em] overflow-clip pb-[0.12em]">
+              <span className="block text-[clamp(88px,14vw,240px)] leading-[0.84] font-semibold tracking-[-0.06em] tabular-nums" data-value>
                 {f.value}
               </span>
             </dd>

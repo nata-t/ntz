@@ -10,7 +10,6 @@ import { usePageEnter } from "@/components/transition/usePageEnter";
 import Artifact from "@/components/artifacts/Artifact";
 import ReadAloud from "./ReadAloud";
 import { pad2, projects, type Project } from "@/content/site";
-import s from "./header.module.css";
 
 // The case opens on the paper object. Arriving from the home page, that
 // object is the same one you clicked: it flies here across the transition
@@ -72,54 +71,71 @@ export default function CaseHeader({ project: p, index }: { project: Project; in
   ];
 
   return (
-    <header ref={root} className={s.header} data-zone="system" data-artifact={p.artifact} data-section={`File ${n}`}>
-      <div className={s.top}>
-        <p className={`mono ${s.file}`} data-rise>
+    <header
+      ref={root}
+      className="relative grid min-h-svh grid-cols-12 grid-rows-[auto_1fr] gap-x-gutter bg-sys px-page pt-[calc(var(--spacing-nav)+16px)] pb-[clamp(40px,5vw,72px)] text-sys-ink max-lg:min-h-0 max-lg:grid-cols-[1fr]"
+      data-zone="system"
+      data-artifact={p.artifact}
+      data-section={`File ${n}`}
+    >
+      <div className="relative col-span-full flex items-baseline justify-between pb-3 text-sys-mute">
+        <p className="mono" data-rise>
           File {n} / {pad2(projects.length)}
         </p>
-        <TLink href="/#work" className={`mono ${s.back}`} data-cursor="Back" label="All files" data-rise>
+        <TLink href="/#work" className="mono py-1.5 text-sys-ink" data-cursor="Back" label="All files" data-rise>
           ← All files
         </TLink>
-        <span className={s.topRule} data-rule />
+        <span className="absolute inset-x-0 bottom-0 h-px bg-sys-rule" data-rule />
       </div>
 
-      <div className={s.desk}>
-        <div ref={artifactBox} className={s.artifact} data-trifold={p.artifact === "company-profile" ? "" : undefined}>
+      <div className="col-[1/6] grid place-items-center py-[clamp(32px,4vw,64px)] [--art-size:clamp(10px,min(1.45vw,2.5svh),19px)] max-lg:col-span-full max-lg:pt-12 max-lg:pb-6 max-lg:[--art-size:clamp(9px,2.6vw,14px)]">
+        <div ref={artifactBox} className="block" data-trifold={p.artifact === "company-profile" ? "" : undefined}>
           <Artifact project={p} />
         </div>
       </div>
 
-      <div className={s.record}>
-        <p className={`mono ${s.kicker}`} data-rise>
+      <div className="col-[6/-1] flex min-w-0 flex-col justify-end gap-[clamp(18px,2vw,28px)] pt-[clamp(32px,4vw,64px)] max-lg:col-span-full">
+        <p className="mono text-sys-mute" data-rise>
           {p.sector} · {p.year}
         </p>
-        <h1 className={s.title} data-title>
+        <h1 className="text-[clamp(52px,7.6vw,148px)] leading-[0.9] font-semibold tracking-[-0.05em] text-balance wrap-anywhere" data-title>
           {p.title}
         </h1>
-        <p className={s.summary} data-rise>
+        <p className="max-w-[38ch] text-[clamp(18px,1.5vw,24px)] leading-[1.35] text-[rgba(255,255,255,0.86)]" data-rise>
           {p.summary}
         </p>
-        <dl className={s.caption}>
+        <dl className="grid grid-cols-2 gap-x-gutter max-lg:grid-cols-[1fr]">
           {rows.map(([k, v]) => (
-            <div key={k} className={s.captionRow}>
-              <dt className="mono">
-                <span data-rise>{k}</span>
-                <span className={s.rowRule} data-rule />
+            <div key={k} className="relative grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-3 py-3">
+              <dt className="mono text-sys-mute">
+                <span className="inline-block" data-rise>
+                  {k}
+                </span>
+                <span className="absolute inset-x-0 top-0 h-px bg-sys-rule" data-rule />
               </dt>
-              <dd data-rise>{v}</dd>
+              <dd className="text-[15px] leading-[1.35]" data-rise>
+                {v}
+              </dd>
             </div>
           ))}
         </dl>
-        <div className={s.status} data-rise>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4" data-rise>
           {p.url ? (
-            <a href={p.url} target="_blank" rel="noopener noreferrer" className={s.live} data-cursor="Visit ↗" data-magnet>
-              <span className="stamp" data-tone="paper" style={{ "--rot": "-4deg" } as React.CSSProperties}>
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/live inline-flex items-center gap-4 text-sys-mute"
+              data-cursor="Visit ↗"
+              data-magnet
+            >
+              <span className="stamp group-hover/live:text-stamp-ink" data-tone="paper" style={{ "--rot": "-4deg" } as React.CSSProperties}>
                 Live ↗
               </span>
               <span className="mono">{new URL(p.url).host}</span>
             </a>
           ) : (
-            <span className={s.live}>
+            <span className="inline-flex items-center gap-4 text-sys-mute">
               <span className="stamp" data-tone="paper" style={{ "--rot": "-4deg" } as React.CSSProperties}>
                 Confidential
               </span>

@@ -2,9 +2,9 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Project } from "@/content/site";
-import s from "./header.module.css";
 
 const noSubscribe = () => () => {};
+const BAR = "block h-[5px] w-0.5 bg-current group-data-on/read:animate-read-bar";
 
 // Voice Guidance is about hearing a screen instead of reading it, so its
 // case study can be heard too — using the browser's own speech engine.
@@ -40,12 +40,18 @@ export default function ReadAloud({ project: p }: { project: Project }) {
   };
 
   return (
-    <button type="button" className={`mono ${s.read}`} onClick={toggle} aria-pressed={speaking} data-cursor={speaking ? "Stop" : "Listen"}>
-      <span className={s.readIcon} data-on={speaking ? "" : undefined} aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
+    <button
+      type="button"
+      className="mono inline-flex items-center gap-2.5 border border-sys-rule px-3.5 py-2.5 text-sys-ink transition-[border-color] duration-250 ease-[ease] hover:border-sys-ink"
+      onClick={toggle}
+      aria-pressed={speaking}
+      data-cursor={speaking ? "Stop" : "Listen"}
+    >
+      <span className="group/read inline-flex h-[14px] items-center gap-0.5" data-on={speaking ? "" : undefined} aria-hidden="true">
+        <i className={BAR} />
+        <i className={`${BAR} [--delay:0.1s]`} />
+        <i className={`${BAR} [--delay:0.2s]`} />
+        <i className={`${BAR} [--delay:0.3s]`} />
       </span>
       {speaking ? "Stop reading" : "Read this page aloud"}
     </button>
