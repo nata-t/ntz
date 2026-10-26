@@ -121,33 +121,6 @@
   :root {
     --grain: none;
     --max: 1680px;
-
-    /* Pre-Tailwind names, kept until the last module stops reading them. */
-    --paper: var(--color-paper);
-    --canary: var(--color-canary);
-    --pink: var(--color-pink);
-    --ink: var(--color-ink);
-    --ink-2: var(--color-ink-2);
-    --ink-3: var(--color-ink-3);
-    --rule: var(--color-rule);
-    --ballpoint: var(--color-ballpoint);
-    --sys: var(--color-sys);
-    --sys-raised: var(--color-sys-raised);
-    --sys-ink: var(--color-sys-ink);
-    --sys-mute: var(--color-sys-mute);
-    --sys-faint: var(--color-sys-faint);
-    --sys-rule: var(--color-sys-rule);
-    --stamp: var(--color-stamp);
-    --stamp-ink: var(--color-stamp-ink);
-    --scan: var(--color-scan);
-    --scan-glow: var(--shadow-scan);
-    --pad: var(--spacing-page);
-    --gap: var(--spacing-gutter);
-    --nav-h: var(--spacing-nav);
-    --f-display: var(--font-display);
-    --f-mono: var(--font-mono);
-    --f-hand: var(--font-hand);
-
     color-scheme: dark;
   }
 
@@ -429,8 +402,9 @@
   );
 }
 
-/* Unlayered on purpose: as !important it then yields to the few component
-   rules that switch transitions off entirely, as it did before layers. */
+/* Unlayered on purpose: layered !important would beat the scan rail's own
+   `transition: none !important` (scrollbar.module.css); unlayered, the more
+   specific rule still wins, as it always has. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

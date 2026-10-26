@@ -19,7 +19,7 @@
 
 .bar {
   --x: 9px; /* the rail line, from the window's right edge */
-  --top: calc(var(--nav-h) + 8px);
+  --top: calc(var(--spacing-nav) + 8px);
   --bottom: 20px;
   --pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
@@ -60,7 +60,7 @@
   right: 0;
   z-index: 85;
   width: 40px;
-  color: var(--sys-ink);
+  color: var(--color-sys-ink);
   mix-blend-mode: difference;
   pointer-events: auto;
   cursor: pointer;
@@ -196,13 +196,13 @@
   align-items: center;
   gap: 7px;
   padding: 4px 8px 4px 9px;
-  font-family: var(--f-mono);
+  font-family: var(--font-mono);
   font-size: 10px;
   line-height: 12px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--sys-ink);
+  color: var(--color-sys-ink);
   background: rgba(15, 15, 14, 0.9);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
@@ -217,7 +217,7 @@
     box-shadow 0.2s ease;
 }
 .name[data-sub] .chip {
-  color: var(--sys-mute);
+  color: var(--color-sys-mute);
   padding-block: 3px;
 }
 .bar:is([data-active], [data-dragging]) .chip {
@@ -228,15 +228,15 @@
 
 /* Hover: the tag flips to paper. */
 .name:hover .chip {
-  background: var(--sys-ink);
-  color: var(--sys);
-  box-shadow: inset 0 0 0 1px var(--sys-ink), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
+  background: var(--color-sys-ink);
+  color: var(--color-sys);
+  box-shadow: inset 0 0 0 1px var(--color-sys-ink), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
 }
 
 /* The section you're in: stamp red. */
 .name[data-current] .chip {
-  color: var(--stamp-ink);
-  box-shadow: inset 0 0 0 1px var(--stamp-ink), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
+  color: var(--color-stamp-ink);
+  box-shadow: inset 0 0 0 1px var(--color-stamp-ink), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
 }
 .name[data-current] .chip::after {
   content: "";
@@ -245,8 +245,8 @@
   background: currentColor;
 }
 .name[data-current]:hover .chip {
-  background: var(--stamp-ink);
-  color: var(--sys);
+  background: var(--color-stamp-ink);
+  color: var(--color-sys);
 }
 
 /* ── Overlay (scan line, current tick, tag — unblended) ───── */
@@ -268,7 +268,7 @@
   right: calc(var(--x) + 5px);
   width: 7px;
   height: 2px;
-  background: var(--stamp-ink);
+  background: var(--color-stamp-ink);
   will-change: transform;
   transition:
     width 0.45s var(--pop),
@@ -292,7 +292,7 @@
   right: calc(var(--x) - 8px);
   width: 17px;
   height: 2px;
-  background: var(--scan);
+  background: var(--color-scan);
   box-shadow:
     0 0 8px 1px rgba(244, 255, 248, 0.75),
     0 0 22px 4px rgba(196, 255, 222, 0.25);
@@ -322,7 +322,7 @@
   gap: 6px;
   padding: 4px 8px;
   white-space: nowrap;
-  color: var(--sys-ink);
+  color: var(--color-sys-ink);
   background: rgba(15, 15, 14, 0.78);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -334,7 +334,7 @@
     transform 0.5s var(--pop);
 }
 .tagLabel {
-  color: var(--stamp-ink);
+  color: var(--color-stamp-ink);
 }
 .tagSep {
   opacity: 0.5;
