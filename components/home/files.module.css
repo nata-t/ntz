@@ -99,7 +99,7 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   height: 100%;
   background: var(--sys-raised);
-  border-top: 1px solid rgba(236, 230, 217, 0.22);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   overflow: hidden;
 }
 
@@ -180,7 +180,7 @@
 }
 .summary {
   max-width: 52ch;
-  color: rgba(236, 230, 217, 0.82);
+  color: rgba(255, 255, 255, 0.82);
   font-size: clamp(15px, 1.1vw, 18px);
 }
 .facts {

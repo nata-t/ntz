@@ -9,7 +9,7 @@
 
 :root {
   /* Paper world */
-  --paper: #f5f4f0;
+  --paper: #ffffff;
   --canary: var(--paper);
   --pink: var(--paper);
   --ink: #171614;
@@ -21,10 +21,10 @@
   /* System world */
   --sys: #0f0f0e;
   --sys-raised: #1a1917;
-  --sys-ink: #ece6d9;
-  --sys-mute: rgba(236, 230, 217, 0.6);
-  --sys-faint: rgba(236, 230, 217, 0.38);
-  --sys-rule: rgba(236, 230, 217, 0.14);
+  --sys-ink: #ffffff;
+  --sys-mute: rgba(255, 255, 255, 0.6);
+  --sys-faint: rgba(255, 255, 255, 0.38);
+  --sys-rule: rgba(255, 255, 255, 0.14);
 
   /* Shared */
   --stamp: #d93a26;

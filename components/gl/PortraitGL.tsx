@@ -20,7 +20,7 @@ export type PortraitState = {
 // values as-is (no color management, no tone mapping).
 const INK: [number, number, number] = [0x17 / 255, 0x16 / 255, 0x14 / 255];
 const SYS: [number, number, number] = [0x0f / 255, 0x0f / 255, 0x0e / 255];
-const SYS_INK: [number, number, number] = [0xec / 255, 0xe6 / 255, 0xd9 / 255];
+const SYS_INK: [number, number, number] = [1, 1, 1];
 
 export default function PortraitGL({ state, onReady }: { state: RefObject<PortraitState>; onReady: () => void }) {
   return (
