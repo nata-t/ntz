@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
 import { reducedMotion } from "@/lib/env";
-import s from "./statement.module.css";
 
 const FACTS = [
   { value: "39", label: "banks on the ATM voice-guidance rollout" },
@@ -45,21 +44,31 @@ export default function Statement() {
   );
 
   return (
-    <section ref={root} className={s.statement} data-zone="system" aria-labelledby="statement-title" data-section="Statement">
-      <p className={`mono ${s.eyebrow}`}>
+    <section
+      ref={root}
+      className="relative grid grid-cols-12 gap-x-gutter gap-y-[clamp(56px,8vw,120px)] bg-sys px-page pt-[clamp(96px,14vw,200px)] pb-[clamp(80px,10vw,140px)] text-sys-ink"
+      data-zone="system"
+      aria-labelledby="statement-title"
+      data-section="Statement"
+    >
+      <p className="mono col-span-full flex justify-between border-t border-t-sys-rule pt-3 text-sys-mute">
         <span>Record 001</span>
         <span>What I do</span>
       </p>
-      <h2 id="statement-title" className={s.text} data-fill>
-        I build the software behind <em>Ethiopian banks, shipping lines and classrooms</em> — and the interfaces
-        people use to reach it.
+      <h2
+        id="statement-title"
+        className="col-[1/12] text-[clamp(32px,4.6vw,76px)] leading-[1.02] font-medium tracking-[-0.032em] text-balance max-md:col-span-full"
+        data-fill
+      >
+        I build the software behind <em className="text-stamp-ink not-italic">Ethiopian banks, shipping lines and classrooms</em> — and the
+        interfaces people use to reach it.
       </h2>
-      <dl className={s.facts} data-facts>
+      <dl className="col-span-full grid grid-cols-3 gap-gutter max-md:grid-cols-[1fr] max-md:gap-7" data-facts>
         {FACTS.map((f) => (
-          <div key={f.label} className={s.fact}>
-            <dt className={`mono ${s.label}`}>{f.label}</dt>
-            <dd className={s.valueMask}>
-              <span className={s.value} data-fact>
+          <div key={f.label} className="flex flex-col-reverse gap-3.5 border-t border-t-sys-rule pt-3.5">
+            <dt className="mono max-w-[26ch] text-sys-mute">{f.label}</dt>
+            <dd className="-mb-[0.14em] overflow-clip pb-[0.14em]">
+              <span className="block text-[clamp(64px,9vw,152px)] leading-[0.86] font-semibold tracking-[-0.055em] tabular-nums" data-fact>
                 {f.value}
               </span>
             </dd>

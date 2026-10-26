@@ -72,6 +72,22 @@
   --font-display: var(--font-schibsted-grotesk), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, Menlo, Consolas, monospace;
   --font-hand: var(--font-nothing-you-could-do), "Bradley Hand", "Segoe Print", cursive;
+
+  /* A scan bar passing over a sheet. */
+  --animate-sweep: sweep 1.25s var(--ease-scan) both;
+  @keyframes sweep {
+    0% {
+      opacity: 1;
+      top: 0%;
+    }
+    92% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      top: 100%;
+    }
+  }
 }
 
 /* Inline: these read variables set on the element that animates. */
@@ -335,6 +351,13 @@
   background-size: 5px 5px;
   -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.3) 45%, transparent);
   mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.3) 45%, transparent);
+}
+
+/* ── Paper ───────────────────────────────────────────────── */
+
+/* A folder's tab: the label's slanted sides. */
+@utility clip-folder-tab {
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
 }
 
 /* Unlayered on purpose: as !important it then yields to the few component
