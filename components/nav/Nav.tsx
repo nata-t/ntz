@@ -7,7 +7,18 @@ import { gsap } from "@/lib/gsap";
 import { lenisRef } from "@/lib/lenis";
 import { clock } from "@/lib/time";
 import { links, person } from "@/content/site";
-import s from "./nav.module.css";
+
+// A strip of the surface underneath, behind the returning bar (the effect
+// below sets its colour and horizontal extent). Not blended: it's the page,
+// not chrome.
+const BACKING = [
+  "pointer-events-none fixed inset-x-0 top-0 z-78 h-nav opacity-0 transform-[translateY(-100%)]",
+  "[transition:transform_0.6s_var(--ease-out),opacity_0s_linear_0.6s]",
+  "data-on:not-data-hidden:transform-none data-on:not-data-hidden:opacity-100",
+  "data-on:not-data-hidden:[transition:transform_0.6s_var(--ease-out),opacity_0s]",
+  "data-[on=paper]:bg-(image:--grain) data-[on=paper]:bg-size-[192px] data-[on=paper]:shadow-[0_1px_0_var(--color-rule)]",
+  "data-[on=system]:shadow-[0_1px_0_var(--color-sys-rule)]",
+].join(" ");
 
 const SECTIONS = [
   { href: "/#work", label: "Work" },
@@ -91,28 +102,37 @@ export default function Nav() {
 
   return (
     <>
-      <div ref={backRef} className={s.backing} data-hidden={tucked} aria-hidden="true" />
-      <header ref={navRef} className={s.nav} data-hidden={tucked} data-intro-hide>
-        <TLink href="/" className={s.brand} data-cursor="Home" label="Home">
-          <span className={s.word}>ntz</span>
-          <span className={`mono ${s.name}`}>{person.name}</span>
+      <div ref={backRef} className={BACKING} data-hidden={tucked} aria-hidden="true" />
+      <header
+        ref={navRef}
+        className="fixed inset-x-0 top-0 z-80 grid h-nav grid-cols-[1fr_auto_1fr] items-center gap-gutter px-page text-sys-ink mix-blend-difference transition-[transform] duration-600 ease-out data-hidden:transform-[translateY(-100%)] max-md:grid-cols-[1fr_auto]"
+        data-hidden={tucked}
+        data-intro-hide
+      >
+        <TLink href="/" className="inline-flex items-baseline gap-3 justify-self-start" data-cursor="Home" label="Home">
+          <span className="text-[22px] leading-none font-extrabold tracking-[-0.05em]">ntz</span>
+          <span className="mono opacity-70 max-md:hidden">{person.name}</span>
         </TLink>
-        <nav aria-label="Primary" className={s.links}>
+        <nav aria-label="Primary" className="flex gap-[clamp(20px,3vw,44px)] max-md:hidden">
           {SECTIONS.map((l) => (
-            <TLink key={l.href} href={l.href} className={`mono ${s.link}`} data-cursor="Go" label={l.label}>
-              <span className={s.linkInner} data-text={l.label}>
+            // Double-label swap on hover (Zentry's button, re-cut as a typed line).
+            <TLink key={l.href} href={l.href} className="mono group/link inline-block overflow-clip" data-cursor="Go" label={l.label}>
+              <span
+                className="relative inline-block transition-[transform] duration-450 ease-out after:absolute after:top-full after:left-0 after:content-[attr(data-text)] group-hover/link:transform-[translateY(-100%)] group-focus-visible/link:transform-[translateY(-100%)]"
+                data-text={l.label}
+              >
                 {l.label}
               </span>
             </TLink>
           ))}
         </nav>
-        <p className={`mono ${s.time}`}>
-          <span className={s.city}>Addis Ababa</span> <span suppressHydrationWarning>{time}</span>{" "}
-          <span className={s.offset}>{person.utcOffset}</span>
+        <p className="mono justify-self-end whitespace-nowrap max-md:hidden">
+          <span>Addis Ababa</span> <span suppressHydrationWarning>{time}</span>{" "}
+          <span className="opacity-60">{person.utcOffset}</span>
         </p>
         <button
           type="button"
-          className={`mono ${s.menuBtn}`}
+          className="mono hidden justify-self-end py-2.5 pl-4 max-md:block"
           aria-expanded={open}
           aria-controls="menu"
           onClick={() => setOpen((v) => !v)}
@@ -125,6 +145,7 @@ export default function Nav() {
   );
 }
 
+// Mobile menu: a paper index card slides over the page.
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -171,27 +192,39 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   }, [open, onClose]);
 
   return (
-    <div id="menu" ref={ref} className={`paper-surface ${s.menu}`} data-zone="paper" aria-hidden={!open} inert={!open}>
-      <p className={`mono ${s.menuHead}`}>Form NTZ-00 · Index</p>
-      <ul className={s.menuList}>
+    <div
+      id="menu"
+      ref={ref}
+      className="paper-surface invisible fixed inset-0 z-79 flex flex-col gap-8 px-page pt-[calc(var(--spacing-nav)+24px)] pb-page"
+      data-zone="paper"
+      aria-hidden={!open}
+      inert={!open}
+    >
+      <p className="mono border-b border-b-rule pb-2.5 text-ink-2">Form NTZ-00 · Index</p>
+      <ul className="flex flex-col">
         {SECTIONS.map((l, i) => (
-          <li key={l.href} className={s.menuRow}>
-            <span className={`mono ${s.menuIdx}`}>0{i + 1}</span>
-            <span className={s.menuMask}>
-              <TLink href={l.href} className={s.menuLink} data-menu-item onClick={onClose}>
+          <li key={l.href} className="grid grid-cols-[36px_1fr] items-baseline border-b border-b-rule py-1.5">
+            <span className="mono text-ink-2">0{i + 1}</span>
+            <span className="overflow-clip">
+              <TLink
+                href={l.href}
+                className="block text-[clamp(48px,14vw,72px)] leading-[1.05] font-semibold tracking-[-0.045em] text-ink"
+                data-menu-item
+                onClick={onClose}
+              >
                 {l.label}
               </TLink>
             </span>
           </li>
         ))}
       </ul>
-      <div className={s.menuFoot}>
-        <a className="hand" href={links.email.href}>
+      <div className="mt-auto flex flex-col gap-4">
+        <a className="hand text-[26px]" href={links.email.href}>
           {links.email.label}
         </a>
-        <div className={`mono ${s.menuSocial}`}>
+        <div className="mono flex flex-wrap gap-5 text-ink">
           {links.social.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="py-2">
               {l.label} ↗
             </a>
           ))}
