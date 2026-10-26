@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { gsap } from "@/lib/gsap";
 import { lenisRef } from "@/lib/lenis";
 import { scanState } from "@/lib/scan-state";
-import s from "./cursor.module.css";
 
 // Zone-aware cursor. The pointer tells you which world you're in:
 //   paper   a ballpoint dot
@@ -28,6 +27,10 @@ export default function Cursor() {
 }
 
 type Mode = "paper" | "system" | "label" | "frame" | "hidden";
+
+// The root carries the state: data-mode, data-tone, data-pressed, data-moving.
+const PART = "absolute top-0 left-0 opacity-0 [transition:opacity_0.18s_ease,transform_0.3s_var(--ease-out)]";
+const CORNER = "absolute size-4";
 
 function CursorImpl() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -200,17 +203,34 @@ function CursorImpl() {
 
   return (
     <>
-      <div ref={rootRef} className={s.cursor} data-mode="hidden" data-tone="system" aria-hidden="true">
-        <span className={s.dot} />
-        <span className={s.caret} />
-        <span ref={labelRef} className={`mono ${s.label}`} />
+      <div
+        ref={rootRef}
+        className="group/cursor pointer-events-none fixed top-0 left-0 z-120 will-change-transform data-[mode=label]:before:absolute data-[mode=label]:before:-mt-[3px] data-[mode=label]:before:-ml-[3px] data-[mode=label]:before:size-[6px] data-[mode=label]:before:bg-stamp-ink data-[mode=label]:before:content-['']"
+        data-mode="hidden"
+        data-tone="system"
+        aria-hidden="true"
+      >
+        {/* Paper: a ballpoint tip. */}
+        <span
+          className={`${PART} -mt-1 -ml-1 size-2 rounded-[50%] bg-ballpoint transform-[scale(0.4)] group-data-[mode=paper]/cursor:opacity-100 group-data-[mode=paper]/cursor:transform-none group-data-[mode=paper]/cursor:group-data-pressed/cursor:transform-[scale(0.7)]`}
+        />
+        {/* System: a text caret that blinks once the pointer rests. */}
+        <span
+          className={`${PART} -mt-2.5 -ml-px h-5 w-0.5 bg-sys-ink mix-blend-difference group-data-[mode=system]/cursor:opacity-100 group-data-[mode=system]/cursor:group-not-data-moving/cursor:animate-blink`}
+        />
+        {/* Links: a small rubber-stamp label beside the pointer. */}
+        <span
+          ref={labelRef}
+          className={`mono ${PART} mt-[14px] ml-[14px] origin-top-left border-[1.5px] bg-sys px-2 pt-[5px] pb-1 whitespace-nowrap text-sys-ink transform-[rotate(-3deg)_scale(0.9)] group-data-[tone=paper]/cursor:bg-paper group-data-[tone=paper]/cursor:text-stamp group-data-[mode=label]/cursor:opacity-100 group-data-[mode=label]/cursor:transform-[rotate(-3deg)] group-data-[mode=label]/cursor:group-data-pressed/cursor:transform-[rotate(-3deg)_scale(0.92)]`}
+        />
       </div>
-      <div ref={frameRef} className={s.frame} aria-hidden="true">
-        <i className={s.tl} />
-        <i className={s.tr} />
-        <i className={s.bl} />
-        <i className={s.br} />
-        <span ref={frameLabelRef} className={`mono ${s.frameLabel}`} />
+      {/* Project files: scanner brackets around the artifact. */}
+      <div ref={frameRef} className="pointer-events-none invisible fixed top-0 left-0 z-119 size-0 text-scan opacity-0" aria-hidden="true">
+        <i className={`${CORNER} top-0 left-0 border-t-2 border-l-2`} />
+        <i className={`${CORNER} top-0 right-0 border-t-2 border-r-2`} />
+        <i className={`${CORNER} bottom-0 left-0 border-b-2 border-l-2`} />
+        <i className={`${CORNER} right-0 bottom-0 border-r-2 border-b-2`} />
+        <span ref={frameLabelRef} className="mono absolute -top-6 left-0 whitespace-nowrap text-scan text-shadow-[0_0_12px_rgba(196,255,222,0.45)]" />
       </div>
     </>
   );

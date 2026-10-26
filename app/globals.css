@@ -73,6 +73,14 @@
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, Menlo, Consolas, monospace;
   --font-hand: var(--font-nothing-you-could-do), "Bradley Hand", "Segoe Print", cursive;
 
+  /* The system caret, blinking once the pointer rests. */
+  --animate-blink: blink 1.05s steps(2, jump-none) infinite;
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
   /* A scan bar passing over a sheet. */
   --animate-sweep: sweep 1.25s var(--ease-scan) both;
   @keyframes sweep {
