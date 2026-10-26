@@ -93,7 +93,6 @@ a.action:hover {
 }
 .copied {
   color: var(--stamp-ink) !important;
-  font-size: 11px;
   visibility: hidden;
 }
 .copied[data-shown] {

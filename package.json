@@ -23,6 +23,7 @@
     "three": "0.186.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -30,6 +31,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
     "puppeteer-core": "^24.43.1",
+    "tailwindcss": "^4.3.3",
     "typescript": "~5.9.3"
   }
 }

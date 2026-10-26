@@ -10,9 +10,9 @@ import "./globals.css";
 
 // A newspaper grotesk for the system, a business-machine mono for data,
 // and a ballpoint hand for anything written onto paper.
-const display = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
-const hand = Nothing_You_Could_Do({ subsets: ["latin"], weight: "400", variable: "--font-hand", display: "swap" });
+const display = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted-grotesk", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-ibm-plex-mono", display: "swap" });
+const hand = Nothing_You_Could_Do({ subsets: ["latin"], weight: "400", variable: "--font-nothing-you-could-do", display: "swap" });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ntz.vercel.app";
 const DESCRIPTION =

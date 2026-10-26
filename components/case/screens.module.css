@@ -105,7 +105,6 @@
 .handCap {
   margin-top: 10px;
   font-size: 26px;
-  color: var(--sys-ink);
   transform: rotate(-2deg);
   transform-origin: left;
 }

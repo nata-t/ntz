@@ -5,272 +5,326 @@
  * (what was built). The site is single-theme by design — each section
  * declares which world it belongs to with data-zone, and the colors below
  * are the only colors anywhere.
+ *
+ * Tailwind supplies the theme and the utilities. Its preflight is left out
+ * on purpose: the reset below is the site's own.
  */
 
-:root {
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "../app";
+@source "../components";
+
+/* Plain :hover, not v4's (hover: hover)-gated default, so a tap still
+   shows the hover state on touch screens. */
+@custom-variant hover (&:hover);
+
+/* Inclusive cut-offs (max-width), unlike the theme's exclusive ranges. */
+@custom-variant max-xs (@media (max-width: 480px));
+@custom-variant max-phone (@media (max-width: 600px));
+
+@theme {
+  --color-*: initial;
+
   /* Paper world */
-  --paper: #ffffff;
-  --canary: var(--paper);
-  --pink: var(--paper);
-  --ink: #171614;
-  --ink-2: rgba(23, 22, 20, 0.64);
-  --ink-3: rgba(23, 22, 20, 0.42);
-  --rule: rgba(23, 22, 20, 0.18);
-  --ballpoint: #2b3fbf;
+  --color-paper: #ffffff;
+  --color-canary: var(--color-paper);
+  --color-pink: var(--color-paper);
+  --color-ink: #171614;
+  --color-ink-2: rgba(23, 22, 20, 0.64);
+  --color-ink-3: rgba(23, 22, 20, 0.42);
+  --color-rule: rgba(23, 22, 20, 0.18);
+  --color-ballpoint: #2b3fbf;
 
   /* System world */
-  --sys: #0f0f0e;
-  --sys-raised: #1a1917;
-  --sys-ink: #ffffff;
-  --sys-mute: rgba(255, 255, 255, 0.6);
-  --sys-faint: rgba(255, 255, 255, 0.38);
-  --sys-rule: rgba(255, 255, 255, 0.14);
+  --color-sys: #0f0f0e;
+  --color-sys-raised: #1a1917;
+  --color-sys-ink: #ffffff;
+  --color-sys-mute: rgba(255, 255, 255, 0.6);
+  --color-sys-faint: rgba(255, 255, 255, 0.38);
+  --color-sys-rule: rgba(255, 255, 255, 0.14);
 
   /* Shared */
-  --stamp: #d93a26;
-  --stamp-ink: #f2644d;
-  --scan: #f4fff8;
-  --scan-glow:
+  --color-stamp: #d93a26;
+  --color-stamp-ink: #f2644d;
+  --color-scan: #f4fff8;
+  --shadow-scan:
     0 0 10px 1px rgba(244, 255, 248, 0.75),
     0 0 48px 8px rgba(196, 255, 222, 0.2);
 
-  --grain: none;
-
-  --pad: clamp(16px, 2.8vw, 40px);
-  --gap: clamp(12px, 1.7vw, 24px);
-  --nav-h: 64px;
-  --max: 1680px;
+  --spacing-page: clamp(16px, 2.8vw, 40px);
+  --spacing-gutter: clamp(12px, 1.7vw, 24px);
+  --spacing-nav: 64px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-scan: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --f-display: var(--font-display), "Helvetica Neue", Arial, sans-serif;
-  --f-mono: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
-  --f-hand: var(--font-hand), "Bradley Hand", "Segoe Print", cursive;
-
-  color-scheme: dark;
+  /* next/font sets the --font-<family> variables on <html>. */
+  --font-display: var(--font-schibsted-grotesk), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, Menlo, Consolas, monospace;
+  --font-hand: var(--font-nothing-you-could-do), "Bradley Hand", "Segoe Print", cursive;
 }
 
-@media (max-width: 767px) {
+@layer base {
   :root {
-    --nav-h: 56px;
+    --grain: none;
+    --max: 1680px;
+
+    /* Pre-Tailwind names, kept until the last module stops reading them. */
+    --paper: var(--color-paper);
+    --canary: var(--color-canary);
+    --pink: var(--color-pink);
+    --ink: var(--color-ink);
+    --ink-2: var(--color-ink-2);
+    --ink-3: var(--color-ink-3);
+    --rule: var(--color-rule);
+    --ballpoint: var(--color-ballpoint);
+    --sys: var(--color-sys);
+    --sys-raised: var(--color-sys-raised);
+    --sys-ink: var(--color-sys-ink);
+    --sys-mute: var(--color-sys-mute);
+    --sys-faint: var(--color-sys-faint);
+    --sys-rule: var(--color-sys-rule);
+    --stamp: var(--color-stamp);
+    --stamp-ink: var(--color-stamp-ink);
+    --scan: var(--color-scan);
+    --scan-glow: var(--shadow-scan);
+    --pad: var(--spacing-page);
+    --gap: var(--spacing-gutter);
+    --nav-h: var(--spacing-nav);
+    --f-display: var(--font-display);
+    --f-mono: var(--font-mono);
+    --f-hand: var(--font-hand);
+
+    color-scheme: dark;
+  }
+
+  @media (width < 48rem) {
+    :root {
+      --spacing-nav: 56px;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--color-sys);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-sys);
+    color: var(--color-sys-ink);
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  dl,
+  dd,
+  ol,
+  ul,
+  figure,
+  blockquote {
+    margin: 0;
+  }
+
+  ol,
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  img,
+  svg,
+  canvas,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--color-stamp);
+    color: var(--color-sys-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-stamp-ink);
+    outline-offset: 3px;
+  }
+  /* The light red is for black; on paper it falls under 3:1, the stamp holds. */
+  [data-zone="paper"] :focus-visible {
+    outline-color: var(--color-stamp);
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  /* The scan rail replaces the native scrollbar only when it is mounted
+     (fine pointers); touch devices keep their own. */
+  html.has-scrollbar {
+    scrollbar-width: none;
+  }
+  html.has-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom cursor hides the native one only when it is mounted. */
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+  html.has-cursor input,
+  html.has-cursor textarea {
+    cursor: text !important;
+  }
+
+  /* Intro: hide only what JS is about to animate, only when it will. */
+  html[data-intro] [data-intro-hide] {
+    visibility: hidden;
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@layer components {
+  /* ── Type primitives ─────────────────────────────────────── */
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+    color: var(--color-ballpoint);
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
+  }
+
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: var(--spacing-page);
+    top: 12px;
+    z-index: 200;
+    padding: 10px 14px;
+    background: var(--color-sys-ink);
+    color: var(--color-sys);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transform: translateY(-160%);
+    transition: transform 0.25s var(--ease-out);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* ── Surfaces ────────────────────────────────────────────── */
+
+  .paper-surface {
+    background-color: var(--color-paper);
+    background-image: var(--grain);
+    background-size: 192px;
+    color: var(--color-ink);
+  }
+
+  /* SplitText masks: lines and words clip their own children. */
+  .split-mask {
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  /* ── Stamp ───────────────────────────────────────────────── */
+
+  .stamp {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-align: center;
+    color: var(--color-stamp);
+    border: 2.5px solid currentColor;
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+    padding: 6px 12px;
+    transform: rotate(var(--rot, -6deg));
+    filter: url(#ink-rough);
+    white-space: nowrap;
+  }
+  .stamp[data-tone="ink"] {
+    color: var(--color-ink);
+  }
+  .stamp[data-tone="paper"] {
+    color: var(--color-sys-ink);
+  }
 }
 
-html {
-  background: var(--sys);
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--sys);
-  color: var(--sys-ink);
-  font-family: var(--f-display);
-  font-size: 17px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-h4,
-p,
-dl,
-dd,
-ol,
-ul,
-figure,
-blockquote {
-  margin: 0;
-}
-
-ol,
-ul {
-  padding: 0;
-  list-style: none;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-}
-
-img,
-svg,
-canvas,
-video {
-  display: block;
-  max-width: 100%;
-}
-
-::selection {
-  background: var(--stamp);
-  color: var(--sys-ink);
-}
-
-:focus-visible {
-  outline: 2px solid var(--stamp-ink);
-  outline-offset: 3px;
-}
-/* The light red is for black; on paper it falls under 3:1, the stamp holds. */
-[data-zone="paper"] :focus-visible {
-  outline-color: var(--stamp);
-}
-
-/* Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-/* The scan rail replaces the native scrollbar only when it is mounted
-   (fine pointers); touch devices keep their own. */
-html.has-scrollbar {
-  scrollbar-width: none;
-}
-html.has-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Custom cursor hides the native one only when it is mounted. */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
-}
-html.has-cursor input,
-html.has-cursor textarea {
-  cursor: text !important;
-}
-
-/* ── Type primitives ─────────────────────────────────────── */
-
-.mono {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  line-height: 1.45;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.hand {
-  font-family: var(--f-hand);
-  color: var(--ballpoint);
-  letter-spacing: 0;
-  text-transform: none;
-  font-weight: 400;
-}
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.skip-link {
-  position: fixed;
-  left: var(--pad);
-  top: 12px;
-  z-index: 200;
-  padding: 10px 14px;
-  background: var(--sys-ink);
-  color: var(--sys);
-  font-family: var(--f-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  transform: translateY(-160%);
-  transition: transform 0.25s var(--ease-out);
-}
-.skip-link:focus-visible {
-  transform: none;
-}
-
-/* ── Surfaces ────────────────────────────────────────────── */
-
-.paper-surface {
-  background-color: var(--paper);
-  background-image: var(--grain);
-  background-size: 192px;
-  color: var(--ink);
-}
-
-/* SplitText masks: lines and words clip their own children. */
-.split-mask {
-  overflow: clip;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-/* ── Stamp ───────────────────────────────────────────────── */
-
-.stamp {
-  display: inline-block;
-  font-family: var(--f-mono);
-  font-weight: 500;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-  text-align: center;
-  color: var(--stamp);
-  border: 2.5px solid currentColor;
-  outline: 1px solid currentColor;
-  outline-offset: 3px;
-  padding: 6px 12px;
-  transform: rotate(var(--rot, -6deg));
-  filter: url(#ink-rough);
-  white-space: nowrap;
-}
-.stamp[data-tone="ink"] {
-  color: var(--ink);
-}
-.stamp[data-tone="paper"] {
-  color: var(--sys-ink);
-}
-
-/* ── Intro: hide only what JS is about to animate, only when it will. ── */
-
-html[data-intro] [data-intro-hide] {
-  visibility: hidden;
-}
-
+/* Unlayered on purpose: as !important it then yields to the few component
+   rules that switch transitions off entirely, as it did before layers. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -109,6 +109,10 @@
   background: var(--stamp);
   color: var(--paper);
 }
+/* Focused, the site's focus ring replaces the stamp's thin outline. */
+.cv:focus-visible {
+  outline-width: 2px;
+}
 
 /* ── Main column ─────────────────────────────────────────── */
 

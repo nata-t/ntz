@@ -57,6 +57,11 @@ a.visit:focus-visible {
   background: var(--stamp-ink);
   color: var(--sys);
 }
+/* Focused, the site's focus ring replaces the stamp's thin outline. */
+a.visit:focus-visible {
+  outline-width: 2px;
+  outline-offset: 3px;
+}
 .visit[data-static] {
   color: var(--sys-mute);
   border-color: var(--sys-rule);

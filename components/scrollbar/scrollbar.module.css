@@ -321,8 +321,6 @@
   display: flex;
   gap: 6px;
   padding: 4px 8px;
-  font-size: 10px;
-  line-height: 12px;
   white-space: nowrap;
   color: var(--sys-ink);
   background: rgba(15, 15, 14, 0.78);
