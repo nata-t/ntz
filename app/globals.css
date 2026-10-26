@@ -30,7 +30,9 @@
   --stamp: #d93a26;
   --stamp-ink: #f2644d;
   --scan: #f4fff8;
-  --scan-glow: 0 0 10px 1px rgba(244, 255, 248, 0.75), 0 0 48px 8px rgba(196, 255, 222, 0.2);
+  --scan-glow:
+    0 0 10px 1px rgba(244, 255, 248, 0.75),
+    0 0 48px 8px rgba(196, 255, 222, 0.2);
 
   --grain: none;
 
