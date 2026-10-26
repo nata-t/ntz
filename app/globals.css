@@ -360,6 +360,16 @@
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
 }
 
+/* A sheet torn from a pad: a perforated top edge. */
+@utility perforated-top {
+  -webkit-mask:
+    radial-gradient(circle 7px at 50% 0, #0000 98%, #000) 0 0 / 22px 100% repeat-x,
+    linear-gradient(#000, #000) 0 7px / 100% 100% no-repeat;
+  mask:
+    radial-gradient(circle 7px at 50% 0, #0000 98%, #000) 0 0 / 22px 100% repeat-x,
+    linear-gradient(#000, #000) 0 7px / 100% 100% no-repeat;
+}
+
 /* Unlayered on purpose: as !important it then yields to the few component
    rules that switch transitions off entirely, as it did before layers. */
 @media (prefers-reduced-motion: reduce) {
