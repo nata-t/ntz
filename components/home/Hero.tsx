@@ -10,10 +10,45 @@ import { usePageEnter } from "@/components/transition/usePageEnter";
 import Marquee from "@/components/ui/Marquee";
 import type { PortraitState } from "@/components/gl/PortraitGL";
 import { person } from "@/content/site";
-import s from "./hero.module.css";
 
 const PortraitGL = dynamic(() => import("@/components/gl/PortraitGL"), { ssr: false });
 const noSubscribe = () => () => {};
+
+// Every layer uses the same grid with fixed row heights, so the paper form
+// and the system record line up exactly and the scan reads as a conversion
+// of one document rather than a wipe between two.
+const PIN = [
+  "relative h-svh min-h-[600px] overflow-clip bg-paper [--line:-1px]",
+  "[--head-h:76px] [--foot-h:84px] [--name-h:clamp(84px,9.4vw,148px)] [--row-h:clamp(46px,4.6vw,64px)]",
+  "[--fields-h:calc(var(--name-h)_+_4_*_var(--row-h))]",
+  "stacked:[--head-h:64px] stacked:[--foot-h:64px] stacked:[--name-h:clamp(64px,12vw,96px)] stacked:[--row-h:clamp(38px,6vw,52px)]",
+].join(" ");
+const SHEET = [
+  "absolute inset-0 grid grid-cols-12 grid-rows-[var(--head-h)_minmax(0,1fr)_var(--foot-h)] gap-x-gutter px-page pt-[calc(var(--spacing-nav)+4px)] pb-page",
+  "stacked:grid-cols-6 stacked:grid-rows-[var(--head-h)_minmax(0,1fr)_var(--fields-h)_var(--foot-h)] stacked:gap-y-3",
+].join(" ");
+
+// Document head
+const HEAD = "relative col-span-full row-1 grid grid-cols-[1fr_auto_1fr] items-start gap-gutter pt-3 stacked:grid-cols-[1fr_1fr]";
+const FORM_TITLE = "text-[15px] leading-[1.3] font-bold tracking-[-0.01em] uppercase";
+const HEAD_MID = "mono max-w-[34ch] text-center opacity-62 stacked:hidden";
+const HEAD_RULE = "absolute inset-x-0 bottom-2.5 h-px bg-current opacity-22";
+
+// Fields
+const FIELD_LIST = "col-[1/8] row-2 flex flex-col self-center stacked:col-span-full stacked:row-3 stacked:self-end";
+const FIELD = "relative grid grid-cols-[clamp(104px,20%,180px)_minmax(0,1fr)] items-end stacked:grid-cols-[84px_minmax(0,1fr)]";
+const LABEL = "mono pb-3 opacity-62";
+const ENTRY = "relative flex h-full min-w-0 items-end gap-[0.4em]";
+const SYS_ENTRY = `mono ${ENTRY} pb-3 text-[clamp(13px,1.15vw,17px)] tracking-[0.04em]`;
+const FIELD_RULE = "absolute inset-x-0 bottom-0 h-px bg-current opacity-20";
+const VALUE = "hand text-[clamp(24px,2.6vw,42px)] leading-none whitespace-nowrap stacked:text-[clamp(20px,5.4vw,32px)]";
+
+// The photo cell sits in the same place in every layer.
+const PHOTO_CELL =
+  "relative col-[8/13] row-2 aspect-[787/1100] h-full max-w-full self-stretch justify-self-end stacked:col-span-full stacked:justify-self-center";
+const PHOTO_IMG = "absolute inset-0 size-full object-cover object-bottom group-data-gl/photo:invisible";
+
+const FOOT = "col-span-full row-3 flex items-end justify-between gap-gutter stacked:row-4";
 
 const FIELDS = [
   { label: "Occupation", paper: person.title, system: "SOFTWARE ENGINEER" },
@@ -239,169 +274,176 @@ export default function Hero() {
   });
 
   return (
-    <section ref={root} className={s.hero} id="top" aria-label="Introduction" data-section="Form">
-      <div ref={pin} className={s.pin} data-zone="scan">
+    <section ref={root} className="relative" id="top" aria-label="Introduction" data-section="Form">
+      <div ref={pin} className={PIN} data-zone="scan">
         {/* Paper: the intake form */}
-        <div className={`paper-surface ${s.sheet} ${s.paper}`}>
-          <header className={s.head}>
+        <div className={`paper-surface ${SHEET} z-1`}>
+          <header className={HEAD}>
             <div>
-              <p className={s.formTitle} data-type data-intro-hide>
+              <p className={FORM_TITLE} data-type data-intro-hide>
                 Form NTZ-01
               </p>
               <p className="mono" data-type data-intro-hide>
                 Engineer on file
               </p>
             </div>
-            <p className={`mono ${s.headMid}`} data-type data-intro-hide>
+            <p className={HEAD_MID} data-type data-intro-hide>
               Complete in ink. Block capitals not required.
             </p>
-            <div className={s.headRight}>
+            <div className="text-right">
               <p className="mono" data-type data-intro-hide>
                 Nº NTZ-2026-001
               </p>
-              <p className="mono" data-type data-intro-hide>
+              <p className="mono max-xs:hidden" data-type data-intro-hide>
                 Page 1 / 1
               </p>
             </div>
-            <span className={s.headRule} data-rule data-intro-hide />
+            <span className={HEAD_RULE} data-rule data-intro-hide />
           </header>
 
-          <dl className={s.fields}>
-            <div className={`${s.field} ${s.nameRow}`}>
-              <dt className="mono" data-type data-intro-hide>
+          <dl className={FIELD_LIST}>
+            <div className={`${FIELD} h-(--name-h)`}>
+              <dt className={LABEL} data-type data-intro-hide>
                 Name
               </dt>
-              <dd>
-                <h1 className={`hand ${s.name}`}>
+              <dd className={`${ENTRY} pb-2`}>
+                <h1 className="hand -mb-[0.04em] text-[clamp(48px,6.4vw,108px)] leading-[0.95] whitespace-nowrap stacked:text-[min(8.4vw,76px)]">
                   <span data-write data-intro-hide>
                     {person.name}
                   </span>
-                  <span className="visually-hidden">, {person.title}</span>
+                  <span className="sr-only">, {person.title}</span>
                 </h1>
-                <span className={s.fieldRule} data-rule data-intro-hide />
+                <span className={FIELD_RULE} data-rule data-intro-hide />
               </dd>
             </div>
             {FIELDS.map((f) => (
-              <div className={s.field} key={f.label}>
-                <dt className="mono" data-type data-intro-hide>
+              <div className={`${FIELD} h-(--row-h)`} key={f.label}>
+                <dt className={LABEL} data-type data-intro-hide>
                   {f.label}
                 </dt>
-                <dd>
-                  <span className={`hand ${s.value}`} data-write data-intro-hide>
+                <dd className={`${ENTRY} pb-2`}>
+                  <span className={VALUE} data-write data-intro-hide>
                     {f.paper}
                   </span>
-                  <span className={s.fieldRule} data-rule data-intro-hide />
+                  <span className={FIELD_RULE} data-rule data-intro-hide />
                 </dd>
               </div>
             ))}
-            <div className={s.field}>
-              <dt className="mono" data-type data-intro-hide>
+            <div className={`${FIELD} h-(--row-h)`}>
+              <dt className={LABEL} data-type data-intro-hide>
                 Status
               </dt>
-              <dd>
-                <span className={s.box} aria-hidden="true">
-                  <span data-check data-intro-hide>
+              <dd className={`${ENTRY} pb-2`}>
+                <span
+                  className="mb-[0.08em] inline-grid size-[0.9em] flex-none place-items-center border-[1.5px] border-ink font-hand text-[clamp(24px,2.6vw,42px)] leading-none text-ballpoint stacked:text-[clamp(20px,5.4vw,32px)]"
+                  aria-hidden="true"
+                >
+                  <span className="block origin-[30%_70%]" data-check data-intro-hide>
                     ✓
                   </span>
                 </span>
-                <span className={`hand ${s.value}`} data-write data-intro-hide>
+                <span className={VALUE} data-write data-intro-hide>
                   Available for work
                 </span>
-                <span className={s.fieldRule} data-rule data-intro-hide />
+                <span className={FIELD_RULE} data-rule data-intro-hide />
               </dd>
             </div>
           </dl>
 
-          <div className={`${s.photoCell} ${s.photoFrame}`} aria-hidden="true">
-            <span className="mono" data-type data-intro-hide>
+          <div className={`${PHOTO_CELL} border border-dashed border-[rgba(23,22,20,0.45)]`} aria-hidden="true">
+            <span className="mono absolute top-2 left-2.5 text-[10px]" data-type data-intro-hide>
               Photo
             </span>
-            <span className="mono" data-type data-intro-hide>
+            <span className="mono absolute bottom-2 left-2.5 text-[10px] opacity-60" data-type data-intro-hide>
               Attach here · 3 × 4
             </span>
           </div>
 
-          <footer className={s.foot}>
-            <p className={`hand ${s.note}`} data-write data-intro-hide>
+          <footer className={FOOT}>
+            <p className="hand origin-bottom-left text-[clamp(22px,2vw,30px)] transform-[rotate(-2deg)] motion-reduce:hidden" data-write data-intro-hide>
               scroll to scan ↓
             </p>
-            <div className={s.sign}>
-              <span className="mono" data-type data-intro-hide>
+            <div className="relative grid min-w-[min(340px,40vw)] grid-cols-[auto_auto] items-end gap-4 pb-1.5 stacked:min-w-0">
+              <span className="mono pb-1 opacity-62 max-xs:hidden" data-type data-intro-hide>
                 Signature
               </span>
-              <span className={`hand ${s.signature}`} data-write data-intro-hide>
+              <span className="hand justify-self-end text-[clamp(26px,2.4vw,36px)] leading-none transform-[rotate(-3deg)]" data-write data-intro-hide>
                 N. Tadele
               </span>
-              <span className={s.signRule} data-rule data-intro-hide />
+              <span className="absolute inset-x-0 bottom-0 h-px bg-ink opacity-40" data-rule data-intro-hide />
             </div>
           </footer>
         </div>
 
         {/* System: the same record after the scan */}
-        <div className={`${s.sheet} ${s.system}`} aria-hidden="true">
-          <header className={s.head}>
+        <div className={`${SHEET} z-2 bg-sys text-sys-ink clip-above-line motion-reduce:hidden`} aria-hidden="true">
+          <header className={HEAD}>
             <div>
-              <p className={s.formTitle}>Record 001 · Synced</p>
+              <p className={FORM_TITLE}>Record 001 · Synced</p>
               <p className="mono">Software engineer, on file</p>
             </div>
-            <p className={`mono ${s.headMid}`}>Source: Form NTZ-01 → scan → record</p>
-            <div className={s.headRight}>
+            <p className={HEAD_MID}>Source: Form NTZ-01 → scan → record</p>
+            <div className="text-right">
               <p className="mono">Status 200</p>
-              <p className="mono" suppressHydrationWarning>
+              <p className="mono max-xs:hidden" suppressHydrationWarning>
                 Updated {date}
               </p>
             </div>
-            <span className={s.headRule} />
+            <span className={HEAD_RULE} />
           </header>
-          <dl className={s.fields}>
-            <div className={`${s.field} ${s.nameRow}`}>
-              <dt className="mono">name</dt>
-              <dd className="mono">
+          <dl className={FIELD_LIST}>
+            <div className={`${FIELD} h-(--name-h)`}>
+              <dt className={`${LABEL} lowercase`}>name</dt>
+              <dd className={SYS_ENTRY}>
                 &quot;{person.name}&quot;
-                <span className={s.fieldRule} />
+                <span className={FIELD_RULE} />
               </dd>
             </div>
             {FIELDS.map((f) => (
-              <div className={s.field} key={f.label}>
-                <dt className="mono">{f.label.toLowerCase().replace(" ", "_")}</dt>
-                <dd className="mono">
+              <div className={`${FIELD} h-(--row-h)`} key={f.label}>
+                <dt className={`${LABEL} lowercase`}>{f.label.toLowerCase().replace(" ", "_")}</dt>
+                <dd className={SYS_ENTRY}>
                   {f.system}
-                  <span className={s.fieldRule} />
+                  <span className={FIELD_RULE} />
                 </dd>
               </div>
             ))}
-            <div className={s.field}>
-              <dt className="mono">status</dt>
-              <dd className="mono">
-                <span className={s.sysOk}>■</span> available = true
-                <span className={s.fieldRule} />
+            <div className={`${FIELD} h-(--row-h)`}>
+              <dt className={`${LABEL} lowercase`}>status</dt>
+              <dd className={SYS_ENTRY}>
+                <span className="text-stamp-ink">■</span> available = true
+                <span className={FIELD_RULE} />
               </dd>
             </div>
           </dl>
-          <div className={`${s.photoCell} ${s.photoSys}`}>
-            <span className="mono">IMG_001</span>
-            <span className="mono">1-bit · ordered dither</span>
+          <div className={`${PHOTO_CELL} border border-sys-rule`}>
+            <span className="mono absolute top-2 left-2.5 text-[10px]">IMG_001</span>
+            <span className="mono absolute bottom-2 left-2.5 text-[10px] opacity-60">1-bit · ordered dither</span>
           </div>
-          <footer className={s.foot}>
-            <p className="mono">39 banks · 1,000s of ATMs · 6 branches + HQ</p>
-            <p className={`mono ${s.sysOk}`}>● Available for work</p>
+          <footer className={FOOT}>
+            <p className="mono opacity-62">39 banks · 1,000s of ATMs · 6 branches + HQ</p>
+            <p className="mono text-stamp-ink">● Available for work</p>
           </footer>
         </div>
 
         {/* The portrait, shared by both worlds */}
-        <div className={s.gl} aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 z-3" aria-hidden="true">
           {gl && <PortraitGL state={state} onReady={onGlReady} />}
         </div>
-        <div className={s.overlayGrid} aria-hidden="true">
-          <div ref={photo} className={`${s.photoCell} ${s.photo}`} data-gl={glReady ? "" : undefined} data-intro-hide>
+        <div className={`${SHEET} pointer-events-none z-4`} aria-hidden="true">
+          <div ref={photo} className={`${PHOTO_CELL} group/photo`} data-gl={glReady ? "" : undefined} data-intro-hide>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img ref={halftone} className={s.halftone} src="/portrait/halftone.png" alt="" width={787} height={1100} />
+            <img ref={halftone} className={PHOTO_IMG} src="/portrait/halftone.png" alt="" width={787} height={1100} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img ref={dither} className={s.dither} src="/portrait/dither.png" alt="" width={786} height={1098} />
+            <img ref={dither} className={`${PHOTO_IMG} [image-rendering:pixelated]`} src="/portrait/dither.png" alt="" width={786} height={1098} />
           </div>
-          <div ref={paperTop} className={`${s.photoCell} ${s.paperTop}`}>
+          <div ref={paperTop} className={`${PHOTO_CELL} z-1`}>
             <Paperclip />
-            <p className={`stamp ${s.stamp}`} data-stamp data-intro-hide>
+            <p
+              className="stamp absolute bottom-[9%] left-0 -translate-x-[38%] text-[clamp(11px,0.95vw,14px)] mix-blend-multiply [--rot:-7deg] stacked:bottom-[4%] stacked:-translate-x-[20%]"
+              data-stamp
+              data-intro-hide
+            >
               Received
               <br />
               <span suppressHydrationWarning>{date}</span>
@@ -409,13 +451,31 @@ export default function Hero() {
           </div>
         </div>
 
-        <div ref={marquee} className={s.marquee} aria-hidden="true">
+        {/* The name, typed huge, through the portrait */}
+        <div
+          ref={marquee}
+          className="absolute inset-x-0 top-[30%] z-5 text-[clamp(92px,16.5vw,300px)] leading-[0.86] font-semibold tracking-[-0.045em] text-sys-ink mix-blend-difference [clip-path:inset(0_0_100%_0)] stacked:text-[28vw] motion-reduce:hidden"
+          aria-hidden="true"
+        >
           <Marquee text={`${person.name} — ${person.title} —`} speed={36} />
         </div>
 
-        <div ref={dots} className={s.dots} data-off={glReady ? "" : undefined} aria-hidden="true" />
-        <div ref={beam} className={s.beam} aria-hidden="true">
-          <span className="mono">Scan</span>
+        {/* The line itself */}
+        <div
+          ref={dots}
+          className="pointer-events-none invisible absolute inset-x-0 top-(--line) z-6 h-[88px] opacity-0 mix-blend-multiply dot-screen data-off:hidden motion-reduce:hidden"
+          data-off={glReady ? "" : undefined}
+          aria-hidden="true"
+        />
+        <div
+          ref={beam}
+          className="pointer-events-none invisible absolute inset-x-0 top-(--line) z-6 -mt-px h-0.5 bg-scan opacity-0 shadow-scan motion-reduce:hidden"
+          aria-hidden="true"
+        >
+          {/* Clear of the scan rail at the window's edge. */}
+          <span className="mono absolute right-[calc(var(--spacing-page)+48px)] bottom-2 text-[10px] text-scan text-shadow-[0_0_12px_rgba(196,255,222,0.6)]">
+            Scan
+          </span>
         </div>
       </div>
     </section>
@@ -424,7 +484,11 @@ export default function Hero() {
 
 function Paperclip() {
   return (
-    <svg className={s.clip} viewBox="0 0 40 110" aria-hidden="true">
+    <svg
+      className="absolute -top-[38px] right-[22%] w-[26px] transform-[rotate(6deg)] [filter:drop-shadow(1px_2px_1px_rgba(23,22,20,0.25))]"
+      viewBox="0 0 40 110"
+      aria-hidden="true"
+    >
       <path
         d="M14 30 V86 a9 9 0 0 0 18 0 V18 a13 13 0 0 0 -26 0 V80"
         fill="none"

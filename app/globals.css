@@ -25,6 +25,13 @@
 @custom-variant max-xs (@media (max-width: 480px));
 @custom-variant max-phone (@media (max-width: 600px));
 
+/* The hero's stacked layout: phones, tablets, tall windows. */
+@custom-variant stacked {
+  @media (width < 64rem), (max-aspect-ratio: 4/5) {
+    @slot;
+  }
+}
+
 @theme {
   --color-*: initial;
 
@@ -313,6 +320,21 @@
   .stamp[data-tone="paper"] {
     color: var(--color-sys-ink);
   }
+}
+
+/* ── Scan ──────────────────────────────────────────────────── */
+
+/* The system layer of a scan: shown above the line (--line, from the top). */
+@utility clip-above-line {
+  clip-path: inset(0 0 calc(100% - var(--line)) 0);
+}
+
+/* Without WebGL the conversion band is a dot screen under the line. */
+@utility dot-screen {
+  background-image: radial-gradient(circle, var(--color-ink) 0 1.1px, transparent 1.4px);
+  background-size: 5px 5px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.3) 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.3) 45%, transparent);
 }
 
 /* Unlayered on purpose: as !important it then yields to the few component
