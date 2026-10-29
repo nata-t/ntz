@@ -103,6 +103,9 @@ export const person = {
     note: "CGPA 3.85",
   },
   availability: "Open to full-time roles, remote or relocation", // confirmed 2026-10-19
+  // Contact shows this day as a barcode and counts down to its midnight,
+  // Addis Ababa time, beneath it. Numbers only.
+  countdownTo: "2040-12-28",
 };
 
 export const experience: Role[] = [

@@ -6,6 +6,7 @@ import { reducedMotion } from "@/lib/env";
 import { scrollToTarget } from "@/lib/lenis";
 import { clock } from "@/lib/time";
 import Marquee from "@/components/ui/Marquee";
+import Countdown from "@/components/home/Countdown";
 import { links, person } from "@/content/site";
 
 const ROW = "border-b border-b-sys-rule";
@@ -96,6 +97,7 @@ export default function Contact() {
             Have a system that still runs on paper?
           </h2>
           <p className="max-w-[34ch] text-sys-mute">{person.availability}.</p>
+          <Countdown />
         </div>
 
         <ul className="border-t border-t-sys-rule" data-rows>
