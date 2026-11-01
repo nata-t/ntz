@@ -36,8 +36,12 @@ export type Screen = {
   height: number;
   alt: string;
   caption: string;
-  device: "desktop" | "mobile";
+  /** "photo": a picture of the work in place (or a placeholder for one). */
+  device: "desktop" | "mobile" | "photo";
 };
+
+/** A screen as the case study shows it, with the two lines set under it. */
+export type Shot = Screen & { note: [string, string] };
 
 export type DiagramNode = {
   id: string;
@@ -73,12 +77,16 @@ export type Project = {
   facts: { value: string; label: string }[];
   stack: string[];
   url: string | null;
-  /** Internal systems can't be shown; the case study uses a diagram instead. */
+  /** Internal systems can't be shown; their screens are photos of the work in place. */
   confidential: boolean;
   artifact: Artifact;
   carbon: Carbon;
-  screens: Screen[];
-  diagram: Diagram | null;
+  /** The screens section opens on `kicker` and `title` at display size;
+   * `source` says where the pictures come from. */
+  stage: { kicker: string; title: string; source: string };
+  /** In the order shown. The last one grows to fill the screen. */
+  screens: Shot[];
+  diagram: Diagram;
 };
 
 export const person = {
@@ -198,7 +206,34 @@ export const projects: Project[] = [
     confidential: true,
     artifact: "queue-ticket",
     carbon: "white",
-    screens: [],
+    stage: { kicker: "On the branch floor,", title: "it runs the queue", source: "Placeholder photos" }, // REVIEW
+    // REVIEW: placeholders until the photos from the bank's posts are in.
+    screens: [
+      placeholder("cbe-smart-branch", 1, "A smart branch from the street", [
+        "Six branches and the head office,",
+        "running on one system.",
+      ]),
+      placeholder("cbe-smart-branch", 2, "Ticket kiosk on a smart-branch floor", [
+        "Every visit starts at the kiosk;",
+        "the floor knows who's next.",
+      ]),
+      placeholder("cbe-smart-branch", 3, "A customer holding a queue ticket", [
+        "One ticket per visit,",
+        "logged from the moment it prints.",
+      ]),
+      placeholder("cbe-smart-branch", 4, "Queue display calling a ticket to a counter", [
+        "The display calls each ticket",
+        "to the counter that's free.",
+      ]),
+      placeholder("cbe-smart-branch", 5, "A teller serving a customer at a counter", [
+        "Each counter sees the visit",
+        "before the customer sits down.",
+      ]),
+      placeholder("cbe-smart-branch", 6, "Visit report from the head office", [
+        "Head office sees every branch",
+        "in the same SSRS reports.",
+      ]),
+    ],
     diagram: {
       nodes: [
         { id: "branch", label: "Branch floor", note: "6 smart branches + head office" },
@@ -215,7 +250,7 @@ export const projects: Project[] = [
         ["api", "db", "writes"],
         ["db", "reports", "queries"],
       ],
-      caption: "Simplified architecture. The system is internal to the bank, so it's shown as a diagram instead of screens.",
+      caption: "Simplified architecture. The system is internal to the bank, so the software itself isn't shown.",
     },
   },
   {
@@ -243,7 +278,34 @@ export const projects: Project[] = [
     confidential: true,
     artifact: "atm-receipt",
     carbon: "canary",
-    screens: [],
+    stage: { kicker: "On thousands of ATMs,", title: "it speaks", source: "Placeholder photos" }, // REVIEW
+    // REVIEW: placeholders until the photos of the machines are in.
+    screens: [
+      placeholder("atm-voice-guidance", 1, "A row of ATMs from different banks", [
+        "Live on thousands of machines",
+        "across 39 banks.",
+      ]),
+      placeholder("atm-voice-guidance", 2, "Headphone jack on an ATM fascia", [
+        "Plug in headphones",
+        "and the machine starts talking.",
+      ]),
+      placeholder("atm-voice-guidance", 3, "A customer using an ATM with headphones", [
+        "Every step read aloud,",
+        "so no one has to ask a stranger.",
+      ]),
+      placeholder("atm-voice-guidance", 4, "Close-up of the ATM keypad's raised marks", [
+        "The keypad guides the fingers;",
+        "the voice guides the rest.",
+      ]),
+      placeholder("atm-voice-guidance", 5, "A customer taking cash from the ATM", [
+        "From card in to cash out,",
+        "unassisted.",
+      ]),
+      placeholder("atm-voice-guidance", 6, "The voice guidance launch event", [
+        "Launched with the banks",
+        "for visually impaired customers.",
+      ]),
+    ],
     diagram: {
       nodes: [
         { id: "customer", label: "Customer", note: "Visually impaired" },
@@ -258,7 +320,7 @@ export const projects: Project[] = [
         ["voice", "api", "requests"],
         ["api", "infra", "runs on"],
       ],
-      caption: "Simplified architecture. The system runs inside bank networks, so it's shown as a diagram instead of screens.",
+      caption: "Simplified architecture. The system runs inside bank networks, so the software itself isn't shown.",
     },
   },
   {
@@ -283,8 +345,31 @@ export const projects: Project[] = [
     confidential: false,
     artifact: "bill-of-lading",
     carbon: "pink",
-    screens: screens["ethiopian-shipping-logistics"] ?? [],
-    diagram: null,
+    stage: { kicker: "For a national shipping line,", title: "one front door", source: "esl.et · public pages" }, // REVIEW
+    // REVIEW: notes
+    screens: shots("ethiopian-shipping-logistics", {
+      home: ["Tracking up front on the home page:", "one number, the shipment's route."],
+      "self-services": ["Quotes, bookings, deposits and releases,", "each one a request away."],
+      about: ["Seventy years of the line,", "told in four periods."],
+      news: ["Notices and news for importers", "and everyone who ships with ESL."],
+      contact: ["Where to find ESL,", "and a form to reach it."],
+      vessels: ["The fleet, ship by ship:", "type, build year and tonnage."],
+    }),
+    // REVIEW
+    diagram: {
+      nodes: [
+        { id: "client", label: "Client dashboard", note: "Requests · tracking", mine: true },
+        { id: "staff", label: "Staff dashboard", note: "Workflow", mine: true },
+        { id: "admin", label: "Admin dashboard", note: "Over both", mine: true },
+        { id: "api", label: "ESL services", note: "Back end" },
+      ],
+      edges: [
+        ["client", "api", "service requests"],
+        ["staff", "api", "workflow"],
+        ["admin", "api", "management"],
+      ],
+      caption: "Simplified architecture. The dashboards sit behind a login; the screens above are the public site.",
+    },
   },
   {
     slug: "babogaya-maritime-academy",
@@ -308,8 +393,31 @@ export const projects: Project[] = [
     confidential: false,
     artifact: "transcript",
     carbon: "white",
-    screens: screens["babogaya-maritime-academy"] ?? [],
-    diagram: null,
+    stage: { kicker: "For a maritime academy,", title: "a campus online", source: "bmla.esl.et · public pages" }, // REVIEW
+    // REVIEW: notes
+    screens: shots("babogaya-maritime-academy", {
+      home: ["The home page opens on", "the academy's latest news."],
+      about: ["Founded in 2009 on a crater lake,", "6,000+ seafarers trained since."],
+      programs: ["Every programme in one structure,", "from Chief Mate to Basic Safety Training."],
+      admission: ["Admission course by course:", "start date, price and pass mark."],
+      "student-life": ["Workshops and the digital library:", "what studying there looks like."],
+      explore: ["Life at sea, the curriculum, applying", "and the campus, one click each."],
+    }),
+    // REVIEW
+    diagram: {
+      nodes: [
+        { id: "student", label: "Student dashboard", note: "Courses · results", mine: true },
+        { id: "instructor", label: "Instructor dashboard", note: "Grading · announcements", mine: true },
+        { id: "admin", label: "Admin dashboard", note: "Academic management", mine: true },
+        { id: "api", label: "Academy back end", note: "Courses · records" },
+      ],
+      edges: [
+        ["student", "api", "assessments"],
+        ["instructor", "api", "grades"],
+        ["admin", "api", "management"],
+      ],
+      caption: "Simplified architecture. The dashboards sit behind a login; the screens above are the public site.",
+    },
   },
   {
     slug: "koket-investment",
@@ -332,8 +440,35 @@ export const projects: Project[] = [
     confidential: false,
     artifact: "company-profile",
     carbon: "canary",
-    screens: screens["koket-investment"] ?? [],
-    diagram: null,
+    stage: { kicker: "Folded in three,", title: "now unfolded", source: "koketinvestment.com" }, // REVIEW
+    // REVIEW: notes
+    screens: shots("koket-investment", {
+      home: ["The construction line up front,", "an aerial render in the hero."],
+      specializations: ["Three business lines,", "one picture each."],
+      about: ["What the group does,", "with the numbers behind it."],
+      software: ["The software line's showcase:", "the ESL site, built by the same team."],
+      contact: ["A contact form that asks", "which line you need."],
+      projects: ["Client projects in detail,", "renders and all."],
+    }),
+    // REVIEW
+    diagram: {
+      nodes: [
+        { id: "repo", label: "Turborepo monorepo", note: "Shared across projects", mine: true },
+        { id: "site", label: "Corporate site", note: "React · TanStack", mine: true },
+        { id: "other", label: "Team projects", note: "Same packages" },
+        { id: "build", label: "Design & build", note: "Business line" },
+        { id: "digital", label: "Digital solutions", note: "Business line" },
+        { id: "trading", label: "Trading", note: "Business line" },
+      ],
+      edges: [
+        ["repo", "site", "app"],
+        ["repo", "other", "packages"],
+        ["site", "build", "presents"],
+        ["site", "digital"],
+        ["site", "trading"],
+      ],
+      caption: "Simplified architecture: one site for the group's three lines, in a monorepo the team shares.",
+    },
   },
   {
     slug: "minte-and-geni",
@@ -358,10 +493,51 @@ export const projects: Project[] = [
     confidential: false,
     artifact: "thank-you-card",
     carbon: "pink",
-    screens: screens["minte-and-geni"] ?? [],
-    diagram: null,
+    stage: { kicker: "For my sister's wedding,", title: "a site for guests", source: "minte-and-geni.vercel.app" }, // REVIEW
+    // REVIEW: notes
+    screens: shots("minte-and-geni", {
+      home: ["The couple and the date:", "the first thing a guest sees."],
+      dates: ["The invitation,", "with the day circled on the calendar."],
+      "sign-board": ["A sign board for wishes:", "write, draw or just sign."],
+      locations: ["Where to be and when,", "from the groom's house to the church."],
+      "thank-you": ["A thank-you card for every guest,", "drawn and ready to download."],
+      pictures: ["Guests share their pictures", "by upload or through the Telegram bot."],
+    }),
+    // REVIEW
+    diagram: {
+      nodes: [
+        { id: "guest", label: "Guests", note: "Phone or laptop" },
+        { id: "web", label: "Wedding site", note: "React · GSAP", mine: true },
+        { id: "cards", label: "Card generator", note: "Konva", mine: true },
+        { id: "api", label: "Server", note: "Express", mine: true },
+        { id: "storage", label: "Photo storage", note: "Supabase" },
+        { id: "bot", label: "Telegram bot", note: "Bot API", mine: true },
+      ],
+      edges: [
+        ["guest", "web", "visits"],
+        ["web", "cards", "thank-you cards"],
+        ["web", "api", "photos · wishes"],
+        ["api", "storage", "uploads"],
+        ["api", "bot"],
+      ],
+      caption: "Simplified architecture of the wedding site and the services behind it.",
+    },
   },
 ];
+
+// Captures from content/screens.ts, in the order of `notes`, each with its note.
+function shots(slug: string, notes: Record<string, [string, string]>): Shot[] {
+  const list = screens[slug] ?? [];
+  return Object.entries(notes).flatMap(([file, note]) => {
+    const s = list.find((x) => x.src.endsWith(`/${file}.webp`));
+    return s ? [{ ...s, note }] : [];
+  });
+}
+
+// Stands in for a photo that hasn't been sourced yet; `alt` says what goes there.
+function placeholder(slug: string, i: number, alt: string, note: [string, string]): Shot {
+  return { src: `/work/${slug}/placeholder-${i}.svg`, width: 1600, height: 1000, device: "photo", alt, caption: "Placeholder", note };
+}
 
 export function projectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);

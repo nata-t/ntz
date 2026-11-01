@@ -1,7 +1,7 @@
 """Convert captured screenshots into shippable WebP + a typed manifest.
 
-Reads  assets-src/screens/<slug>/{desktop,mobile,desktop-full}.png
-Writes public/work/<slug>/{desktop,mobile,page}.webp
+Reads  assets-src/screens/<slug>/<view>.png   (1440x900 at 2x)
+Writes public/work/<slug>/<view>.webp          (2400x1500)
        content/screens.ts  (generated, do not edit)
 
 Run after scripts/capture-screens.mjs:  python3 scripts/optimize-screens.py
@@ -16,43 +16,56 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "assets-src" / "screens"
 OUT = ROOT / "public" / "work"
 
-# What each capture actually shows. Captions stay honest: these are the
+# What each view actually shows. Captions stay honest: these are the
 # public sites; logged-in dashboards aren't captured.
 COPY = {
     "ethiopian-shipping-logistics": {
         "host": "esl.et",
-        "desktop": "The ESL site's home page, promoting the mobile app for tracking shipments and requesting services",
-        "mobile": "The ESL home page on a phone",
-        "page": "The full ESL home page, from the app promotion down through services and news",
+        "views": {
+            "home": "The ESL home page, with shipment tracking in the hero",
+            "self-services": "ESL's self-services: quotation, booking, container deposit and container release",
+            "about": "The history of ESL on the About page, told in four periods from 1956",
+            "news": "ESL news, led by a public notice to importers",
+            "contact": "The ESL contact page with a map and an enquiry form",
+            "vessels": "The ESL fleet page: each vessel with its type, build year and tonnage",
+        },
     },
     "babogaya-maritime-academy": {
         "host": "bmla.esl.et",
-        "desktop": "The Babogaya Maritime & Logistics Academy home page with a fire-fighting training programme in the hero",
-        "mobile": "The BMLA home page on a phone",
-        "page": "The full BMLA home page: programmes, admissions and student life",
+        "views": {
+            "home": "The BMLA home page announcing unlimited deck and engine officer courses",
+            "about": "About the academy, beside its accreditations and figures",
+            "programs": "The program structure: STCW courses from Chief Mate to Basic Safety Training",
+            "admission": "Admission, course by course, with code, start date, price and pass mark",
+            "student-life": "Student life: workshop photos and the digital library",
+            "explore": "Four ways into the academy: life at sea, the curriculum, applying online and the campus",
+        },
     },
     "koket-investment": {
         "host": "koketinvestment.com",
-        "desktop": "The Koket Investment home page showing an architectural render from its construction line",
-        "mobile": "The Koket Investment home page on a phone",
-        "page": "The full Koket Investment home page across its construction, software and trading lines",
+        "views": {
+            "home": "The Koket Investment home page with an aerial render of a head office design",
+            "specializations": "The group's specialization areas, one picture each",
+            "about": "What Koket is all about, with counts of projects and clients",
+            "software": "The software line, showing the ESL website on a laptop",
+            "contact": "The contact page with a map and an enquiry form by service",
+            "projects": "Client projects, each with its gallery of renders",
+        },
     },
     "minte-and-geni": {
         "host": "minte-and-geni.vercel.app",
-        "desktop": "The Minte & Geni wedding site's home page with the couple's photo and the wedding date",
-        "mobile": "The Minte & Geni wedding site on a phone",
-        "page": "The full Minte & Geni wedding site: the story, timeline, guest pictures and wishes",
+        "views": {
+            "home": "The wedding site's home page: the couple, the date and the thank-you card",
+            "dates": "Save the dates: the invitation beside a calendar with the day circled",
+            "sign-board": "The digital sign board, where guests leave wishes on a photo",
+            "locations": "Locations: the groom's house, the bride's house and the church, with times",
+            "thank-you": "The thank-you card download, with sample cards",
+            "pictures": "Guest pictures fanned out, with buttons to share by upload or Telegram",
+        },
     },
 }
 
-PAGE_MAX_CSS = 3600  # tallest slice of the full page, in CSS px
-PAGE_WIDTH = 1800
-
-
-def save(img: Image.Image, path: Path, quality: int = 80) -> tuple[int, int]:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").save(path, "WEBP", quality=quality, method=6)
-    return img.size
+WIDTH, HEIGHT = 2400, 1500
 
 
 def main() -> None:
@@ -62,30 +75,16 @@ def main() -> None:
         if not src.exists():
             continue
         out = OUT / slug
-        shots = []
-
-        d = Image.open(src / "desktop.png")
-        d = d.resize((2400, round(d.height * 2400 / d.width)), Image.LANCZOS)
-        w, h = save(d, out / "desktop.webp", 82)
-        shots.append(("desktop", "desktop.webp", w, h, copy["desktop"], f"{copy['host']} — desktop"))
-
-        m = Image.open(src / "mobile.png")
-        w, h = save(m, out / "mobile.webp", 82)
-        shots.append(("mobile", "mobile.webp", w, h, copy["mobile"], f"{copy['host']} — mobile"))
-
-        f = Image.open(src / "desktop-full.png")
-        # Captured at 2x: crop to PAGE_MAX_CSS css px, then scale to PAGE_WIDTH.
-        f = f.crop((0, 0, f.width, min(f.height, PAGE_MAX_CSS * 2)))
-        f = f.resize((PAGE_WIDTH, round(f.height * PAGE_WIDTH / f.width)), Image.LANCZOS)
-        w, h = save(f, out / "page.webp", 72)
-        shots.append(("desktop", "page.webp", w, h, copy["page"], f"{copy['host']} — full page"))
-
-        items = ",\n".join(
-            f'    {{ src: "/work/{slug}/{file}", width: {w}, height: {h}, device: "{device}", '
-            f"alt: {json.dumps(alt)}, caption: {json.dumps(cap)} }}"
-            for device, file, w, h, alt, cap in shots
-        )
-        entries.append(f'  "{slug}": [\n{items},\n  ]')
+        out.mkdir(parents=True, exist_ok=True)
+        items = []
+        for view, alt in copy["views"].items():
+            img = Image.open(src / f"{view}.png").convert("RGB").resize((WIDTH, HEIGHT), Image.LANCZOS)
+            img.save(out / f"{view}.webp", "WEBP", quality=80, method=6)
+            items.append(
+                f'    {{ src: "/work/{slug}/{view}.webp", width: {WIDTH}, height: {HEIGHT}, device: "desktop", '
+                f"alt: {json.dumps(alt)}, caption: {json.dumps(copy['host'] + ' — ' + view.replace('-', ' '))} }}"
+            )
+        entries.append(f'  "{slug}": [\n' + ",\n".join(items) + ",\n  ]")
 
     manifest = (
         "// Generated by scripts/optimize-screens.py — do not edit.\n"

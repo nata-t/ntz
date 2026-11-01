@@ -61,11 +61,11 @@ function wrap(label: string | undefined, room = Infinity): string[] {
   return lines;
 }
 
-// What can be shown of an internal bank system: its shape. Drawn on paper
-// like a schematic; Natnael's parts are stamped in red. Connectors are
+// The shape of the system behind the screens. Drawn on paper like a
+// schematic; Natnael's parts are stamped in red. Connectors are
 // measured from the laid-out boxes and draw themselves in on arrival.
 export default function Diagram({ project: p }: { project: Project }) {
-  const d = p.diagram!;
+  const d = p.diagram;
   const root = useRef<HTMLElement>(null);
   const board = useRef<HTMLDivElement>(null);
   const { placed, cols, rows } = useMemo(() => layout(d), [d]);

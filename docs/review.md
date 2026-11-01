@@ -14,4 +14,8 @@ source. Each is marked `// REVIEW` in `content/site.ts`; change it there.
 | Koket · `before` | A company introduced through a printed profile, folded in three. | Written for the artifact |
 | Minte & Geni · `year` | 2026 | The live site shows the wedding on 1 Feb 2026 |
 | Both bank diagrams | Node names and edge labels | Simplified from "vendor software integration, API design, infrastructure setup"; check nothing reads as confidential |
-| Screenshot captions | `<host> — desktop / mobile / full page` | They show the public sites only; logged-in dashboards were not captured |
+| Screenshot alt text | `scripts/optimize-screens.py` → `COPY` | Six desktop views per public site; they show the public pages only, logged-in dashboards were not captured |
+| Every project · `stage` | The display line that opens the screens (e.g. "For a national shipping line, / one front door") | Written for the screens section |
+| Every project · screen notes | The two lines under each screen | Written from what the captures show; check each reads true |
+| Smart Branch, Voice Guidance · `screens` | `placeholder(...)` stand-ins | Replace with photos from the banks' posts and of the machines; the `alt` says what each one should show |
+| ESL, BMLA, Koket, Minte & Geni · `diagram` | Node names and edge labels | Drawn from the `built` list and stack; the back ends behind ESL and BMLA are kept generic |

@@ -37,7 +37,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <CaseHeader project={project} index={index} />
       <BeforeAfter project={project} />
       <Facts project={project} />
-      {project.diagram ? <Diagram project={project} /> : <Screens project={project} />}
+      <Screens project={project} next="The shape of the system" />
+      <Diagram project={project} />
       <Details project={project} />
       <NextFile project={nextProject(slug)} index={(index + 1) % projects.length} />
     </article>

@@ -22,12 +22,19 @@ metadata, sitemap and robots).
 Everything on the site comes from [content/site.ts](content/site.ts). Lines marked
 `// REVIEW` were drafted for the site and are listed in [docs/review.md](docs/review.md).
 
+Each case study shows its screens on a scroll stage, then the system diagram.
+A project's `screens` are listed in the order shown, each with a two-line `note`;
+the last one grows to fill the screen. Every screen is 16:10, like the frame. Public projects take their captures from
+`content/screens.ts` through `shots()`. To swap a placeholder for a photo, crop it
+to 16:10, drop it in `public/work/<slug>/` and point that entry at it with
+`device: "photo"`.
+
 ## Asset scripts
 
 | Command | What it does |
 |---|---|
 | `bun portrait` | Keys out the passport photo in `assets-src/` (git-ignored) and writes the shader source plus halftone/dither fallbacks to `public/portrait/` |
-| `bun screens` | Captures the four public project sites with headless Chrome into `assets-src/screens/` |
+| `bun screens` | Captures six desktop views (1440×900) of each public project site with headless Chrome into `assets-src/screens/`; the views are listed in the script |
 | `python3 scripts/optimize-screens.py` | Converts those captures to WebP in `public/work/` and regenerates `content/screens.ts` |
 
 The OG image is rendered from `scripts/og/og.html` with headless Chrome.

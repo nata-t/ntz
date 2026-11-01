@@ -18,11 +18,59 @@ const CHROME =
   );
 
 const ONLY = process.argv[2];
+const ONLY_VIEW = process.argv[3];
+// Six desktop views per site, all at the same size so the case study's
+// screens hand over cleanly. `at` scrolls a heading containing that text to
+// just under the site's nav; without it the view is the top of the page.
 const ALL_SITES = [
-  { slug: "ethiopian-shipping-logistics", url: "https://esl.et" },
-  { slug: "babogaya-maritime-academy", url: "https://bmla.esl.et/" },
-  { slug: "koket-investment", url: "https://koketinvestment.com/" },
-  { slug: "minte-and-geni", url: "https://minte-and-geni.vercel.app/" },
+  {
+    slug: "ethiopian-shipping-logistics",
+    url: "https://esl.et",
+    views: [
+      { name: "home", path: "/" },
+      { name: "contact", path: "/en/contact-us" },
+      { name: "self-services", path: "/en/self-services" },
+      { name: "about", path: "/en/about-us" },
+      { name: "vessels", path: "/en/vessel" },
+      { name: "news", path: "/en/news-and-media/news" },
+    ],
+  },
+  {
+    slug: "babogaya-maritime-academy",
+    url: "https://bmla.esl.et",
+    views: [
+      { name: "home", path: "/" },
+      { name: "about", path: "/", at: "About Babogaya" },
+      { name: "explore", path: "/", at: "Explore the Babogaya" },
+      { name: "programs", path: "/academics/program-structure" },
+      { name: "admission", path: "/admission" },
+      { name: "student-life", path: "/student-life" },
+    ],
+  },
+  {
+    slug: "koket-investment",
+    url: "https://koketinvestment.com",
+    views: [
+      { name: "home", path: "/" },
+      { name: "specializations", path: "/", at: "Our Specialization Areas" },
+      { name: "about", path: "/about" },
+      { name: "projects", path: "/projects" },
+      { name: "software", path: "/software" },
+      { name: "contact", path: "/contact" },
+    ],
+  },
+  {
+    slug: "minte-and-geni",
+    url: "https://minte-and-geni.vercel.app",
+    views: [
+      { name: "home", path: "/" },
+      { name: "dates", path: "/", at: "SAVE THE DATES" },
+      { name: "sign-board", path: "/", at: "Digital Sign Board" },
+      { name: "locations", path: "/", at: "Locations" },
+      { name: "pictures", path: "/", at: "GUEST PICTURES" },
+      { name: "thank-you", path: "/", at: "THANK YOU CARD" },
+    ],
+  },
 ];
 const SITES = ONLY ? ALL_SITES.filter((s) => s.slug === ONLY) : ALL_SITES;
 
@@ -60,34 +108,32 @@ async function dismissOverlays(page) {
   await settle(900);
 }
 
-async function shoot(browser, site, device) {
+async function shoot(browser, site, view) {
   const page = await browser.newPage();
-  const isMobile = device === "mobile";
-  await page.setViewport({
-    width: isMobile ? 390 : 1440,
-    height: isMobile ? 844 : 900,
-    deviceScaleFactor: 2,
-    isMobile,
-    hasTouch: isMobile,
-  });
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 2 });
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   // Some sites keep a connection open forever; fall back to the load event.
+  const url = site.url + view.path;
   try {
-    await page.goto(site.url, { waitUntil: "networkidle2", timeout: 30000 });
+    await page.goto(url, { waitUntil: "networkidle2", timeout: 30000 });
   } catch {
-    await page.goto(site.url, { waitUntil: "load", timeout: 60000 });
+    await page.goto(url, { waitUntil: "load", timeout: 60000 });
   }
   await settle(3500);
   await dismissOverlays(page);
+  await walk(page);
+  if (view.at) {
+    await page.evaluate((text) => {
+      const h = [...document.querySelectorAll("h1, h2, h3")].find((el) => el.textContent.includes(text));
+      if (h) window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 120);
+    }, view.at);
+    await settle(1500);
+  }
   const dir = path.join(OUT, site.slug);
   await mkdir(dir, { recursive: true });
-  await page.screenshot({ path: path.join(dir, `${device}.png`) });
-  if (!isMobile) {
-    await walk(page);
-    await page.screenshot({ path: path.join(dir, `${device}-full.png`), fullPage: true });
-  }
+  await page.screenshot({ path: path.join(dir, `${view.name}.png`) });
   await page.close();
-  console.log("captured", site.slug, device);
+  console.log("captured", site.slug, view.name);
 }
 
 const browser = await puppeteer.launch({
@@ -97,11 +143,11 @@ const browser = await puppeteer.launch({
 });
 try {
   for (const site of SITES) {
-    for (const device of ["desktop", "mobile"]) {
+    for (const view of site.views.filter((v) => !ONLY_VIEW || v.name === ONLY_VIEW)) {
       try {
-        await shoot(browser, site, device);
+        await shoot(browser, site, view);
       } catch (err) {
-        console.error("failed", site.slug, device, err.message);
+        console.error("failed", site.slug, view.name, err.message);
       }
     }
   }
