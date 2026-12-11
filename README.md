@@ -46,7 +46,7 @@ app/                 routes: home, /work/[slug] (static), 404, sitemap, robots
 components/
   home/              Stage (Home, About, Numbers on one camera move), Files (drawer), Record, Contact
   case/              CaseHeader, BeforeAfter, Facts, Screens, Diagram, Details, NextFile
-  artifacts/         the six paper objects, drawn in code (em-sized)
+  artifacts/         the paper objects, one per project, drawn in code (em-sized)
   transition/        page transitions, artifact flight, TLink, usePageEnter
   cursor/ nav/ motion/ ui/
 lib/                 gsap registration, Lenis ref, capability checks, time

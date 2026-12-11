@@ -12,6 +12,8 @@ const FORM: Record<Project["artifact"], string> = {
   transcript: "Grade report, paper",
   "company-profile": "Printed company profile",
   "thank-you-card": "Guestbook",
+  "assembly-sheet": "Setup checklist", // REVIEW
+  "quick-start": "CV, on paper", // REVIEW
 };
 
 // Static by default: the paper sheet, the line, the system list, stacked.

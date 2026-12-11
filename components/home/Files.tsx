@@ -11,6 +11,8 @@ import { pad2, projects, type Project } from "@/content/site";
 // the one before, so as you scroll they stack and their paper tabs pile up
 // at staggered positions — alexfolio's stacking cards, re-cut as filing.
 // Inside each folder: the paper the project replaced, and its record.
+// However many folders there are, they fan out over the same 250px
+// (--step) and their tabs over the same width.
 export default function Files() {
   const root = useRef<HTMLElement>(null);
 
@@ -62,21 +64,22 @@ export default function Files() {
     <section
       ref={root}
       id="work"
-      className="relative bg-sys px-page pt-[clamp(64px,8vw,120px)] pb-[clamp(80px,10vw,160px)] text-sys-ink [--stick:calc(var(--spacing-nav)_+_var(--tab-h)_+_8px)] [--step:50px] [--tab-h:38px]"
+      className="relative bg-sys px-page pt-[clamp(64px,8vw,120px)] pb-[clamp(80px,10vw,160px)] text-sys-ink [--stick:calc(var(--spacing-nav)_+_var(--tab-h)_+_8px)] [--step:calc(250px_/_(var(--n)_-_1))] [--tab-h:38px]"
       data-zone="system"
       aria-labelledby="work-title"
       data-section="Work"
+      style={{ "--n": projects.length } as React.CSSProperties}
     >
       <header className="mb-[clamp(72px,9vw,140px)] grid grid-cols-12 gap-x-gutter gap-y-7 max-lg:grid-cols-[1fr]">
         <p className="mono col-span-full flex justify-between border-t border-t-sys-rule pt-3 text-sys-mute">
           <span>Work</span>
-          <span>06 files</span>
+          <span>{pad2(projects.length)} files</span>
         </p>
         <h2
           id="work-title"
           className="col-[1/10] text-[clamp(44px,7.4vw,124px)] leading-[0.9] font-semibold tracking-[-0.05em] text-balance max-lg:col-span-full"
         >
-          Six things that used to be paper.
+          Eight things that used to be paper.
         </h2>
         <p className="col-[10/-1] max-w-[30ch] self-end text-sys-mute max-lg:col-span-full">
           Each project starts as the paper it replaced. Open a file to see what it became.
@@ -87,7 +90,7 @@ export default function Files() {
         {projects.map((p, i) => (
           <li
             key={p.slug}
-            className="sticky top-[calc(var(--stick)_+_var(--i)_*_var(--step))] h-[calc(100svh_-_var(--stick)_-_5_*_var(--step)_-_20px)] min-h-[460px] max-lg:relative max-lg:top-auto max-lg:h-auto max-lg:min-h-0"
+            className="sticky top-[calc(var(--stick)_+_var(--i)_*_var(--step))] h-[calc(100svh_-_var(--stick)_-_(var(--n)_-_1)_*_var(--step)_-_20px)] min-h-[460px] max-lg:relative max-lg:top-auto max-lg:h-auto max-lg:min-h-0"
             data-slot
             data-section={`${pad2(i + 1)} ${p.short}`}
             data-section-sub
@@ -113,7 +116,7 @@ function Folder({ project: p, index }: { project: Project; index: number }) {
     >
       {/* The paper label on the folder's tab — staggered like a real drawer. */}
       <span
-        className="paper-surface absolute bottom-full left-[calc(var(--tab)*15.5%)] flex h-(--tab-h) w-[clamp(150px,15%,240px)] items-center justify-between gap-2.5 px-3.5 clip-folder-tab data-[carbon=canary]:bg-canary data-[carbon=pink]:bg-pink max-lg:left-[calc(var(--tab)*9%)] max-xs:left-[calc(var(--tab)*6%)] max-xs:w-[150px]"
+        className="paper-surface absolute bottom-full left-[calc(var(--tab)*77.5%/(var(--n)-1))] flex h-(--tab-h) w-[clamp(150px,15%,240px)] items-center justify-between gap-2.5 px-3.5 clip-folder-tab data-[carbon=canary]:bg-canary data-[carbon=pink]:bg-pink max-lg:left-[calc(var(--tab)*45%/(var(--n)-1))] max-xs:left-[calc(var(--tab)*30%/(var(--n)-1))] max-xs:w-[150px]"
         data-carbon={p.carbon}
         style={{ "--tab": index } as React.CSSProperties}
         aria-hidden="true"
@@ -136,7 +139,7 @@ function Folder({ project: p, index }: { project: Project; index: number }) {
 
         <span className="flex min-w-0 flex-col gap-[clamp(14px,1.6vw,22px)] p-[clamp(20px,2.4vw,36px)]">
           <span className="mono flex justify-between border-b border-b-sys-rule pb-2.5 text-sys-mute" aria-hidden="true">
-            <span>File {n} / 06</span>
+            <span>File {n} / {pad2(projects.length)}</span>
             <span>{p.sector}</span>
             <span>{p.year}</span>
           </span>

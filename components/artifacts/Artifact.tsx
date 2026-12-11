@@ -1,4 +1,4 @@
-import type { Project } from "@/content/site";
+import { pad2, type Project } from "@/content/site";
 
 // The outer element ([data-flight]) carries the tilt and the shadow; the
 // inner sheet carries the paper and any cut-out shape (notches, zigzag), so
@@ -64,6 +64,18 @@ export default function Artifact({ project, tilt, className = "" }: { project: P
           <Card />
         </div>
       );
+    case "assembly-sheet":
+      return (
+        <div className={`${ARTIFACT} ${className}`} {...common}>
+          <AssemblySheet />
+        </div>
+      );
+    case "quick-start":
+      return (
+        <div className={`${ARTIFACT} ${className}`} {...common}>
+          <QuickStart />
+        </div>
+      );
   }
 }
 
@@ -74,6 +86,8 @@ const TILT: Record<Project["artifact"], number> = {
   transcript: 1.8,
   "company-profile": -1,
   "thank-you-card": 3,
+  "assembly-sheet": -2,
+  "quick-start": 2.2,
 };
 
 function QueueTicket() {
@@ -232,6 +246,90 @@ function Card() {
       <p className="hand mt-[0.2em] mb-[0.1em] text-[4.4em] leading-[0.9] transform-[rotate(-4deg)]">Thank you</p>
       <p className="hand text-[2.2em] leading-none">Minte &amp; Geni</p>
       <p className={SMALLER}>01 · 02 · 2026</p>
+    </div>
+  );
+}
+
+function AssemblySheet() {
+  const parts: [string, string][] = [
+    ["A", "API"],
+    ["B", "Web app"],
+    ["C", "Auth"],
+    ["D", "Database"],
+    ["E", "Schema"],
+    ["F", "CLI"],
+  ];
+  const step = "grid size-[1.7em] shrink-0 place-items-center rounded-[50%] border-[0.12em] border-ink text-[0.9em] font-medium";
+  return (
+    <div className={`${SHEET} flex h-[26em] w-[19em] flex-col gap-[0.7em] px-[1.4em] py-[1.5em]`}>
+      <div className="flex items-end justify-between border-b-[0.16em] border-b-ink pb-[0.5em]">
+        <p className="font-display text-[3em] leading-[0.8] font-bold tracking-[-0.05em] normal-case">klin</p>
+        <p className={`${SMALLER} text-right`}>
+          Assembly
+          <br />
+          instructions
+        </p>
+      </div>
+      <p className={`${ROW} ${SMALLER} ${DIM}`}>
+        <span>Starter kit · 1.0.0</span>
+        <span>41 parts</span>
+      </p>
+      <div className="grid grid-cols-[1fr_1fr] gap-[0.4em]">
+        {parts.map(([k, v]) => (
+          <p key={k} className="flex items-center gap-[0.5em] border-[0.1em] border-ink px-[0.45em] py-[0.35em] text-[0.8em]">
+            <span className="grid size-[1.5em] place-items-center bg-ink text-paper">{k}</span>
+            <span className="flex-1">{v}</span>
+            <span className={DIM}>×1</span>
+          </p>
+        ))}
+      </div>
+      <span className={`my-[0.2em] ${DASHED}`} />
+      <p className="flex items-center gap-[0.6em] text-[0.85em]">
+        <span className={step}>1</span>
+        <span className="normal-case">npm create klin</span>
+      </p>
+      <p className="flex items-center gap-[0.6em] text-[0.85em]">
+        <span className={step}>2</span>
+        <span>Pick a preset</span>
+      </p>
+      <p className="flex items-center gap-[0.6em] text-[0.85em]">
+        <span className={step}>3</span>
+        <span>Snap on parts</span>
+      </p>
+      <p className="hand mt-auto self-end text-[2em] leading-none transform-[rotate(-5deg)]">no glue needed</p>
+    </div>
+  );
+}
+
+function QuickStart() {
+  const steps = ["Scroll to unfold", "Swipe up to open", "Open any app", "Fold for StandBy"];
+  return (
+    <div className={`${SHEET} flex h-[25em] w-[16em] flex-col gap-[0.6em] px-[1.4em] py-[1.5em]`}>
+      <p className={`${ROW} ${SMALLER}`}>
+        <span>ntz duo</span>
+        <span className={DIM}>Nº 02</span>
+      </p>
+      <p className="font-display text-[2.4em] leading-[0.88] font-bold tracking-[-0.04em]">
+        Quick
+        <br />
+        start
+      </p>
+      {/* The phone, open: two halves on one hinge. */}
+      <svg className="my-[0.3em] h-[5.4em] w-auto self-center fill-none stroke-ink" viewBox="0 0 72 52" strokeWidth="1.6">
+        <rect x="2" y="2" width="68" height="48" rx="6" />
+        <rect x="6" y="6" width="60" height="40" rx="3" strokeWidth="0.8" />
+        <line x1="36" y1="2" x2="36" y2="50" strokeDasharray="2 2" strokeWidth="0.8" />
+      </svg>
+      <ol className="flex flex-col">
+        {steps.map((s, i) => (
+          <li key={s} className={`${ROW} border-b-[0.1em] border-b-[rgba(23,22,20,0.2)] py-[0.3em] text-[0.8em]`}>
+            <span>{s}</span>
+            <span className={DIM}>{pad2(i + 1)}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="hand mt-auto text-[2.2em] leading-none transform-[rotate(-4deg)]">Hello, hello.</p>
+      <p className={`${SMALLER} ${DIM}`}>duo.natnael.cc</p>
     </div>
   );
 }

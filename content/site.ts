@@ -25,7 +25,9 @@ export type Artifact =
   | "bill-of-lading"
   | "transcript"
   | "company-profile"
-  | "thank-you-card";
+  | "thank-you-card"
+  | "assembly-sheet"
+  | "quick-start";
 
 /** The sheet of a carbon-copy form each project is printed on. */
 export type Carbon = "white" | "canary" | "pink";
@@ -177,7 +179,7 @@ export const links = {
   cv: { label: "Download CV", href: "/Natnael_Tadele_CV.pdf" },
 };
 
-// Six featured projects, ordered for impact. Each gets a detail page.
+// Eight featured projects, ordered for impact. Each gets a detail page.
 // Cut on purpose: Jewelry Shop dashboard, Finot Hulentenawi Lemat, the
 // Remedial Tutorial bot and Boss Burger ERP.
 export const projects: Project[] = [
@@ -321,6 +323,64 @@ export const projects: Project[] = [
         ["api", "infra", "runs on"],
       ],
       caption: "Simplified architecture. The system runs inside bank networks, so the software itself isn't shown.",
+    },
+  },
+  {
+    slug: "klin",
+    title: "klin",
+    short: "klin",
+    client: "Open source",
+    year: 2026,
+    sector: "Developer tools",
+    role: "Design, CLI and website",
+    summary:
+      "An open-source starter for full-stack TypeScript: one command hands you a monorepo with an API, a web app, auth, a database and one set of Zod schemas shared by both — and the klin CLI stays in the project to keep adding to it.",
+    before: "Every new product started by copying the last one's setup and fixing it by hand.", // REVIEW
+    built: [
+      "create-klin: a full-screen terminal wizard that scaffolds the monorepo and strips what you didn't pick",
+      "The kit: NestJS or plain Express/Fastify, Better Auth, Prisma, Vite + TanStack Router or Next.js, shadcn/ui, Turborepo",
+      "klin generate, add, remove, doctor and upgrade, so the CLI keeps working after day one",
+      "The website, with the real wizard running in the browser, and the docs",
+    ],
+    facts: [
+      { value: "41", label: "parts to pick from" },
+      { value: "4", label: "presets" },
+    ],
+    stack: ["TypeScript", "Node.js", "NestJS", "Express", "Fastify", "Better Auth", "Prisma", "Next.js", "Vite", "TanStack", "shadcn/ui", "Zod", "Turborepo", "Astro"],
+    url: "https://klin.natnael.cc/",
+    confidential: false,
+    artifact: "assembly-sheet",
+    carbon: "white",
+    stage: { kicker: "For every new product,", title: "one command", source: "klin.natnael.cc" }, // REVIEW
+    // REVIEW: notes
+    screens: shots("klin", {
+      home: ["Starter kits, snapped together:", "one command, the whole stack."],
+      wizard: ["The real create-klin wizard,", "running right on the page."],
+      schema: ["Write the shape once:", "one Zod schema for the form and the API."],
+      kit: ["Sign-in, API and web app,", "41 parts; pick what you need."],
+      grow: ["After day one the CLI stays,", "writing features as skeletons."],
+      docs: ["The docs, from the wizard", "to klin upgrade."],
+    }),
+    // REVIEW
+    diagram: {
+      nodes: [
+        { id: "wizard", label: "create-klin", note: "Terminal wizard", mine: true },
+        { id: "cli", label: "klin CLI", note: "generate · add · doctor", mine: true },
+        { id: "repo", label: "Monorepo", note: "Turborepo" },
+        { id: "schema", label: "Validators", note: "One Zod schema" },
+        { id: "api", label: "API", note: "NestJS · Express · Fastify" },
+        { id: "web", label: "Web app", note: "Vite · Next.js" },
+        { id: "db", label: "Database", note: "Prisma" },
+      ],
+      edges: [
+        ["wizard", "repo", "scaffolds"],
+        ["cli", "repo", "keeps adding"],
+        ["repo", "schema", "packages"],
+        ["schema", "api", "validates"],
+        ["schema", "web", "types"],
+        ["api", "db"],
+      ],
+      caption: "Simplified architecture of a klin project. In red, the two tools: the wizard that writes it and the CLI that stays in it.",
     },
   },
   {
@@ -468,6 +528,62 @@ export const projects: Project[] = [
         ["site", "trading"],
       ],
       caption: "Simplified architecture: one site for the group's three lines, in a monorepo the team shares.",
+    },
+  },
+  {
+    slug: "ntz-duo",
+    title: "ntz duo",
+    short: "ntz duo",
+    client: "My other portfolio",
+    year: 2026,
+    sector: "Creative · WebGL",
+    role: "Design and front-end development",
+    summary:
+      "A second portfolio, told through a foldable phone in WebGL: scroll and it turns, unfolds and fills the window — and the iOS-style system on its inner display is live.",
+    before: "A CV on paper, read once from top to bottom.", // REVIEW
+    built: [
+      "A foldable phone drawn with three.js, posed on a scroll clock that turns it, opens it and folds it into StandBy",
+      "A live iOS-style system on the inner display: Home Screen, apps side by side, Control Center and Search",
+      "Every project, the CV and contact as apps, each with a deep link",
+      "A CSS 3D phone that stands in without WebGL",
+    ],
+    facts: [
+      { value: "16", label: "apps on the Home Screen" },
+      { value: "5", label: "chapters in the scroll story" },
+    ],
+    stack: ["Next.js", "React", "TypeScript", "three.js", "WebGL", "GSAP", "Lenis", "Tailwind CSS"],
+    url: "https://duo.natnael.cc/",
+    confidential: false,
+    artifact: "quick-start",
+    carbon: "white",
+    stage: { kicker: "One engineer,", title: "two screens", source: "duo.natnael.cc" }, // REVIEW
+    // REVIEW: notes
+    screens: shots("ntz-duo", {
+      hello: ["Hello, hello: the phone shut,", "its Lock Screen on the outer display."],
+      design: ["It turns as you scroll,", "to show the edge and the back."],
+      unfold: ["Unfold it: the cover swings out", "and the inner display wakes."],
+      home: ["Swipe up and it's live:", "every project is an app."],
+      klin: ["A project, opened as an app,", "its facts in a row."],
+      standby: ["Scroll past and it folds into a tent:", "StandBy, above the footer."],
+    }),
+    // REVIEW
+    diagram: {
+      nodes: [
+        { id: "visitor", label: "Visitor", note: "Scroll · touch" },
+        { id: "story", label: "Scroll story", note: "GSAP · Lenis", mine: true },
+        { id: "phone", label: "WebGL phone", note: "three.js", mine: true },
+        { id: "fallback", label: "CSS 3D phone", note: "Without WebGL", mine: true },
+        { id: "os", label: "Inner display", note: "Live DOM", mine: true },
+        { id: "apps", label: "Apps", note: "Projects · CV · contact", mine: true },
+      ],
+      edges: [
+        ["visitor", "story", "scrolls"],
+        ["story", "phone", "poses"],
+        ["story", "fallback"],
+        ["phone", "os", "shows"],
+        ["os", "apps", "opens"],
+      ],
+      caption: "Simplified architecture: one scroll clock poses the phone; the display on it is real DOM, crisp and interactive.",
     },
   },
   {

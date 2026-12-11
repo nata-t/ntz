@@ -33,9 +33,9 @@ His recent work replaces paper and counters with software that real institutions
 
 ## Capabilities and Constraints
 
-- Home page plus one case study per featured project (six), a 404, sitemap and robots.
-- Two of the six projects are internal bank systems: never show screens; show architecture and facts only.
-- Screenshots of the four public projects are of public pages only; logged-in dashboards were not captured and must not be implied.
+- Home page plus one case study per featured project (eight), a 404, sitemap and robots.
+- Two of the eight projects are internal bank systems: never show screens; show architecture and facts only.
+- Screenshots of the public projects are of public pages only; logged-in dashboards were not captured and must not be implied.
 - The passport photo must never appear unprocessed; only the halftone / dither treatments derived from it ship. The original stays in git-ignored `assets-src/`.
 - No Ethiopian script, Ge'ez numerals or Ethiopian calendar/clock (declined: confusing for international recruiters). Location stays "Addis Ababa, Ethiopia", time shown as GMT+3.
 - Availability, as written and confirmed: "Open to full-time roles, remote or relocation".

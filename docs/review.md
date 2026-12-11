@@ -13,6 +13,11 @@ source. Each is marked `// REVIEW` in `content/site.ts`; change it there.
 | Koket · `year` | 2025 | Same as ESL |
 | Koket · `before` | A company introduced through a printed profile, folded in three. | Written for the artifact |
 | Minte & Geni · `year` | 2026 | The live site shows the wedding on 1 Feb 2026 |
+| klin · `before` | Every new product started by copying the last one's setup and fixing it by hand. | Inferred; the paper it stands for is the assembly sheet |
+| ntz duo · `before` | A CV on paper, read once from top to bottom. | Written for the quick-start artifact |
+| klin, ntz duo · paper form | "Setup checklist", "CV, on paper" (`FORM` in `components/case/BeforeAfter.tsx`) | Written for the before sheet |
+| klin, ntz duo · `diagram` | Node names, edge labels and which parts are drawn as yours | Drawn from the READMEs of klin and ntz-duo |
+| klin, ntz duo · screens | Captures from ntz-duo (klin) and from the live duo.natnael.cc | The duo shots show the studio portrait on the Home Screen; check you want it on this site |
 | Both bank diagrams | Node names and edge labels | Simplified from "vendor software integration, API design, infrastructure setup"; check nothing reads as confidential |
 | Screenshot alt text | `scripts/optimize-screens.py` → `COPY` | Six desktop views per public site; they show the public pages only, logged-in dashboards were not captured |
 | Every project · `stage` | The display line that opens the screens (e.g. "For a national shipping line, / one front door") | Written for the screens section |

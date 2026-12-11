@@ -26,6 +26,22 @@ export const screens: Record<string, Screen[]> = {
     { src: "/work/koket-investment/contact.webp", width: 2400, height: 1500, device: "desktop", alt: "The contact page with a map and an enquiry form by service", caption: "koketinvestment.com \u2014 contact" },
     { src: "/work/koket-investment/projects.webp", width: 2400, height: 1500, device: "desktop", alt: "Client projects, each with its gallery of renders", caption: "koketinvestment.com \u2014 projects" },
   ],
+  "klin": [
+    { src: "/work/klin/home.webp", width: 2400, height: 1500, device: "desktop", alt: "The klin home page: 'Starter kits, snapped together.' over the create command", caption: "klin.natnael.cc \u2014 home" },
+    { src: "/work/klin/wizard.webp", width: 2400, height: 1500, device: "desktop", alt: "The real create-klin wizard, running in a terminal on the page", caption: "klin.natnael.cc \u2014 wizard" },
+    { src: "/work/klin/schema.webp", width: 2400, height: 1500, device: "desktop", alt: "One Zod schema beside the form and the API it validates", caption: "klin.natnael.cc \u2014 schema" },
+    { src: "/work/klin/kit.webp", width: 2400, height: 1500, device: "desktop", alt: "The kit: sign-in, API and web app options, 41 parts in all", caption: "klin.natnael.cc \u2014 kit" },
+    { src: "/work/klin/grow.webp", width: 2400, height: 1500, device: "desktop", alt: "After day one: klin generate writing a feature as a skeleton", caption: "klin.natnael.cc \u2014 grow" },
+    { src: "/work/klin/docs.webp", width: 2400, height: 1500, device: "desktop", alt: "The docs, opening on the introduction", caption: "klin.natnael.cc \u2014 docs" },
+  ],
+  "ntz-duo": [
+    { src: "/work/ntz-duo/hello.webp", width: 2400, height: 1500, device: "desktop", alt: "'Hello, hello.' over the shut phone, its Lock Screen on the outer display", caption: "duo.natnael.cc \u2014 hello" },
+    { src: "/work/ntz-duo/design.webp", width: 2400, height: 1500, device: "desktop", alt: "The phone turned to show its back, beside 'One engineer. Two screens of work.'", caption: "duo.natnael.cc \u2014 design" },
+    { src: "/work/ntz-duo/unfold.webp", width: 2400, height: 1500, device: "desktop", alt: "The cover swinging open beside 'Unfold it.'", caption: "duo.natnael.cc \u2014 unfold" },
+    { src: "/work/ntz-duo/home.webp", width: 2400, height: 1500, device: "desktop", alt: "The inner display's Home Screen: portrait widget, weather, map and an app for each project", caption: "duo.natnael.cc \u2014 home" },
+    { src: "/work/ntz-duo/klin.webp", width: 2400, height: 1500, device: "desktop", alt: "The klin project opened as an app on the phone", caption: "duo.natnael.cc \u2014 klin" },
+    { src: "/work/ntz-duo/standby.webp", width: 2400, height: 1500, device: "desktop", alt: "The phone folded into a tent in StandBy, a clock and calendar, above the footer", caption: "duo.natnael.cc \u2014 standby" },
+  ],
   "minte-and-geni": [
     { src: "/work/minte-and-geni/home.webp", width: 2400, height: 1500, device: "desktop", alt: "The wedding site's home page: the couple, the date and the thank-you card", caption: "minte-and-geni.vercel.app \u2014 home" },
     { src: "/work/minte-and-geni/dates.webp", width: 2400, height: 1500, device: "desktop", alt: "Save the dates: the invitation beside a calendar with the day circled", caption: "minte-and-geni.vercel.app \u2014 dates" },

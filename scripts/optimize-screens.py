@@ -52,6 +52,31 @@ COPY = {
             "projects": "Client projects, each with its gallery of renders",
         },
     },
+    # Taken from ntz-duo's captures (public/projects/klin/), decoded to PNG.
+    "klin": {
+        "host": "klin.natnael.cc",
+        "views": {
+            "home": "The klin home page: 'Starter kits, snapped together.' over the create command",
+            "wizard": "The real create-klin wizard, running in a terminal on the page",
+            "schema": "One Zod schema beside the form and the API it validates",
+            "kit": "The kit: sign-in, API and web app options, 41 parts in all",
+            "grow": "After day one: klin generate writing a feature as a skeleton",
+            "docs": "The docs, opening on the introduction",
+        },
+    },
+    # The live phone, shot headlessly at moments of the scroll story (WebGL
+    # on, so capture-screens.mjs doesn't cover it).
+    "ntz-duo": {
+        "host": "duo.natnael.cc",
+        "views": {
+            "hello": "'Hello, hello.' over the shut phone, its Lock Screen on the outer display",
+            "design": "The phone turned to show its back, beside 'One engineer. Two screens of work.'",
+            "unfold": "The cover swinging open beside 'Unfold it.'",
+            "home": "The inner display's Home Screen: portrait widget, weather, map and an app for each project",
+            "klin": "The klin project opened as an app on the phone",
+            "standby": "The phone folded into a tent in StandBy, a clock and calendar, above the footer",
+        },
+    },
     "minte-and-geni": {
         "host": "minte-and-geni.vercel.app",
         "views": {

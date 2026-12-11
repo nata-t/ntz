@@ -163,7 +163,7 @@ A warm office palette on a near-black desk: paper sheets in three carbon colours
 
 ### Hierarchy
 - **Marquee** (600, clamp(92px, 16.5vw, 300px), 0.86): the closing "Let's build it". Always moving.
-- **Display** (600, clamp(52px, 7.6vw, 148px), 0.9): case-study titles, section headlines ("Six things that used to be paper."). The name on the home stage runs one step larger, clamp(84px, 13.5vw, 300px) at 0.86, fitted to 90% of the window; on phones it breaks onto two lines.
+- **Display** (600, clamp(52px, 7.6vw, 148px), 0.9): case-study titles, section headlines ("Eight things that used to be paper."). The name on the home stage runs one step larger, clamp(84px, 13.5vw, 300px) at 0.86, fitted to 90% of the window; on phones it breaks onto two lines.
 - **Headline** (500, clamp(32px, 4.6vw, 76px), 1.02): the statement and other single-sentence theses.
 - **Title** (600, clamp(34px, 4.2vw, 72px), 0.92): folder titles, next-file titles.
 - **Body** (400, 17px, 1.5): summaries and bios; larger reading text (bio) at clamp(20px, 1.9vw, 30px) / 1.32, kept under ~38ch.
@@ -190,7 +190,7 @@ Breakpoints: below 1024px the drawer becomes a plain list; below 760px the stage
 Flat by default. Depth comes from objects lying on the desk, not from interface chrome: paper artifacts cast a soft two-part shadow, the About sheet lifts off the black, and the scroll index tags carry a small drop. System surfaces never use shadows to separate; they use Desk Black against Scanner Black and hairline rules.
 
 ### Shadow Vocabulary
-- **Paper on desk** (`drop-shadow(0 0.1em 0.05em rgba(0,0,0,.28)) drop-shadow(0 1.8em 2.4em rgba(0,0,0,.42))`, scaled with the artifact): every artifact — ticket, receipt, bill of lading, transcript, profile, card.
+- **Paper on desk** (`drop-shadow(0 0.1em 0.05em rgba(0,0,0,.28)) drop-shadow(0 1.8em 2.4em rgba(0,0,0,.42))`, scaled with the artifact): every artifact — ticket, receipt, bill of lading, transcript, profile, card, assembly sheet, quick-start guide.
 - **Sheet** (`box-shadow: 0 30px 60px -30px rgba(0,0,0,.8)`): the About sheet on the desk.
 - **Tag** (`box-shadow: inset 0 0 0 1px rgba(236,230,217,.12), 0 6px 16px -8px rgba(0,0,0,.55)`): scroll index tags.
 - **Scan glow** (`box-shadow: 0 0 10px 1px rgba(244,255,248,.75), 0 0 48px 8px rgba(196,255,222,.2)`): the scan bar only.
