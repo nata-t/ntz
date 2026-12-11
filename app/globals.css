@@ -28,13 +28,6 @@
 /* Inside a section whose scroll stage is running (JS sets data-live on it). */
 @custom-variant live (&:where([data-live] *));
 
-/* The hero's stacked layout: phones, tablets, tall windows. */
-@custom-variant stacked {
-  @media (width < 64rem), (max-aspect-ratio: 4/5) {
-    @slot;
-  }
-}
-
 @theme {
   --color-*: initial;
 

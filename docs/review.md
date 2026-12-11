@@ -19,3 +19,6 @@ source. Each is marked `// REVIEW` in `content/site.ts`; change it there.
 | Every project · screen notes | The two lines under each screen | Written from what the captures show; check each reads true |
 | Smart Branch, Voice Guidance · `screens` | `placeholder(...)` stand-ins | Replace with photos from the banks' posts and of the machines; the `alt` says what each one should show |
 | ESL, BMLA, Koket, Minte & Geni · `diagram` | Node names and edge labels | Drawn from the `built` list and stack; the back ends behind ESL and BMLA are kept generic |
+| Home · About | "From the interface to the server it talks to." and the bio, moved from the old About into the stage | Unchanged wording; check it still reads right beside the personnel card |
+| Home · personnel card | "Open to work" (Status), "Addis Ababa, ET" (`FIELDS` in `components/home/PersonnelCard.tsx`) | Shortened from `person.availability` to fit a form field |
+| Record · headline | "Experience, education and stack." (`components/home/Record.tsx`) | Written for the section that keeps the old About's ledger |

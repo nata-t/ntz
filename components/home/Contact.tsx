@@ -164,7 +164,7 @@ export default function Contact() {
         <span>
           Addis Ababa <span suppressHydrationWarning>{time}</span> {person.utcOffset}
         </span>
-        <span className="max-phone:hidden">Next.js · GSAP · three.js</span>
+        <span className="max-phone:hidden">Next.js · GSAP</span>
         <button type="button" className="py-2 text-sys-ink" onClick={() => scrollToTarget(0)} data-cursor="Top">
           Back to top ↑
         </button>

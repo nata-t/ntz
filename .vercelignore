@@ -1,0 +1,10 @@
+# Source material and tooling the build never reads.
+assets-src/
+brand/
+docs/
+scripts/
+.impeccable/
+.claude/
+AGENTS.md
+DESIGN.md
+PRODUCT.md

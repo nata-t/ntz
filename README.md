@@ -44,10 +44,9 @@ The OG image is rendered from `scripts/og/og.html` with headless Chrome.
 ```
 app/                 routes: home, /work/[slug] (static), 404, sitemap, robots
 components/
-  home/              Hero (scan), Statement, Files (drawer), About, Contact
+  home/              Stage (Home, About, Numbers on one camera move), Files (drawer), Record, Contact
   case/              CaseHeader, BeforeAfter, Facts, Screens, Diagram, Details, NextFile
   artifacts/         the six paper objects, drawn in code (em-sized)
-  gl/                PortraitGL + the scan shader (the only WebGL on the site)
   transition/        page transitions, artifact flight, TLink, usePageEnter
   cursor/ nav/ motion/ ui/
 lib/                 gsap registration, Lenis ref, capability checks, time
@@ -65,7 +64,7 @@ Tailwind CSS v4, set up in [app/globals.css](app/globals.css):
 - `.mono`, `.hand`, `.stamp` and `.paper-surface` are component classes, so utilities override them.
 - Paint recipes too long for a class attribute (the scan clip, the dot screen, perforations,
   the artifacts' notches, zigzag and barcode) are named `@utility` classes.
-- `hover:` is plain `:hover`; `max-xs`, `max-phone` and `stacked` are the site's own breakpoints.
+- `hover:` is plain `:hover`; `max-xs` and `max-phone` are the site's own breakpoints.
 
 The scan rail ([components/scrollbar/scrollbar.module.css](components/scrollbar/scrollbar.module.css))
 stays plain CSS: it is a small state machine whose later rules deliberately win.
@@ -73,8 +72,9 @@ stays plain CSS: it is a small state machine whose later rules deliberately win.
 ## Motion and fallbacks
 
 - Lenis runs on GSAP's ticker; ScrollTrigger updates on the same frame.
-- WebGL mounts only at ≥ 768px, with motion allowed and a WebGL context
-  available; it renders on demand. Otherwise the DOM halftone/dither images do
-  the same job.
-- `prefers-reduced-motion`: no Lenis, no pins, no scrubbing, no WebGL; every
+- The top of the home page is a stage (`components/home/Stage.tsx`): a sticky
+  view whose elements are placed every frame from their depth and the camera's,
+  with a ballpoint line drawn on a canvas through the stations. Layout lives in
+  the markup as `data-*` attributes (documented at the top of the file).
+- `prefers-reduced-motion`: no Lenis, no stage camera, no pins, no scrubbing; every
   page renders complete and static.

@@ -1,16 +1,14 @@
-import Hero from "@/components/home/Hero";
-import Statement from "@/components/home/Statement";
+import Stage from "@/components/home/Stage";
 import Files from "@/components/home/Files";
-import About from "@/components/home/About";
+import Record from "@/components/home/Record";
 import Contact from "@/components/home/Contact";
 
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Statement />
+      <Stage />
       <Files />
-      <About />
+      <Record />
       <Contact />
     </>
   );

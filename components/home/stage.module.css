@@ -1,0 +1,446 @@
+/*
+ * The stage: Home, About and Numbers as stations on one camera move.
+ *
+ * With motion, the section is a tall scroll track. Its view sticks to the
+ * window and Stage.tsx places every element (.el) in it by hand each frame
+ * from its depth, the camera's depth and the station's layout. Without
+ * motion the stations are ordinary full-height sections.
+ *
+ * Variables the engine writes on each .el:
+ *   --k     0 at rest, toward 1 while the element is still far off (letters
+ *           step down, the element slides in from its fly offset)
+ *   --sp    0 at rest, growing as the camera passes (the name splits)
+ *   --scan  0 → 1, the personnel card's scan line
+ */
+
+.stage {
+  position: relative;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* The ballpoint thread, the system half above the scan, and the scan bar. */
+.thread,
+.system,
+.beam {
+  display: none;
+}
+
+/* ── Elements ──────────────────────────────────────────────── */
+
+.w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.c {
+  display: inline-block;
+}
+
+.label {
+  color: var(--color-ink-2);
+}
+.dark .label {
+  color: var(--color-sys-mute);
+}
+
+/* Home */
+.name {
+  font-size: clamp(84px, 13.5vw, 300px);
+  line-height: 0.86;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  /* The tight tracking clips the last letter's overhang otherwise. */
+  padding-inline: 0.04em;
+}
+@media (width < 760px) {
+  .name {
+    font-size: 22vw;
+    text-align: center;
+  }
+  .name .w {
+    display: block;
+  }
+}
+
+.caption {
+  display: grid;
+  gap: 12px;
+  width: min(380px, 80vw);
+}
+.lede {
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+.lede em {
+  font-style: normal;
+  color: var(--color-stamp);
+}
+
+.cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.cue i {
+  display: block;
+  width: 1.5px;
+  height: 56px;
+  background: var(--color-ballpoint);
+  transform-origin: top;
+  animation: cue 2.2s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.cue .label {
+  color: var(--color-ink);
+  transition: color 0.3s;
+}
+.cue:hover .label,
+.cue:focus-visible .label {
+  color: var(--color-ballpoint);
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  50.1% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+@media (width < 760px) {
+  .cueX {
+    display: none;
+  }
+}
+
+/* About */
+.aboutText {
+  display: grid;
+  gap: 18px;
+  width: min(460px, 36vw);
+}
+.aboutBig {
+  font-size: clamp(36px, 4.1vw, 76px);
+  line-height: 0.94;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  margin-bottom: 6px;
+}
+@media (width < 760px) {
+  .aboutText {
+    width: 84vw;
+    gap: 14px;
+  }
+  .aboutBig {
+    font-size: 34px;
+  }
+  .lede.more {
+    display: none;
+  }
+}
+
+/* Numbers */
+.dark {
+  color: var(--color-sys-ink);
+}
+.num {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.num .label {
+  max-width: 24ch;
+}
+.value {
+  font-size: clamp(96px, 13vw, 260px);
+  line-height: 0.86;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (width < 760px) {
+  .value {
+    font-size: 26vw;
+  }
+}
+
+/* ── The personnel card ──────────────────────────────────────
+   The About figure: a sheet torn off a pad, filled in by hand, that the
+   scan converts into the typed record as you read. Both layers share one
+   grid so the scan reads as a conversion, not a wipe. Sized in cqw so the
+   whole card scales from its width. */
+
+.card {
+  position: relative;
+  width: min(clamp(240px, 25vw, 420px), 62svh * 0.75);
+  transform: rotate(-2deg);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18)) drop-shadow(0 22px 30px rgba(0, 0, 0, 0.2));
+}
+@media (width < 760px) {
+  .card {
+    width: min(62vw, 38svh * 0.75);
+  }
+}
+.sheetStack {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+}
+.sheet {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 9cqw 7cqw 6.5cqw;
+}
+.sheet[data-layer="paper"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+.sheet[data-layer="system"] {
+  background: var(--color-sys);
+  color: var(--color-sys-ink);
+  clip-path: inset(0 0 calc(100% - var(--scan, 0) * 100%) 0);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3cqw;
+  padding-bottom: 2.6cqw;
+  border-bottom: 1px solid currentColor;
+}
+.cardTitle {
+  font-size: 4.6cqw;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.cardNo {
+  font-family: var(--font-mono);
+  font-size: 2.9cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.fields {
+  display: grid;
+  align-content: center;
+}
+.field {
+  display: grid;
+  grid-template-columns: 23cqw minmax(0, 1fr);
+  align-items: end;
+  height: 11.6cqw;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.fieldKey {
+  font-family: var(--font-mono);
+  font-size: 2.7cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.66;
+  padding-bottom: 2.2cqw;
+}
+.written {
+  font-size: 6.6cqw;
+  line-height: 1;
+  padding-bottom: 1.2cqw;
+  white-space: nowrap;
+}
+.typed {
+  font-family: var(--font-mono);
+  font-size: 3.4cqw;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-bottom: 2.1cqw;
+  white-space: nowrap;
+}
+
+.cardFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4cqw;
+}
+.cardStamp {
+  font-size: 3.9cqw;
+  padding: 1.4cqw 3cqw;
+  --rot: -7deg;
+}
+.sheet[data-layer="system"] .cardStamp {
+  color: var(--color-stamp-ink);
+}
+/* The ink-rough filter eats small type; small cards print a clean stamp. */
+@container (width < 300px) {
+  .cardStamp {
+    filter: none;
+  }
+}
+.barcode {
+  height: 9cqw;
+  width: 34cqw;
+  color: currentColor;
+}
+
+/* The scan bar, outside the torn edge's mask so its glow isn't cut. */
+.cardBeam {
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  top: calc(var(--scan, 0) * 100%);
+  height: 2px;
+  margin-top: -1px;
+  background: var(--color-scan);
+  box-shadow: var(--shadow-scan);
+  opacity: var(--beam, 0);
+  pointer-events: none;
+}
+
+/* ── With motion: the camera ─────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage {
+    /* Replaced by the measured track length once the engine runs. */
+    height: 520svh;
+  }
+
+  .view {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    overflow: clip;
+    background: var(--color-paper);
+  }
+
+  .station {
+    display: contents;
+  }
+
+  .system {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--color-sys);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .beam {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 4;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--color-scan);
+    box-shadow: var(--shadow-scan);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .thread {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .el {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    visibility: hidden;
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+  }
+  .el[data-far] {
+    z-index: 1;
+  }
+
+  /* Far off, the letters step down one after another; they level out as
+     the camera arrives. */
+  .split .c {
+    transform: translate3d(0, calc(var(--k, 0) * (0.35em + var(--i) * 0.16em)), 0);
+  }
+
+  /* Leaving home, the two names part. */
+  .name .w:first-child {
+    transform: translate3d(calc(var(--sp, 0) * -10vw), 0, 0);
+  }
+  .name .w:last-child {
+    transform: translate3d(calc(var(--sp, 0) * 10vw), 0, 0);
+  }
+
+  .stage[data-entered] .name .c {
+    animation: rise 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(0.15s + var(--i) * 55ms);
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translate3d(0, 105%, 0);
+    opacity: 0;
+  }
+}
+
+/* Jump targets for the nav and the scan rail, placed by the engine. */
+.anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+/* ── Without motion: three plain sections ─────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .station {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px clamp(32px, 6vw, 96px);
+    min-height: 100svh;
+    padding: calc(var(--spacing-nav) + 6vh) var(--spacing-page) 10vh;
+  }
+  .station.dark {
+    background: var(--color-sys);
+  }
+  .name {
+    font-size: clamp(56px, 11vw, 220px);
+    white-space: normal;
+  }
+  .card {
+    --scan: 0.56;
+    --beam: 1;
+  }
+  .aboutText {
+    width: min(460px, 100%);
+  }
+}

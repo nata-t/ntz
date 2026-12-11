@@ -10,3 +10,4 @@ next-env.d.ts
 assets-src/
 __pycache__/
 brand
+.vercel

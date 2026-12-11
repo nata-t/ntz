@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/content/site";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ntz.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://natnael.cc";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

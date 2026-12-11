@@ -110,7 +110,7 @@ components:
 
 **Creative North Star: "On File"**
 
-Every project on this site starts as the paper process it replaced and ends as the system that was built. The design is two worlds and the line between them. **Paper** is the analog before: warm form paper, printed rules, ballpoint handwriting, rubber stamps, carbon copies. **System** is the built after: scanner black, poster-scale grotesk, typed mono data. **The scan** — a thin bar of light — is the line between them; it converts the hero, opens every case study, moves the page transitions and is the scrollbar's head.
+Every project on this site starts as the paper process it replaced and ends as the system that was built. The design is two worlds and the line between them. **Paper** is the analog before: warm form paper, printed rules, ballpoint handwriting, rubber stamps, carbon copies. **System** is the built after: scanner black, poster-scale grotesk, typed mono data. **The scan** — a thin bar of light — is the line between them; it opens every case study, moves the page transitions and is the scrollbar's head. The home page is one camera move through three stations — the name, the personnel file, the numbers — threaded on a ballpoint line; reaching the numbers, the scan comes down the window and the paper turns to the system's black.
 
 The page is quiet at rest and decisive in motion. Density comes from small things — 12px mono labels, hairline rules, document numbers, stamps — against a few enormous words. Paper never appears as decoration on the system side; it appears as an object (a ticket, a receipt, a bill of lading) or as the record's text colour, which is the paper carried through the scan.
 
@@ -128,17 +128,17 @@ Rejected on purpose: Ethiopian script, Ge'ez numerals and the Ethiopian calendar
 A warm office palette on a near-black desk: paper sheets in three carbon colours, ink for print, blue for the hand, red for the stamp.
 
 ### Primary
-- **Rubber-Stamp Red** (#d93a26): stamps on paper — RECEIVED, LIVE, COPIED, MY PART — the hero clause that names the work, the current section in the scroll index, diagram parts Natnael owned.
+- **Rubber-Stamp Red** (#d93a26): stamps on paper — RECEIVED, LIVE, COPIED, MY PART — the clause in the home lede that names the work, the current section in the scroll index, diagram parts Natnael owned.
 - **Stamp Red, Light** (#f2644d): the same red where it sits on black at small sizes (labels, indices, the current index tag), where #d93a26 would not hold contrast.
 
 ### Secondary
-- **Ballpoint Blue** (#2b3fbf): handwriting only — values written into the intake form, the before-lines, hand captions. Never a link, a heading or a UI colour.
+- **Ballpoint Blue** (#2b3fbf): handwriting only — values written into the personnel card, the before-lines, hand captions, and the pen's line threaded through the home stage. Never a link, a heading or a UI colour.
 
 ### Tertiary
 - **Scan Light** (#f4fff8): the scan bar and its glow, and nothing else.
 
 ### Neutral
-- **Form Paper** (#f1ebdf): the paper world — the hero form, the About sheet, artifacts, before-sheets, diagrams. Always with the grain tile.
+- **Form Paper** (#f1ebdf): the paper world — the home stage, the record sheet, artifacts, before-sheets, diagrams. Always with the grain tile.
 - **Carbon Canary** (#efe2b4) and **Carbon Pink** (#efd3cb): the second and third sheets of a carbon-copy form; each project is printed on one of the three.
 - **Typewriter Ink** (#171614): printed text and rules on paper.
 - **Scanner Black** (#0f0f0e): the system world's ground.
@@ -162,13 +162,13 @@ A warm office palette on a near-black desk: paper sheets in three carbon colours
 **Character:** A newspaper grotesk set tight and huge for the system; a business-machine mono, small and uppercase, for every label and number; a ballpoint hand only for what someone wrote onto paper.
 
 ### Hierarchy
-- **Marquee** (600, clamp(92px, 16.5vw, 300px), 0.86): the name running through the portrait, and the closing "Let's build it". Always moving, always clipped to the system side.
-- **Display** (600, clamp(52px, 7.6vw, 148px), 0.9): case-study titles, section headlines ("Six things that used to be paper.").
+- **Marquee** (600, clamp(92px, 16.5vw, 300px), 0.86): the closing "Let's build it". Always moving.
+- **Display** (600, clamp(52px, 7.6vw, 148px), 0.9): case-study titles, section headlines ("Six things that used to be paper."). The name on the home stage runs one step larger, clamp(84px, 13.5vw, 300px) at 0.86, fitted to 90% of the window; on phones it breaks onto two lines.
 - **Headline** (500, clamp(32px, 4.6vw, 76px), 1.02): the statement and other single-sentence theses.
 - **Title** (600, clamp(34px, 4.2vw, 72px), 0.92): folder titles, next-file titles.
 - **Body** (400, 17px, 1.5): summaries and bios; larger reading text (bio) at clamp(20px, 1.9vw, 30px) / 1.32, kept under ~38ch.
 - **Label** (400–500, 12px, +0.04em, uppercase): every eyebrow, field name, caption, date and stack list. 10–11px inside tags and the scroll index.
-- **Hand** (400, clamp(24px, 2.6vw, 42px)): filled form values; the name on the form at clamp(48px, 6.4vw, 108px).
+- **Hand** (400, clamp(24px, 2.6vw, 42px)): filled form values.
 
 ### Named Rules
 **The Typed Label Rule.** Any label, caption, number or metadata is IBM Plex Mono, uppercase, 12px or smaller. If it isn't a sentence or a name, it's typed.
@@ -179,9 +179,9 @@ A warm office palette on a near-black desk: paper sheets in three carbon colours
 
 A 12-column grid with fluid gutters (gutter clamp(16px, 2.8vw, 40px), gap clamp(12px, 1.7vw, 24px)) under a 64px fixed nav (56px on phones). Sections breathe with clamp(64px, 8vw, 140px) of vertical padding; theses get more. Headlines sit left; a short lede or label sits right on the same grid.
 
-The hero is a pinned, full-viewport form whose paper and system layers share one grid with fixed row heights, so the scan converts one document instead of wiping between two. The work section is a drawer: folders stick at a staggered offset (50px steps) so their tabs pile up as you scroll.
+The top of the home page is a stage, after John Bolster's site: Home, About and Numbers sit at depths along one camera move, and scrolling dollies through them (see Stage under Components). The work section is a drawer: folders stick at a staggered offset (50px steps) so their tabs pile up as you scroll.
 
-Breakpoints: below 1024px (or any window taller than 4:5) the hero stacks photo over fields and the drawer becomes a plain list; below 768px pins shorten, WebGL is off and the scroll rail and custom cursor give way to native behaviour; below 480px secondary labels drop.
+Breakpoints: below 1024px the drawer becomes a plain list; below 760px the stage uses its phone positions (stacked, centred, no turn), the name breaks onto two lines and the About lede keeps its first paragraph; below 768px pins shorten, and the scroll rail and custom cursor give way to native behaviour; below 480px secondary labels drop.
 
 **The One Document Rule.** Layers that the scan converts share the same grid and row heights. If the paper and the record don't line up, the scan reads as a wipe.
 
@@ -222,6 +222,15 @@ Stamped and typed: status and calls to action look like a rubber stamp, not a bu
 
 ### Artifact
 The paper object a project replaced, drawn in code and sized in em so one font-size scales it. Printed on its carbon colour, tilted 1–3°, casting the paper-on-desk shadow. It is the element that flies from the drawer into its case study.
+
+### Stage
+The home page's first three stations — Home, About, Numbers — on one camera move. Each station sits at a depth (a gap in focal lengths) and holds the camera for a stretch of scroll; each element has its own depth, resting position, the offset it drifts in from and a turn while far off. Elements grow out of the distance, rest at scale 1 and fly past; far off, their letters step down one after another and level out as the camera arrives. Leaving Home, the two names part.
+- **Thread:** a ballpoint line drawn on a canvas through each station's anchor, swinging wide to alternate sides between stations; thicker and darker near, thinner and fainter far off, ending in the pen's dot. On load it draws itself forward (1.7s). Above the scan it is paper ink.
+- **Scan:** reaching Numbers, the scan bar comes down the window; above it the stage is Scanner Black, and the numbers live only there. The first number counts up on arrival.
+- **Fallback:** with reduced motion the stations are three plain full-height sections, Numbers on black.
+
+### Personnel card
+The About figure: a sheet torn off a pad (perforated top, tilted −2°, paper-on-desk shadow) with a typed head, five form fields written in by hand, a RECEIVED stamp and a Code 128 barcode of its file number. While the camera holds on About, a scan line runs down it, and above the line it is the typed record on black (RECORD, values in mono, a LIVE stamp). Sized in container units so the whole card scales from its width.
 
 ### Form field
 - **Style:** typed label left, value on a 1px rule right; on paper the value is handwriting in Ballpoint Blue, on the system side the same value is typed uppercase mono.

@@ -1,0 +1,3 @@
+- header nav items steparated, get ordered when scrolled: https://duo-studio.co/
+- office items statered all over the place (paper clips, staples, pen, sharpeners):
+- showing a command line cd in to a project and run bun dev then serve the site: (https://adamperlis.com/)

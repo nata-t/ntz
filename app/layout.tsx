@@ -14,7 +14,7 @@ const display = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibs
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-ibm-plex-mono", display: "swap" });
 const hand = Nothing_You_Could_Do({ subsets: ["latin"], weight: "400", variable: "--font-nothing-you-could-do", display: "swap" });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ntz.vercel.app";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://natnael.cc";
 const DESCRIPTION =
   "Natnael Tadele is a full-stack software engineer in Addis Ababa building banking, logistics and education systems in TypeScript and Go.";
 
