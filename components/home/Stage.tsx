@@ -64,6 +64,9 @@ const FACTS = [
   { value: "3 yrs", label: "Shipping production software", at: "-0.28,-0.05", m: "-0.1,-0.27", z: ".55", f: "-.2,-.1" },
 ];
 
+// Headings for the bio's second and third paragraphs.
+const NOTES = ["How it started", "Since then"];
+
 const num = (v: string | undefined, d: number) => {
   const n = parseFloat(v ?? "");
   return Number.isNaN(n) ? d : n;
@@ -604,18 +607,25 @@ export default function Stage() {
         </div>
 
         <div className={s.station} data-station data-label="About" data-gap="3.2" data-hold=".85" data-a="-0.06,-0.36" data-ma="0.38,-0.38">
-          <div className={s.el} data-el data-p="-0.17,0.02" data-mp="0,-0.18" data-z=".35" data-f="-.35,.05" data-r="28">
+          <div className={s.el} data-el data-p="-0.22,0.02" data-mp="0,-0.2" data-z=".35" data-f="-.35,.05" data-r="28">
             <PersonnelCard />
           </div>
-          <div className={s.el} data-el data-p="0.14,-0.04" data-mp="0,0.22" data-z="-.08" data-f=".3,0" data-r="-22">
+          <div className={s.el} data-el data-p="0.15,0.01" data-mp="0,0.23" data-z="-.08" data-f=".3,0" data-r="-22">
             <div className={s.aboutText}>
               <span className={`mono ${s.label}`}>About</span>
               <h2 className={`${s.aboutBig} ${s.split}`}>
-                <span className="sr-only">From the interface to the server it talks to.</span>
-                <Letters text="From the interface to the server it talks to." />
+                <span className="sr-only">Senior full-stack TypeScript and Go developer.</span>
+                <Letters text="Senior full-stack TypeScript and Go developer." />
               </h2>
               <p className={s.lede}>{person.bio[0]}</p>
-              <p className={`${s.lede} ${s.more}`}>{person.bio[1]}</p>
+              <div className={s.notes}>
+                {NOTES.map((n, i) => (
+                  <div key={n} className={s.note}>
+                    <span className={`mono ${s.label}`}>{n}</span>
+                    <p>{person.bio[i + 1]}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

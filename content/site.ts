@@ -102,9 +102,11 @@ export const person = {
   utcOffset: "GMT+3",
   statement:
     "I build the software behind Ethiopian banks, shipping lines and classrooms — and the interfaces people use to reach it.",
+  // Lead, then two notes: how it started, and since then.
   bio: [
-    "Full-stack engineer working in TypeScript and Go. I like the whole path: designing the interface in Figma, building it, and wiring it to the APIs and servers it depends on.",
-    "My recent work replaces counters and paper with systems: branch visit management for the Commercial Bank of Ethiopia, voice guidance on ATMs across 39 banks, and the client platforms for Ethiopian Shipping & Logistics.",
+    "I'm a senior full-stack developer based in Addis Ababa, Ethiopia, and I mainly work with TypeScript and Go. I graduated from Bahir Dar University with a degree in Computer Science in July 2024. I have nearly three years of professional industry experience and over eight years of development overall — I started programming in high school.",
+    "My interest in technology began with watching product reviews on YouTube. I was first introduced to programming when a high school teacher gave us an HTML assignment. Over the years, especially during university, my love for tech and development grew.",
+    "Since then, I've had the opportunity to work on multiple projects as a senior full-stack developer, team lead and technical lead. What I enjoy most is the process of solving problems, being creative, figuring out how things work, and finding better ways to build them.",
   ],
   education: {
     school: "Bahir Dar University",

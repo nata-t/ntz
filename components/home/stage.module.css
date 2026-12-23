@@ -123,18 +123,38 @@
   }
 }
 
-/* About */
+/* About: the headline and lead, then the two notes side by side under a
+   rule, set smaller so the longer bio still fits one window. */
 .aboutText {
   display: grid;
   gap: 18px;
-  width: min(460px, 36vw);
+  width: min(620px, 44vw);
 }
 .aboutBig {
-  font-size: clamp(36px, 4.1vw, 76px);
+  font-size: clamp(36px, 3.9vw, 72px);
   line-height: 0.94;
   font-weight: 600;
   letter-spacing: -0.045em;
   margin-bottom: 6px;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-rule);
+}
+.note {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.note p {
+  font-size: clamp(14px, 0.95vw, 16px);
+  line-height: 1.55;
+  color: var(--color-ink-2);
+  text-wrap: pretty;
 }
 @media (width < 760px) {
   .aboutText {
@@ -143,9 +163,6 @@
   }
   .aboutBig {
     font-size: 34px;
-  }
-  .lede.more {
-    display: none;
   }
 }
 
@@ -189,7 +206,7 @@
 }
 @media (width < 760px) {
   .card {
-    width: min(62vw, 38svh * 0.75);
+    width: min(62vw, 34svh * 0.75);
   }
 }
 .sheetStack {
@@ -395,6 +412,12 @@
     transform: translate3d(calc(var(--sp, 0) * 10vw), 0, 0);
   }
 
+  @media (width < 760px) {
+    .notes {
+      display: none;
+    }
+  }
+
   .stage[data-entered] .name .c {
     animation: rise 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     animation-delay: calc(0.15s + var(--i) * 55ms);
@@ -441,6 +464,9 @@
     --beam: 1;
   }
   .aboutText {
-    width: min(460px, 100%);
+    width: min(620px, 100%);
+  }
+  .notes {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 }
